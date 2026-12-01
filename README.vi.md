@@ -80,7 +80,18 @@ Với file của bạn: `Biến sales.xlsx thành ứng dụng` cũng chạy nh�
 4. chạy `check` và `spec` của Clone Everything, rồi dựng trên kit mà Clone Everything chọn;
 5. biến mỗi kiểm thử nghiệm thu và mỗi kết quả Excel đã kiểm thành một test tự động.
 
-**Trạng thái:** giai đoạn nghiên cứu. Hiện skill điều khiển coding agent bằng công cụ bảng tính sẵn có. CLI `excel-to-anything` (khảo sát, hồ sơ, bằng chứng, di chuyển dữ liệu, kiểm chứng, không cần model AI) **đang lên kế hoạch**; xem [lộ trình](#lộ-trình).
+### Khảo sát workbook không cần AI
+
+Bước xác định đầu tiên đã chạy được. Đọc file một lần, băm SHA-256, không bao giờ ghi đè, không cần model hay mạng:
+
+```bash
+npx -y github:hoanganh8389/excel-to-anything inspect sales.xlsx            # tóm tắt
+npx -y github:hoanganh8389/excel-to-anything profile sales.xlsx --out .excel-to-anything   # JSON cho agent
+```
+
+Công cụ tìm bảng (nhiều bảng một sheet, tiêu đề nhiều dòng, dòng tổng), kiểu cột, khoá, mã có số 0 đầu, liên kết giữa các bảng, họ công thức, và những gì chưa xử lý được (macro, liên kết ngoài, Power Query, `.xls` cũ). Giá trị ô không xuất ra trừ khi bạn thêm `--samples`. Schema: [contracts/workbook-profile.schema.json](contracts/workbook-profile.schema.json).
+
+**Trạng thái:** P1 (khảo sát) đã chạy; tính lại công thức, bằng chứng và kiểm khớp kết quả là bước tiếp theo ([lộ trình](#lộ-trình)). Tới lúc đó skill vẫn điều khiển coding agent cho các bước này.
 
 ## Ví dụ: bảng báo giá
 
@@ -116,7 +127,7 @@ Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, s�
 | Giai đoạn | Sản phẩm | Trạng thái |
 | --- | --- | --- |
 | P0 | Nghiên cứu, ma trận tái sử dụng, rà giấy phép, PoC trên workbook tổng hợp, ADR | PoC xong, ADR chờ duyệt ([kết quả](docs/research/poc-results.md)) |
-| P1 | `inspect`: hồ sơ workbook chỉ đọc | kế hoạch |
+| P1 | `inspect` / `profile`: hồ sơ workbook chỉ đọc | **xong** ([ghi chép](docs/phases/P1-inspect.md)) |
 | P2 | Họ công thức, truy vết, kiểm toán, gói bằng chứng | kế hoạch |
 | P3 | Tài liệu nghiệp vụ + câu hỏi, cầu nối Clone Everything | skill chạy được, CLI kế hoạch |
 | P4 | Lát dọc đầu tiên: workbook báo giá hoặc tài sản → ứng dụng trên agent-kit | kế hoạch |

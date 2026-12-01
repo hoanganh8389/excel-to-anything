@@ -1,6 +1,6 @@
 # ADR-0001: workbook reader and formula evaluator
 
-Status: **proposed** (2026-12-01), waiting for the owner's approval before P1 code.
+Status: **accepted** by the owner on 2026-12-01.
 
 ## Context
 

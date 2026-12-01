@@ -11,3 +11,6 @@ node_modules/
 research/poc/fixtures/large.xlsx
 research/poc/out/*.log
 research/poc/out/*.err
+dist/
+!tests/fixtures/*.xls
+!tests/fixtures/*.xlsm

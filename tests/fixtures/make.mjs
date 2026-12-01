@@ -1,0 +1,64 @@
+// P1 fixtures written with SheetJS (a third writer after ExcelJS and openpyxl). Synthetic data only.
+// The P0 fixtures in research/poc/fixtures are reused as they are.
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync } from 'node:fs';
+const require = createRequire(import.meta.url);
+const XLSX = require('xlsx');
+const here = (f) => new URL(f, import.meta.url);
+
+// 1. Vietnamese headers, codes with leading zeros, 1904 date system, a "Tổng cộng" total row, a list validation-free sheet
+{
+  const rows = [
+    ['Phiếu nhập kho tháng 12/2026'],
+    [],
+    ['Mã hàng', 'Tên hàng', 'Ngày nhập', 'Số lượng', 'Đơn giá', 'Thành tiền'],
+    ['0012', 'Bàn làm việc', 46350, 2, 1500000, null],
+    ['0034', 'Ghế xoay', 46351, 4, 450000, null],
+    ['0056', 'Đèn bàn', 46352, 3, 235000, null],
+    ['Tổng cộng', null, null, null, null, null],
+  ];
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  for (const r of [4, 5, 6]) {
+    ws[`A${r}`] = { t: 's', v: rows[r - 1][0] };
+    ws[`C${r}`].z = 'dd/mm/yyyy';
+    ws[`F${r}`] = { t: 'n', f: `D${r}*E${r}`, v: rows[r - 1][3] * rows[r - 1][4] };
+  }
+  ws.F7 = { t: 'n', f: 'SUM(F4:F6)', v: 3000000 + 1800000 + 705000 };
+  ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 5 } }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Nhập kho');
+  wb.Workbook = { WBProps: { date1904: true } };
+  XLSX.writeFile(wb, here('./vietnamese-1904.xlsx').pathname.replace(/^\/([A-Za-z]:)/, '$1'), { bookType: 'xlsx' });
+}
+
+// 2. Macro-enabled workbook: an .xlsm with a vbaProject.bin part (empty compound file, never executed)
+{
+  const ws = XLSX.utils.aoa_to_sheet([['Code', 'Qty'], ['A1', 1]]);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Data');
+  const cfb = XLSX.CFB.utils.cfb_new();
+  XLSX.CFB.utils.cfb_add(cfb, '/VBA/dir', new Uint8Array([0, 1, 2, 3]));
+  wb.vbaraw = XLSX.CFB.write(cfb, { type: 'buffer' });
+  XLSX.writeFile(wb, here('./macro.xlsm').pathname.replace(/^\/([A-Za-z]:)/, '$1'), { bookType: 'xlsm', bookVBA: true });
+}
+
+// 3. Truncated workbook (a download cut short)
+{
+  const full = readFileSync(new URL('../../research/poc/fixtures/quotation.xlsx', import.meta.url));
+  writeFileSync(here('./truncated.xlsx'), full.subarray(0, Math.floor(full.length / 2)));
+}
+
+// 4. Legacy / password-protected container (OLE compound file header)
+{
+  const cfb = XLSX.CFB.utils.cfb_new();
+  XLSX.CFB.utils.cfb_add(cfb, '/Workbook', new Uint8Array(64));
+  writeFileSync(here('./legacy.xls'), XLSX.CFB.write(cfb, { type: 'buffer' }));
+}
+
+// 5. A ZIP that is not a spreadsheet
+{
+  const zip = XLSX.CFB.utils.cfb_new();
+  XLSX.CFB.utils.cfb_add(zip, '/hello.txt', new TextEncoder().encode('not a workbook'));
+  writeFileSync(here('./not-a-workbook.xlsx'), XLSX.CFB.write(zip, { type: 'buffer', fileType: 'zip' }));
+}
+console.log('wrote tests/fixtures: vietnamese-1904.xlsx, macro.xlsm, truncated.xlsx, legacy.xls, not-a-workbook.xlsx');

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/excel-to-anything/blob/main/contracts/workbook-profile.schema.json",
+  "title": "excel_to_anything_profile@0",
+  "description": "Read-only profile of one workbook written by `excel-to-anything inspect --json` / `profile`. Version 0: fields may still change before 1.0. Cell values appear only in columns[].samples, and only with --samples.",
+  "type": "object",
+  "required": ["schema", "note", "source", "tool", "workbook", "formulas", "unsupported", "risks"],
+  "additionalProperties": false,
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["code", "message", "impact"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^(UNS|RISK)-[A-Z0-9-]+$" },
+        "where": { "type": "string" },
+        "message": { "type": "string" },
+        "impact": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "column": {
+      "type": "object",
+      "required": ["col", "name", "type", "nonEmpty", "nullRate", "distinctRatio", "leadingZeroCodes", "candidateKey", "derived"],
+      "properties": {
+        "col": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "enum": ["text", "number", "date", "bool", "error", "derived", "mixed", "empty"] },
+        "nonEmpty": { "type": "integer" },
+        "nullRate": { "type": "number" },
+        "distinctRatio": { "type": "number" },
+        "leadingZeroCodes": { "type": "boolean" },
+        "candidateKey": { "type": "boolean" },
+        "derived": { "type": "boolean" },
+        "refersTo": { "type": "string" },
+        "samples": { "type": "array" }
+      },
+      "additionalProperties": false
+    },
+    "region": {
+      "type": "object",
+      "required": ["id", "sheet", "range", "kind", "headerRows", "dataRows", "columns"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^RG-\\d{3,}$" },
+        "sheet": { "type": "string" },
+        "range": { "type": "string" },
+        "kind": { "enum": ["table", "form", "title", "cells"] },
+        "caption": { "type": "string" },
+        "headerRows": { "type": "integer" },
+        "dataRows": { "type": "integer" },
+        "totalRow": { "type": "integer" },
+        "columns": { "type": "array", "items": { "$ref": "#/$defs/column" } }
+      },
+      "additionalProperties": false
+    },
+    "family": {
+      "type": "object",
+      "required": ["id", "sheet", "r1c1", "example", "ranges", "count", "functions", "categories", "references", "flags"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^FF-\\d{3,}$" },
+        "sheet": { "type": "string" },
+        "r1c1": { "type": "string" },
+        "example": { "type": "string" },
+        "ranges": { "type": "array", "items": { "type": "string" } },
+        "count": { "type": "integer" },
+        "functions": { "type": "array", "items": { "type": "string" } },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "references": { "type": "array", "items": { "type": "string" } },
+        "flags": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "schema": { "const": "excel_to_anything_profile@0" },
+    "note": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["name", "sha256", "bytes", "kind"],
+      "properties": {
+        "name": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer" },
+        "kind": { "enum": ["xlsx", "xlsm", "xltx", "xltm"] }
+      },
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "reader"],
+      "properties": { "name": { "const": "excel-to-anything" }, "version": { "type": "string" }, "reader": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "workbook": {
+      "type": "object",
+      "required": ["date1904", "calcMode", "sheets", "definedNames", "validations", "tables", "externalLinks", "features"],
+      "properties": {
+        "date1904": { "type": "boolean" },
+        "calcMode": { "type": "string" },
+        "sheets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "state", "dimension", "cells", "formulas", "merged", "cachedErrors", "regions"],
+            "properties": {
+              "name": { "type": "string" },
+              "state": { "enum": ["visible", "hidden", "veryHidden"] },
+              "dimension": { "type": ["string", "null"] },
+              "cells": { "type": "integer" },
+              "formulas": { "type": "integer" },
+              "merged": { "type": "integer" },
+              "cachedErrors": { "type": "integer" },
+              "regions": { "type": "array", "items": { "$ref": "#/$defs/region" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "definedNames": { "type": "array" },
+        "validations": { "type": "array" },
+        "tables": { "type": "array" },
+        "externalLinks": { "type": "array", "items": { "type": "string" } },
+        "features": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "formulas": {
+      "type": "object",
+      "required": ["count", "families"],
+      "properties": { "count": { "type": "integer" }, "families": { "type": "array", "items": { "$ref": "#/$defs/family" } } },
+      "additionalProperties": false
+    },
+    "unsupported": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "risks": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+  }
+}

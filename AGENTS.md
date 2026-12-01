@@ -24,13 +24,18 @@ Research → reuse matrix → PoC → ADR → vertical slice → verify → expa
 | --- | --- |
 | `SKILL.md`, `skills/excel-to-anything/` | Agent Skill (root copy has rewritten links; keep both in sync) |
 | `examples/` | Synthetic workbooks and their evidence and business documents |
-| `contracts/` | Excel-specific sidecar schemas (planned) |
+| `cli.ts`, `mod.ts`, `src/` | inspect / profile (TypeScript, Node type stripping; `dist/` is built, not committed) |
+| `tests/` | `node:test` suites and P1 fixtures (`npm run fixtures` rebuilds them) |
+| `contracts/` | Excel-specific sidecar schemas: `workbook-profile.schema.json` |
+| `research/poc/` | P0 PoC and its fixtures (reused by the tests) |
 | `docs/research/`, `docs/adr/` | P0 research and decisions |
 | `assets/` | Images used by the README |
 
 ## Checks before a PR
 
 ```bash
+npm test                                                                   # all pass
+npm run build && node dist/cli.js inspect research/poc/fixtures/quotation.xlsx   # the published entry point works
 node <clone-everything>/cli.ts check examples/quotation/business-doc.md   # READY
 node d:/projects/opensilk-growth/automation/audit-readme/run.mjs --repo excel-to-anything --dir . --meta   # 0 errors
 ```

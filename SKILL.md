@@ -22,7 +22,7 @@ Start with 90% done (a design target, not a measured result): OpenSilk already h
 
 ## Short path
 
-1. Hash the file, open it read-only, profile it (references/inspect.md). Never save the workbook.
+1. `npx -y github:hoanganh8389/excel-to-anything profile <file.xlsx> --out .excel-to-anything` (read-only, hashed; see references/inspect.md). Turn its `risks` and `unsupported` into questions.
 2. Write `business-doc.md` in the Clone Everything format; every `BR-n` names its evidence (`EV-n`, sheet!range).
 3. Write `questions.md`, highest impact first. **Wait for the user.**
 4. `clone-everything check business-doc.md` must say READY, then `clone-everything spec business-doc.md --out .clone`.

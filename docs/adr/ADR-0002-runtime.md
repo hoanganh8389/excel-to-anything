@@ -1,6 +1,6 @@
 # ADR-0002: orchestration runtime
 
-Status: **proposed** (2026-12-01).
+Status: **accepted** by the owner on 2026-12-01.
 
 ## Decision
 
