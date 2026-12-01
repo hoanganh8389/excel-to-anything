@@ -64,7 +64,7 @@ test('formula families group copied formulas and keep their R1C1 form', () => {
 });
 
 test('references: lookup formulas and shared values link columns to the right table', () => {
-  assert.match(col(inspect(P0('quotation.xlsx')), 'Lines', 'A1:G7', 'B').refersTo!, /^Items!A \(Item code\) by VLOOKUP/);
+  assert.match(col(inspect(P0('quotation.xlsx')), 'Lines', 'A1:G7', 'B').refersTo!, /^Items!A \(Item code\) in RG-\d+ by VLOOKUP/);
   assert.match(col(inspect(P0('crosswriter.xlsx')), 'Orders', 'A3:E7', 'A').refersTo!, /^Items!A/);
   assert.equal(col(inspect(P0('crosswriter.xlsx')), 'Items', 'A1:C4', 'A').refersTo, undefined);
   const inv = inspect(P0('inventory.xlsx'));
@@ -129,18 +129,18 @@ test('R1C1: strings, absolute references, sheet names, column ranges, function n
   assert.equal(toR1C1('A$1*$B2', 3, 3).r1c1, 'R1C[-2]*R[-1]C2');
 });
 
-test('CLI: inspect --json exits 0, a refused file exits 3, profile writes manifest and profile', () => {
+test('CLI: inspect --json exits 0, a refused file exits 3, profile writes manifest and profile', async () => {
   const log = console.log, err = console.error;
   const out: string[] = [];
   console.log = (s: string) => out.push(s);
   console.error = (s: string) => out.push(s);
   try {
-    assert.equal(main(['inspect', P0('quotation.xlsx'), '--json']), 0);
+    assert.equal(await main(['inspect', P0('quotation.xlsx'), '--json']), 0);
     assert.equal(JSON.parse(out.at(-1)!).schema, 'excel_to_anything_profile@0');
-    assert.equal(main(['inspect', P1('legacy.xls')]), 3);
-    assert.equal(main(['inspect']), 2);
+    assert.equal(await main(['inspect', P1('legacy.xls')]), 3);
+    assert.equal(await main(['inspect']), 2);
     const dir = mkdtempSync(join(tmpdir(), 'e2a-'));
-    assert.equal(main(['profile', P0('inventory.xlsx'), '--out', dir]), 0);
+    assert.equal(await main(['profile', P0('inventory.xlsx'), '--out', dir]), 0);
     const [run] = readdirSync(dir);
     assert.deepEqual(readdirSync(join(dir, run)).sort(), ['manifest.json', 'workbook-profile.json']);
     const manifest = JSON.parse(readFileSync(join(dir, run, 'manifest.json'), 'utf8'));

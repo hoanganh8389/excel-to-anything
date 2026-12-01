@@ -10,7 +10,7 @@
     "opensilk-erp-kit": { "commit": "d9c33111872c", "core": { "open-silk": "v0.7.0" } }
   },
   "engines": {
-    "formualizer": { "npm": "0.16.0", "commit": "c4e9e7db05b8", "license": "MIT OR Apache-2.0", "role": "recalculation + lineage (ADR-0001), added to dependencies in P2" },
+    "formualizer": { "npm": "0.16.0", "commit": "c4e9e7db05b8", "license": "MIT OR Apache-2.0", "role": "recalculation + lineage (ADR-0001), runtime dependency since P2" },
     "xlsx": { "source": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz", "license": "Apache-2.0", "role": "cell grid reader (ADR-0001)" },
     "@ironcalc/nodejs": { "npm": "0.9.1", "commit": "ee4aceaa7cf9", "license": "MIT OR Apache-2.0", "role": "optional second oracle on bounded ranges (ADR-0001)" }
   }

@@ -172,7 +172,7 @@ export function linkReferences(regions: Region[]): void {
       if (k.region === r || !k.col._values) continue;
       let hit = 0;
       for (const v of c._values) if (k.col._values.has(v)) hit++;
-      if (hit / c._values.size >= 0.6 && hit >= 1 && !(c.candidateKey && k.col.candidateKey && r.sheet === k.region.sheet)) { c.refersTo = `${k.region.sheet}!${k.col.col} (${k.col.name})`; break; }
+      if (hit / c._values.size >= 0.6 && hit >= 1 && !(c.candidateKey && k.col.candidateKey && r.sheet === k.region.sheet)) { c.refersTo = `${k.region.sheet}!${k.col.col} (${k.col.name}) in ${k.region.id}`; break; }
     }
   }
   for (const r of regions) for (const c of r.columns as C[]) delete c._values;

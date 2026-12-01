@@ -31,7 +31,7 @@ Seven synthetic workbooks. Gold values are computed from the business meaning in
 
 Flags on `hard`: IronCalc returns `#CIRC!` for the cycle and `#REF!` for the external reference, per cell. HyperFormula returns `#CYCLE!` / `#REF!`. Formualizer stops the **whole** `evaluateAll()` with `#NAME?` on the unresolved external reference; with the inspect step excluding that one cell first, everything else is exact and the cycle is `#CIRC!`.
 
-No real engine returned a single poisoned cached value (`stale-cache`). The cached-values-only path matched 0/22 there, and also missed every cache equal to 0 or empty, because the writer omits falsy results: cached values are not a dependable oracle.
+No real engine returned a single poisoned cached value (`stale-cache`). The cached-values-only path matched 0/22 there, and also missed every cache equal to 0 or empty, because the ExcelJS **reader** returns no result for a saved 0 or empty value (the files contain `<v>0</v>`; SheetJS reads them correctly). Correction made in P2: the first version of this page blamed the writer. Cached values remain an observation, not an oracle.
 
 ### Time and memory (median of 3 runs, one process per run)
 

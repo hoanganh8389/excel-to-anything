@@ -24,9 +24,9 @@ Research → reuse matrix → PoC → ADR → vertical slice → verify → expa
 | --- | --- |
 | `SKILL.md`, `skills/excel-to-anything/` | Agent Skill (root copy has rewritten links; keep both in sync) |
 | `examples/` | Synthetic workbooks and their evidence and business documents |
-| `cli.ts`, `mod.ts`, `src/` | inspect / profile (TypeScript, Node type stripping; `dist/` is built, not committed) |
+| `cli.ts`, `mod.ts`, `src/` | inspect / profile / extract (TypeScript, Node type stripping; `dist/` is built, not committed). `src/workbook` read, `src/profiling` regions, `src/formulas` families + engine adapter, `src/evidence` names, evidence, questions |
 | `tests/` | `node:test` suites and P1 fixtures (`npm run fixtures` rebuilds them) |
-| `contracts/` | Excel-specific sidecar schemas: `workbook-profile.schema.json` |
+| `contracts/` | Excel-specific sidecar schemas (profile, evidence, business context) |
 | `research/poc/` | P0 PoC and its fixtures (reused by the tests) |
 | `docs/research/`, `docs/adr/` | P0 research and decisions |
 | `assets/` | Images used by the README |

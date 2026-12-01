@@ -32,6 +32,8 @@ export interface LoadedWorkbook {
   /** Text of a part inside the package, or null. */
   part(name: string): string | null;
   hasPart(name: string): boolean;
+  /** The bytes read once from disk (never written back). */
+  data: Uint8Array;
   book: any;
 }
 
@@ -75,5 +77,5 @@ export function loadWorkbook(path: string, limits: ZipLimits = DEFAULT_LIMITS): 
     const f = XLSX.CFB.find(zip, `/${name}`);
     return f?.content ? dec.decode(f.content as Uint8Array) : null;
   };
-  return { path, name: basename(path), bytes: buf.length, sha256, kind, entries, part, hasPart: (n) => names.has(n), book };
+  return { path, name: basename(path), bytes: buf.length, sha256, kind, entries, part, hasPart: (n) => names.has(n), data: buf, book };
 }

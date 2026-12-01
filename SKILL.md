@@ -22,9 +22,9 @@ Start with 90% done (a design target, not a measured result): OpenSilk already h
 
 ## Short path
 
-1. `npx -y github:hoanganh8389/excel-to-anything profile <file.xlsx> --out .excel-to-anything` (read-only, hashed; see references/inspect.md). Turn its `risks` and `unsupported` into questions.
-2. Write `business-doc.md` in the Clone Everything format; every `BR-n` names its evidence (`EV-n`, sheet!range).
-3. Write `questions.md`, highest impact first. **Wait for the user.**
+1. `npx -y github:hoanganh8389/excel-to-anything extract <file.xlsx> --out .excel-to-anything` (read-only, hashed, no model; see references/inspect.md). It recalculates every formula family, compares with the saved values, traces inputs and writes `excel-evidence.json`, `business-context.json`, `audit-report.json` and a draft `questions.md`.
+2. Write `business-doc.md` in the Clone Everything format from `business-context.json`; every `BR-n` names its evidence id (`EV-n`).
+3. Edit the drafted `questions.md` (add what only the user knows: roles, approvals), highest impact first. **Wait for the user.**
 4. `clone-everything check business-doc.md` must say READY, then `clone-everything spec business-doc.md --out .clone`.
 5. Follow the Clone Everything skill from its step 3 (build on the routed kit).
 6. Every checked Excel output becomes a test next to the `AT-n` tests. Report checked / passed / failed / unsupported with the denominator.

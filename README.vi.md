@@ -80,18 +80,25 @@ Với file của bạn: `Biến sales.xlsx thành ứng dụng` cũng chạy nh�
 4. chạy `check` và `spec` của Clone Everything, rồi dựng trên kit mà Clone Everything chọn;
 5. biến mỗi kiểm thử nghiệm thu và mỗi kết quả Excel đã kiểm thành một test tự động.
 
-### Khảo sát workbook không cần AI
+### Đọc nghiệp vụ ra khỏi workbook, không cần AI
 
-Bước xác định đầu tiên đã chạy được. Đọc file một lần, băm SHA-256, không bao giờ ghi đè, không cần model hay mạng:
+Các bước xác định đã chạy được. Đọc file một lần, băm SHA-256, không bao giờ ghi đè, không cần model hay mạng:
 
 ```bash
-npx -y github:hoanganh8389/excel-to-anything inspect sales.xlsx            # tóm tắt
-npx -y github:hoanganh8389/excel-to-anything profile sales.xlsx --out .excel-to-anything   # JSON cho agent
+npx -y github:hoanganh8389/excel-to-anything extract sales.xlsx --out .excel-to-anything
 ```
 
-Công cụ tìm bảng (nhiều bảng một sheet, tiêu đề nhiều dòng, dòng tổng), kiểu cột, khoá, mã có số 0 đầu, liên kết giữa các bảng, họ công thức, và những gì chưa xử lý được (macro, liên kết ngoài, Power Query, `.xls` cũ). Giá trị ô không xuất ra trừ khi bạn thêm `--samples`. Schema: [contracts/workbook-profile.schema.json](contracts/workbook-profile.schema.json).
+```text
+Rules found (formula families, in column names)
+  EV-001 Stock[In] = SUMIFS(In[Qty],In[Item],[Item])   [4/4 match saved values]
+  EV-003 Stock[Closing] = [Opening]+[In]-[Out]   [4/4 match saved values]
+Other evidence
+  EV-006 reference: In[Item] refers to Stock[Item]
+```
 
-**Trạng thái:** P1 (khảo sát) đã chạy; tính lại công thức, bằng chứng và kiểm khớp kết quả là bước tiếp theo ([lộ trình](#lộ-trình)). Tới lúc đó skill vẫn điều khiển coding agent cho các bước này.
+Mọi công thức được một engine độc lập ([Formualizer](https://github.com/PSU3D0/formualizer)) tính lại và so với giá trị Excel đã lưu, nên file lưu giá trị cũ sẽ bị phát hiện. Mỗi quy tắc được viết bằng tên cột, kèm các ô đầu vào nó thật sự đọc. Thư mục chạy có `excel-evidence.json`, `business-context.json` (gói gọn cho agent: 1,2 KB cho workbook 4,9 MB, 20.000 dòng), `audit-report.json` và bản nháp `questions.md` xếp theo mức ảnh hưởng: tiền, định danh, quy trình. Không tệp nào chứa giá trị ô. `inspect` chỉ in cấu trúc: bảng (nhiều bảng một sheet, tiêu đề nhiều dòng, dòng tổng), khoá, liên kết, phần chưa hỗ trợ (macro, liên kết ngoài, Power Query, `.xls` cũ).
+
+**Trạng thái:** P1 (khảo sát) và P2 (bằng chứng) đã chạy. Tiếp theo: ứng dụng đầu tiên dựng trọn vẹn từ một workbook ([lộ trình](#lộ-trình)).
 
 ## Ví dụ: bảng báo giá
 
@@ -128,7 +135,7 @@ Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, s�
 | --- | --- | --- |
 | P0 | Nghiên cứu, ma trận tái sử dụng, rà giấy phép, PoC trên workbook tổng hợp, ADR | PoC xong, ADR chờ duyệt ([kết quả](docs/research/poc-results.md)) |
 | P1 | `inspect` / `profile`: hồ sơ workbook chỉ đọc | **xong** ([ghi chép](docs/phases/P1-inspect.md)) |
-| P2 | Họ công thức, truy vết, kiểm toán, gói bằng chứng | kế hoạch |
+| P2 | `extract`: tính lại, truy vết, kiểm toán, gói bằng chứng và ngữ cảnh | **xong** ([ghi chép](docs/phases/P2-evidence.md)) |
 | P3 | Tài liệu nghiệp vụ + câu hỏi, cầu nối Clone Everything | skill chạy được, CLI kế hoạch |
 | P4 | Lát dọc đầu tiên: workbook báo giá hoặc tài sản → ứng dụng trên agent-kit | kế hoạch |
 | P5 | Chạy thử di chuyển dữ liệu, đối soát, cổng khớp kết quả | kế hoạch |

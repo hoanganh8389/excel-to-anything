@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/excel-to-anything/blob/main/contracts/excel-evidence.schema.json",
+  "title": "excel_evidence@1",
+  "description": "Evidence written by `excel-to-anything extract`: every rule and fact found in the workbook with its source range. A person moves entries from observed / inferred to confirmed or rejected; BR-n and AT-n in the business document cite these ids. No cell values.",
+  "type": "object",
+  "required": ["schema", "note", "source", "engine", "evidence"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "excel_evidence@1" },
+    "note": { "type": "string" },
+    "source": {
+      "type": "object", "required": ["name", "sha256"], "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+    },
+    "engine": {
+      "type": "object", "required": ["name", "recalcMs", "excluded"], "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "recalcMs": { "type": "integer" }, "excluded": { "type": "array", "items": { "type": "string" } } }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "state", "sheet", "range", "reads"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^EV-\\d{3,}$" },
+          "kind": { "enum": ["formula", "validation", "reference", "key"] },
+          "state": { "enum": ["observed", "inferred", "confirmed", "rejected", "unknown", "unsupported"] },
+          "sheet": { "type": "string" },
+          "range": { "type": "string" },
+          "reads": { "type": "string" },
+          "formula": { "type": "string" },
+          "r1c1": { "type": "string" },
+          "family": { "type": "string", "pattern": "^FF-\\d{3,}$" },
+          "target": { "type": "string" },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "flags": { "type": "array", "items": { "type": "string" } },
+          "inputs": { "type": "array", "items": { "type": "string" } },
+          "via": { "type": "array", "items": { "type": "string" } },
+          "basis": { "type": "string" },
+          "recalc": {
+            "type": "object",
+            "required": ["checked", "matchesCache", "differsFromCache", "noCache", "errors", "excluded", "differing"],
+            "additionalProperties": false,
+            "properties": {
+              "checked": { "type": "integer" }, "matchesCache": { "type": "integer" }, "differsFromCache": { "type": "integer" },
+              "noCache": { "type": "integer" }, "errors": { "type": "integer" }, "excluded": { "type": "integer" },
+              "differing": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

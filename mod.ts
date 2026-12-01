@@ -12,3 +12,7 @@ export type { ZipLimits } from './src/workbook/zip.ts';
 export { families, toR1C1, functionsOf } from './src/formulas/families.ts';
 export type { Family } from './src/formulas/families.ts';
 export type { Region, Column } from './src/profiling/regions.ts';
+export { extract } from './src/evidence/extract.ts';
+export type { Extraction, Evidence, EvidenceFile, AuditReport, ContextPack } from './src/evidence/extract.ts';
+export { recalculate } from './src/formulas/engine.ts';
+export type { Engine, CellRef } from './src/formulas/engine.ts';

@@ -56,6 +56,33 @@ function codeSegments(f: string): Array<{ code: boolean; text: string }> {
 // sheet prefix ('Sheet 1'! or Sheet1! or [Book.xlsx]Sheet1!), then a cell, a column range or a row range
 const REF = /((?:'(?:[^']|'')+'|\[[^\]]+\][\w.]+|[A-Za-z_][\w.]*)!)?(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?![\w(])|((?:'(?:[^']|'')+'|[A-Za-z_][\w.]*)!)?(\$?)([A-Za-z]{1,3}):(\$?)([A-Za-z]{1,3})(?![\w(])/g;
 
+export interface RefMatch { sheet?: string; col: number; row?: number; colEnd?: number; rowEnd?: number; absRow?: boolean; absCol?: boolean }
+
+const CELL_RANGE = /((?:'(?:[^']|'')+'|[A-Za-z_][\w.]*)!)?\$?([A-Za-z]{1,3})\$?(\d+):\$?([A-Za-z]{1,3})\$?(\d+)(?![\w(])/g;
+
+/** Replace every cell, cell-range or column reference outside string literals with what `fn` returns (null keeps it). */
+export function mapRefs(formula: string, fn: (ref: RefMatch, text: string) => string | null): string {
+  const unq = (s?: string) => s ? s.slice(0, -1).replace(/^'|'$/g, '').replace(/''/g, "'") : undefined;
+  return codeSegments(formula.replace(/^=/, '')).map((seg) => {
+    if (!seg.code) return seg.text;
+    // replaced text is parked behind placeholders so the second pass never re-reads a replacement
+    const parked: string[] = [];
+    const park = (s: string) => `\u0001${parked.push(s) - 1}\u0001`;
+    const ranged = seg.text.replace(CELL_RANGE, (m, sheet, c1, r1, c2, r2, offset: number, whole: string) => {
+      if (/[\w.]/.test(whole[offset - 1] ?? '') && !sheet) return m;
+      const out = fn({ sheet: unq(sheet), col: colNum(c1), row: +r1, colEnd: colNum(c2), rowEnd: +r2 }, m);
+      return out === null ? m : park(out);
+    });
+    return ranged.replace(REF, (m, sheet, absC, c, absR, r, sheet2, _absC1, c1, _absC2, c2, offset: number, whole: string) => {
+      const before = whole[offset - 1] ?? '';
+      if (/[\w.]/.test(before) && !sheet && !sheet2) return m;
+      if (c1 !== undefined) return fn({ sheet: unq(sheet2), col: colNum(c1), colEnd: colNum(c2) }, m) ?? m;
+      if (colNum(c) > 16384) return m;
+      return fn({ sheet: unq(sheet), col: colNum(c), row: +r, absRow: !!absR, absCol: !!absC }, m) ?? m;
+    }).replace(/\u0001(\d+)\u0001/g, (_m, i) => parked[+i]);
+  }).join('');
+}
+
 export function toR1C1(formula: string, row: number, col: number): { r1c1: string; refs: string[] } {
   const refs: string[] = [];
   const text = codeSegments(formula.replace(/^=/, '')).map((seg) => {
@@ -110,7 +137,7 @@ export function families(cells: FormulaCell[], known?: Set<string>): Family[] {
     if (fns.some((f) => DYNAMIC_REF.has(f))) flags.push('dynamic-reference');
     if (/\[[^\]]+\]/.test(list[0].formula.replace(/"(?:[^"]|"")*"/g, '')) && /!/.test(list[0].formula)) flags.push('external-reference');
     if (known) for (const f of fns) if (!known.has(f)) flags.push(`unknown-function:${f}`);
-    if (/\b(?:\d+\.\d+|\d{2,})\b/.test(r1c1.replace(/R\[?-?\d*\]?C\[?-?\d*\]?|R\d+|C\d+|"(?:[^"]|"")*"/g, ''))) flags.push('literal-constant');
+    if (/\b(?:\d+\.\d+|\d{2,})\b/.test(r1c1.replace(/R\[?-?\d*\]?C\[?-?\d*\]?|R\d+|C\d+|"(?:[^"]|"")*"|'(?:[^']|'')*'!|\[[^\]]*\]/g, ''))) flags.push('literal-constant');
     if (fns.includes('IFERROR') || fns.includes('IFNA')) flags.push('error-masking');
     out.push({
       id: '', sheet, r1c1, example: list[0].formula, ranges, count: list.length,
