@@ -1,0 +1,9 @@
+.excel-to-anything/
+.clone/
+node_modules/
+# real workbooks never go in the repo; synthetic fixtures live under examples/ and tests/fixtures/
+*.xlsx
+*.xlsm
+*.xls
+!examples/**/*.xlsx
+!tests/fixtures/**/*.xlsx

@@ -1,0 +1,25 @@
+{
+  "schema": "excel_evidence@0",
+  "note": "Draft sidecar format (P2 will publish a JSON Schema). Source is the synthetic workbook in quotation.md.",
+  "source": { "file": "quotation.md", "kind": "synthetic-description", "sha256": null },
+  "evidence": [
+    { "id": "EV-001", "sheet": "Lines", "range": "F2:F500", "formula": "=ROUND(D2*E2*(1-G2),0)", "r1c1": "=ROUND(RC[-2]*RC[-1]*(1-RC[1]),0)", "state": "confirmed", "rule": "BR-1", "tests": ["AT-1"] },
+    { "id": "EV-002", "sheet": "Quote", "range": "C10", "formula": "=SUMIFS(Lines!F:F,Lines!A:A,B3)", "state": "confirmed", "rule": "BR-3", "tests": ["AT-3"] },
+    { "id": "EV-003", "sheet": "Lines", "range": "C2:C500", "formula": "=IFERROR(VLOOKUP(B2,Items!A:C,2,FALSE),\"\")", "state": "observed", "note": "item name lookup; replaced by item master data" },
+    { "id": "EV-004", "sheet": "Lines", "range": "E2:E500", "formula": "=IFERROR(VLOOKUP(B2,Items!A:C,3,FALSE),0)", "state": "confirmed", "rule": "BR-4", "tests": ["AT-4"], "deviation": "Excel defaults a missing price to 0; the app refuses to send instead (Q1)." },
+    { "id": "EV-005", "sheet": "Lines", "range": "G2:G500", "validation": "decimal between 0 and 0.3", "state": "confirmed", "rule": "BR-2", "tests": ["AT-2"] },
+    { "id": "EV-006", "sheet": "Quote", "range": "C11", "formula": "=ROUND(C10*0.08,0)", "state": "confirmed", "rule": "BR-6", "tests": ["AT-6"], "deviation": "Hard-coded 8% moves to accounting settings (Q2)." },
+    { "id": "EV-007", "sheet": "Quote", "range": "B4", "value": "free-text customer name", "state": "confirmed", "note": "customer becomes partner master data (Q3)" },
+    { "id": "EV-008", "sheet": "Quote", "range": "B7", "validation": "list Draft, Sent, Won, Lost", "state": "confirmed", "note": "workflow draft -> sent -> won / lost (Q4)" },
+    { "id": "EV-009", "sheet": "Quote", "range": "B6", "formula": "=B5+15", "state": "confirmed", "rule": "BR-5", "tests": ["AT-5"] }
+  ],
+  "parity": {
+    "checked": [
+      { "cell": "Lines!F2", "excel": 3000000, "test": "AT-1" },
+      { "cell": "Lines!F3", "excel": 1620000, "test": "AT-3" },
+      { "cell": "Quote!C10", "excel": 4620000, "test": "AT-3" },
+      { "cell": "Quote!C11", "excel": 369600, "test": "AT-6" }
+    ],
+    "denominator": "4 money outputs in scope; 4 mapped to tests; app not built in this example"
+  }
+}
