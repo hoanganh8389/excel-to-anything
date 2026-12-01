@@ -8,13 +8,18 @@
 
 ## Tools
 
-Use what is installed, in this order, and record which:
+Run the deterministic inspector first; it never writes the workbook and needs no model or network:
 
-- Python `openpyxl`: open twice, `load_workbook(path, read_only=True, data_only=False)` for formulas, `data_only=True` for cached values. Never call `save`.
-- Node `exceljs`: `workbook.xlsx.readFile(path)`; formulas in `cell.formula`, cached results in `cell.result`.
-- If neither exists, ask before installing one into a throwaway environment.
+```bash
+npx -y github:hoanganh8389/excel-to-anything profile <file.xlsx> --out .excel-to-anything
+# from a clone: node cli.ts profile <file.xlsx> --out .excel-to-anything
+```
 
-Cached values are observations, not truth: a file saved without recalculation can hold stale results.
+It writes `.excel-to-anything/<run-id>/manifest.json` (hash, tool versions) and `workbook-profile.json` (schema `contracts/workbook-profile.schema.json`): sheets, regions with header rows and total rows, column types, candidate keys, references between tables (lookup formulas are the strongest evidence), formula families in R1C1, and `unsupported` / `risks` findings. Exit code 3 means the file was refused (truncated, legacy `.xls`, password-protected, too large): tell the user why, do not work around it.
+
+No cell values are in the profile unless `--samples` is given. Ask before using it on real data.
+
+Only when you need something the profile does not have (comments, conditional formats, cached values of a few cells), read the file with a library in read-only mode (Python `openpyxl` with `read_only=True`, or SheetJS), never save it. Cached values are observations, not truth: a file saved without recalculation can hold stale results.
 
 ## workbook-profile.json
 

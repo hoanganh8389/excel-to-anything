@@ -1,0 +1,47 @@
+{
+  "name": "excel-to-anything",
+  "version": "0.2.0-dev",
+  "description": "Excel to app: inspect a spreadsheet read-only, recover its business rules with evidence, and hand it to Clone Everything to build a working business application on OpenSilk. Start with 90% done (target). Just add your Excel.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "excel-to-anything": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/mod.js"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "files": [
+    "dist/",
+    "SKILL.md",
+    "skills/",
+    "contracts/",
+    "README.md",
+    "README.vi.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test --no-warnings tests/*.test.ts",
+    "build": "node --no-warnings scripts/build.mjs",
+    "prepare": "node --no-warnings scripts/build.mjs",
+    "fixtures": "node tests/fixtures/make.mjs"
+  },
+  "dependencies": {
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hoanganh8389/excel-to-anything.git"
+  },
+  "keywords": [
+    "excel",
+    "xlsx",
+    "spreadsheet",
+    "excel-to-app",
+    "agent-skills",
+    "opensilk",
+    "clone-everything"
+  ]
+}

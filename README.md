@@ -80,7 +80,31 @@ With your own file: `Turn sales.xlsx into an app` works the same way. The agent:
 4. runs Clone Everything `check` and `spec`, then builds on the kit Clone Everything routes to;
 5. turns each acceptance test and each checked Excel output into an automated test.
 
-**Status:** research stage. Today the skill drives your coding agent with the spreadsheet tools it already has. The deterministic `excel-to-anything` CLI (inspect, profile, evidence, migrate, verify without an AI model) is **planned**; see the [roadmap](#roadmap).
+### Inspect a workbook without AI
+
+The first deterministic step ships now. It reads the file once, hashes it, never writes it, and needs no model or network:
+
+```bash
+npx -y github:hoanganh8389/excel-to-anything inspect sales.xlsx            # summary
+npx -y github:hoanganh8389/excel-to-anything profile sales.xlsx --out .excel-to-anything   # JSON for your agent
+```
+
+```text
+$ npx -y github:hoanganh8389/excel-to-anything inspect research/poc/fixtures/quotation.xlsx   # excerpt
+Lines: 49 cells, 18 formulas
+  RG-005 A1:G7 table: 1 header row(s), 6 rows
+      B Item code: text, leading zeros, → Items!A (Item code) by VLOOKUP FF-005
+      F Amount: derived
+Formula families (22 formulas → 7 families)
+  FF-007 Lines!F2:F7 ×6  ROUND(D2*E2*(1-G2),0)
+Questions to ask
+  RISK-LITERAL-CONSTANT Quote!C11: a rate, fee or limit hidden in a formula: ask who owns it (settings, master data, accounting)
+  RISK-ERROR-MASKING Lines!E2:E7: an error is replaced by a value that reads as data (e.g. a missing price becomes 0): ask what should happen
+```
+
+It finds tables (several per sheet, multi-row headers, total rows), column types, keys, codes with leading zeros, links between tables, formula families, and what it cannot handle (macros, external links, Power Query, legacy `.xls`). Cell values stay out of the output unless you pass `--samples`. Schema: [contracts/workbook-profile.schema.json](contracts/workbook-profile.schema.json).
+
+**Status:** P1 (inspect) works; recalculation, evidence and parity checks are next ([roadmap](#roadmap)). Until then the skill drives your coding agent for those steps.
 
 ## Example: a quotation sheet
 
@@ -116,7 +140,7 @@ Excel to Anything is the input layer only. It does not build a second framework,
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | P0 | Research, reuse matrix, license audit, PoC on synthetic workbooks, ADR | PoC done, ADR proposed ([results](docs/research/poc-results.md)) |
-| P1 | `inspect`: read-only workbook profile | planned |
+| P1 | `inspect` / `profile`: read-only workbook profile | **done** ([notes](docs/phases/P1-inspect.md)) |
 | P2 | Formula families, lineage, audit, evidence pack | planned |
 | P3 | Business document + questions, Clone Everything bridge | skill works today, CLI planned |
 | P4 | First vertical slice: quotation or asset workbook → app on agent-kit | planned |
