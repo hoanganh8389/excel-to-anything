@@ -101,7 +101,19 @@ Other evidence
 
 Every formula is recalculated by an independent engine ([Formualizer](https://github.com/PSU3D0/formualizer)) and compared with what Excel saved, so a file saved with stale values is caught. Each rule is written in column names, with the inputs it really reads. The run folder holds `excel-evidence.json`, `business-context.json` (a compact pack for your agent: 1.2 KB for a 4.9 MB, 20,000-row workbook), `audit-report.json` and a draft `questions.md` ordered by impact: money, identity, workflow. Cell values stay out of every file. `inspect` prints the structure only: tables (several per sheet, multi-row headers, total rows), keys, links, what is unsupported (macros, external links, Power Query, legacy `.xls`).
 
-**Status:** P1 (inspect) and P2 (evidence) work. Next: the first app built end to end from a workbook ([roadmap](#roadmap)).
+### From workbook to BusinessSpec, with a person in the loop
+
+```bash
+e2a="npx -y github:hoanganh8389/excel-to-anything"
+$e2a draft sales.xlsx --out .excel-to-anything     # evidence + business-doc.md + questions.md
+#   you: replace every <to confirm: …>, answer the money and identity questions
+$e2a check .excel-to-anything/<run> --source sales.xlsx   # gate: READY or exit 4 with the reasons
+$e2a spec  .excel-to-anything/<run> --source sales.xlsx   # .clone/business-spec.json for Clone Everything
+```
+
+The draft only states what the workbook proves: records, the shared lists they point to (item, customer, branch…), the workflow read from a status list, one rule per formula family and one acceptance test per rule, each citing its evidence. What only you know (purpose, roles, who owns a rate) stays `<to confirm: …>`. The gate stays closed while those are open, while a money or identity question has no answer, while a rule has no evidence and is not marked `(new requirement)`, or when the workbook changed since extract. `spec` then calls Clone Everything's own code (pinned) and writes `traceability.json`: every `BR-n` and `AT-n` back to the cells it came from.
+
+**Status:** P1 (inspect), P2 (evidence) and P3 (business document and gate) work. Next: the first app built end to end from a workbook ([roadmap](#roadmap)).
 
 ## Example: a quotation sheet
 
@@ -139,7 +151,7 @@ Excel to Anything is the input layer only. It does not build a second framework,
 | P0 | Research, reuse matrix, license audit, PoC on synthetic workbooks, ADR | PoC done, ADR proposed ([results](docs/research/poc-results.md)) |
 | P1 | `inspect` / `profile`: read-only workbook profile | **done** ([notes](docs/phases/P1-inspect.md)) |
 | P2 | `extract`: recalculation, lineage, audit, evidence and context pack | **done** ([notes](docs/phases/P2-evidence.md)) |
-| P3 | Business document + questions, Clone Everything bridge | skill works today, CLI planned |
+| P3 | `draft` / `check` / `spec`: business document, questions, gate, Clone Everything bridge | **done** ([notes](docs/phases/P3-handoff.md)) |
 | P4 | First vertical slice: quotation or asset workbook → app on agent-kit | planned |
 | P5 | Migration dry-run, reconciliation, parity gate | planned |
 | P6 | CRM, inventory, sales → accounting routes | planned |

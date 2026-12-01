@@ -4,26 +4,98 @@
   "title": "excel_business_context@1",
   "description": "Compact context pack written by `excel-to-anything extract` for the agent that drafts the business document: tables, forms, rules in column names, validations, ordered questions, unsupported parts. Names and formulas only, no cell values.",
   "type": "object",
-  "required": ["schema", "note", "source", "tables", "forms", "rules", "validations", "questions", "unsupported"],
+  "required": [
+    "schema",
+    "note",
+    "source",
+    "tables",
+    "forms",
+    "rules",
+    "validations",
+    "questions",
+    "unsupported"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema": { "const": "excel_business_context@1" },
-    "note": { "type": "string" },
+    "schema": {
+      "const": "excel_business_context@1"
+    },
+    "note": {
+      "type": "string"
+    },
     "source": {
-      "type": "object", "required": ["name", "sha256"], "additionalProperties": false,
-      "properties": { "name": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+      "type": "object",
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
     },
     "tables": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["sheet", "range", "rows", "columns"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "sheet",
+          "range",
+          "rows",
+          "columns"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "sheet": { "type": "string" }, "range": { "type": "string" }, "caption": { "type": "string" }, "rows": { "type": "integer" },
+          "name": {
+            "type": "string",
+            "description": "table label used in rules: the sheet when it holds one table, else the caption, else Sheet#n"
+          },
+          "sheet": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "integer"
+          },
           "columns": {
             "type": "array",
             "items": {
-              "type": "object", "required": ["name", "type"], "additionalProperties": false,
-              "properties": { "name": { "type": "string" }, "type": { "type": "string" }, "key": { "const": true }, "refersTo": { "type": "string" }, "rule": { "type": "string", "pattern": "^EV-\\d{3,}$" } }
+              "type": "object",
+              "required": [
+                "name",
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "key": {
+                  "const": true
+                },
+                "refersTo": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string",
+                  "pattern": "^EV-\\d{3,}$"
+                }
+              }
             }
           }
         }
@@ -31,26 +103,131 @@
     },
     "forms": {
       "type": "array",
-      "items": { "type": "object", "required": ["sheet", "range", "fields"], "additionalProperties": false, "properties": { "sheet": { "type": "string" }, "range": { "type": "string" }, "fields": { "type": "array", "items": { "type": "string" } } } }
+      "items": {
+        "type": "object",
+        "required": [
+          "sheet",
+          "range",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sheet": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     },
     "rules": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["ev", "where", "reads", "inputs", "flags"], "additionalProperties": false,
-        "properties": { "ev": { "type": "string" }, "where": { "type": "string" }, "reads": { "type": "string" }, "inputs": { "type": "array", "items": { "type": "string" } }, "flags": { "type": "array", "items": { "type": "string" } } }
+        "type": "object",
+        "required": [
+          "ev",
+          "where",
+          "reads",
+          "inputs",
+          "flags"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ev": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
+          },
+          "reads": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       }
     },
     "validations": {
       "type": "array",
-      "items": { "type": "object", "required": ["ev", "where", "reads"], "additionalProperties": false, "properties": { "ev": { "type": "string" }, "where": { "type": "string" }, "reads": { "type": "string" } } }
+      "items": {
+        "type": "object",
+        "required": [
+          "ev",
+          "where",
+          "reads"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ev": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
+          },
+          "reads": {
+            "type": "string"
+          }
+        }
+      }
     },
     "questions": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["id", "ask", "evidence", "impact"], "additionalProperties": false,
-        "properties": { "id": { "type": "string", "pattern": "^Q\\d+$" }, "ask": { "type": "string" }, "evidence": { "type": "array", "items": { "type": "string" } }, "impact": { "enum": ["money", "identity", "workflow", "other"] } }
+        "type": "object",
+        "required": [
+          "id",
+          "ask",
+          "evidence",
+          "impact"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^Q\\d+$"
+          },
+          "ask": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "impact": {
+            "enum": [
+              "money",
+              "identity",
+              "workflow",
+              "other"
+            ]
+          }
+        }
       }
     },
-    "unsupported": { "type": "array", "items": { "type": "string" } }
+    "unsupported": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   }
 }

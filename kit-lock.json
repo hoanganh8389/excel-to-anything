@@ -2,7 +2,7 @@
   "schema": "excel_to_anything_kit_lock@0",
   "readOn": "2026-12-01",
   "note": "Versions Excel to Anything was checked against. Never build from a floating main; update this file in a PR with the reason.",
-  "cloneEverything": { "repo": "hoanganh8389/clone-everything", "version": "0.2.0", "commit": "c5d397fc7b55", "spec": "clone_everything_spec@2" },
+  "cloneEverything": { "repo": "hoanganh8389/clone-everything", "version": "0.2.0", "commit": "9df7aa9f2cc7", "spec": "clone_everything_spec@2", "use": "runtime dependency since P3 (checkDoc, toSpec, acceptanceChecklist, buildReportSkeleton)" },
   "kits": {
     "opensilk-agent-kit": { "commit": "2c1f7f435548", "core": { "open-silk": "v0.7.0" } },
     "opensilk-crm-kit": { "commit": "d48d471c963f", "core": { "open-silk": "v0.7.0" } },

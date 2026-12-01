@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P3 `draft` / `check` / `spec`: a Clone Everything business document drafted from the evidence (records, master data, reports, workflow from status lists, one rule per formula family with its EV id, one acceptance test per rule, out of scope), the gate (Clone Everything check + answered money / identity questions + provenance of every BR / AT + unchanged workbook), and the BusinessSpec written by Clone Everything's pinned code with `traceability.json`. Schema `traceability`. 42 tests.
+- Clone Everything is a runtime dependency pinned to commit 9df7aa9 (installable from GitHub since clone-everything#5).
 - P2 `extract`: recalculation with Formualizer, rules written in column names, inputs from the dependency trace, saved vs recalculated values (stale caches caught), circular / unknown-function / external findings, `business-context.json` and draft `questions.md` ordered by impact. Schemas `excel-evidence`, `business-context`. 35 tests.
 - Corrected a P0 finding: the ExcelJS reader, not the writer, drops saved values equal to 0 or empty.
 - P1 `inspect` / `profile`: read-only workbook profile (safe loader with ZIP limits, OOXML scan, regions and headers, column profiles, keys and references, formula families, unsupported and risk findings), schema `contracts/workbook-profile.schema.json`, 25 tests. Runtime dependency: SheetJS CE only.
