@@ -16,6 +16,6 @@ One workbook can hold several bounded contexts (purchasing, stock, accounting). 
 ## Domain guardrails
 
 - Accounting (cash, invoices, receivables, ledgers): only through the accounting kit's posting gate. No account numbers, tax rates or costing in your code; never derive journal entries from `SUMIFS` columns.
-- Customers / CRM: identity by ID; a name is not an identity; merge only with the user's approval.
+- Customers / CRM: identity by ID; a name is not an identity; merge only with the user's approval. In the migration plan use field types `phone` / `email` and `identity` on the table (`examples/crm/migration-plan.json`): duplicates are kept once, look-alikes go to review.
 - Stock: one authority per item and warehouse; Excel's "received − issued" is not a costing method.
 - POS / retail: no POS kit is published yet. Build a sales app on erp-kit or agent-kit and say so; do not call it a POS integration.

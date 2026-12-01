@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const XLSX: any = require('xlsx');
 
-export type FieldType = 'text' | 'code' | 'decimal' | 'integer' | 'date' | 'bool';
+export type FieldType = 'text' | 'code' | 'decimal' | 'integer' | 'date' | 'bool' | 'phone' | 'email';
 export interface FieldSpec {
   column?: string;
   cell?: string;
@@ -33,6 +33,8 @@ export interface TargetSpec {
   body?: string[];
   /** Property that receives the workbook row reference, so the app keeps it (e.g. "sourceRef"). */
   sourceRefField?: string;
+  /** Body shaped as the API wants it: "$field" is replaced by the row value; an object whose placeholders are all empty is dropped from its array. Overrides body. */
+  bodyTemplate?: unknown;
   /** Where the created id is in the response (dot path, e.g. "data.id"). */
   id?: string;
   /** Which --token to use. */
@@ -44,6 +46,14 @@ export interface TableSpec {
   form?: { sheet: string };
   fields: Record<string, FieldSpec>;
   key?: string;
+  /**
+   * Identity fields (e.g. ["phone", "email"]): a row needs at least one; rows sharing an identity value are the same
+   * party. Same identity and same name (accents and case ignored) → duplicate, kept once. Same identity, different
+   * name → rejected for a person to review. A name alone never identifies anyone, and never merges two rows.
+   */
+  identity?: string[];
+  /** Field holding the display name used by the identity rules. */
+  nameField?: string;
   parent?: { table: string; field: string };
   target?: TargetSpec;
 }
@@ -69,12 +79,24 @@ export interface MigrationPlan {
   deviations?: Array<{ target: string; cells?: string[]; decision: string }>;
 }
 
-export interface StagedRow { ref: string; sheet: string; row: number | null; status: 'accepted' | 'rejected'; reason?: string; rule?: string; values: Record<string, string> }
+export interface StagedRow { ref: string; sheet: string; row: number | null; status: 'accepted' | 'rejected'; reason?: string; rule?: string; duplicateOf?: string; values: Record<string, string> }
 export interface StagedTable { name: string; sourceRows: number; accepted: number; rejected: number; balanced: boolean; sums: Record<string, { source: string; accepted: string; rejected: string }>; rows: StagedRow[] }
 export interface Staging { schema: 'excel_to_anything_reconciliation@1'; source: { name: string; sha256: string }; balanced: boolean; tables: StagedTable[] }
 
 const dec = (s: string) => { const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(s); if (!m) return null; const f = (m[3] ?? '').padEnd(12, '0').slice(0, 12); const v = BigInt(m[2]) * 10n ** 12n + BigInt(f || '0'); return m[1] ? -v : v; };
 const fmt = (v: bigint) => { const neg = v < 0n; const a = neg ? -v : v; const s = a.toString().padStart(13, '0'); const int = s.slice(0, -12), frac = s.slice(-12).replace(/0+$/, ''); return `${neg ? '-' : ''}${int}${frac ? `.${frac}` : ''}`; };
+
+/** Vietnamese numbers to E.164 (+84…); other numbers kept with their +country code. */
+export function normalizePhone(raw: string): string | null {
+  let d = raw.trim().replace(/[\s.()-]/g, '');
+  if (/^00/.test(d)) d = `+${d.slice(2)}`;
+  if (/^\+\d{8,15}$/.test(d)) return d;
+  if (/^84\d{9,10}$/.test(d)) return `+${d}`;
+  if (/^0\d{9,10}$/.test(d)) return `+84${d.slice(1)}`;
+  if (/^[35789]\d{8}$/.test(d)) return `+84${d}`; // a leading zero lost by Excel
+  return null;
+}
+export const foldName = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
 
 function coerce(raw: { v: unknown; t?: string; w?: string } | undefined, type: FieldType, date1904: boolean): { ok: true; value: string } | { ok: false; why: string } | null {
   if (!raw || raw.t === 'z' || raw.v === undefined || raw.v === null || String(raw.v).trim() === '') return null;
@@ -97,6 +119,8 @@ function coerce(raw: { v: unknown; t?: string; w?: string } | undefined, type: F
     }
     case 'bool': return typeof v === 'boolean' ? { ok: true, value: String(v) } : /^(true|false|yes|no|1|0)$/i.test(String(v).trim()) ? { ok: true, value: String(/^(true|yes|1)$/i.test(String(v).trim())) } : { ok: false, why: `"${v}" is not yes / no` };
     case 'code': return { ok: true, value: typeof v === 'number' && raw.w ? raw.w.trim() : String(v).trim() };
+    case 'phone': { const p = normalizePhone(typeof v === 'number' ? String(v) : String(v)); return p ? { ok: true, value: p } : { ok: false, why: `"${v}" is not a phone number` }; }
+    case 'email': { const e = String(v).trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? { ok: true, value: e } : { ok: false, why: `"${v}" is not an e-mail address` }; }
     default: return { ok: true, value: String(v).trim() };
   }
 }
@@ -157,6 +181,7 @@ export function stage(file: string, plan: MigrationPlan): Staging {
     }
     const rows: StagedRow[] = [];
     const keys = new Set<string>();
+    const identities = new Map<string, { ref: string; name: string; by: string }>();
     for (const src of sources) {
       const values: Record<string, string> = {};
       let reason: string | undefined, rule: string | undefined;
@@ -170,6 +195,16 @@ export function stage(file: string, plan: MigrationPlan): Staging {
         const bad = s.check ? checkValue(value, type, s.check) : null;
         if (bad) { reason ??= `${f} ${bad}`; rule ??= s.check?.rule; }
         if (s.ref && !accepted.get(s.ref)?.has(value)) { reason ??= `${f} = ${value} is not an accepted ${s.ref}`; }
+      }
+      if (!reason && t.identity?.length && !t.identity.some((f) => values[f])) reason = `no identity: needs ${t.identity.join(' or ')} (a name is not an identity)`;
+      if (!reason && t.identity?.length) {
+        const seen = t.identity.map((f) => values[f] && identities.get(`${f}:${values[f]}`)).find(Boolean);
+        if (seen) {
+          const same = t.nameField && foldName(values[t.nameField] ?? '') === foldName(seen.name);
+          rows.push({ ref: src.ref, sheet: sheetName, row: src.row, status: 'rejected', reason: same ? `duplicate of ${seen.ref} (same ${seen.by})` : `needs review: shares ${seen.by} with ${seen.ref} but the name differs`, duplicateOf: seen.ref, values });
+          continue;
+        }
+        for (const f of t.identity) if (values[f]) identities.set(`${f}:${values[f]}`, { ref: src.ref, name: t.nameField ? values[t.nameField] ?? '' : '', by: f });
       }
       if (!reason && t.key) {
         const k = values[t.key];
