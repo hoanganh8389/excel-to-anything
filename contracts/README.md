@@ -11,5 +11,6 @@ Excel to Anything reuses Clone Everything's schemas as they are (`business-spec`
 | `migration-plan.schema.json` (`excel_to_anything_migration_plan@1`) | written by a person / agent, read by `migrate` and `verify` | P5 |
 | `reconciliation.schema.json` (`excel_to_anything_reconciliation@1`) | `migrate` | P5 |
 | `parity-report.schema.json` (`excel_to_anything_parity_report@1`) | `verify` | P5 |
+| `routing-plan.schema.json` (`excel_to_anything_routing_plan@1`) | written by a person / agent, read by `draft --routing` | P6a |
 
-Planned: `routing-plan.schema.json` (P6). The hand-written [examples/quotation/evidence.json](../examples/quotation/evidence.json) predates `extract` (draft format `excel_evidence@0`).
+ The hand-written [examples/quotation/evidence.json](../examples/quotation/evidence.json) predates `extract` (draft format `excel_evidence@0`).

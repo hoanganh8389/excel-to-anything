@@ -78,3 +78,25 @@ console.log('wrote tests/fixtures: vietnamese-1904.xlsx, macro.xlsm, truncated.x
   XLSX.writeFile(wb, here('./udf-stale.xlsx').pathname.replace(/^\/([A-Za-z]:)/, '$1'), { bookType: 'xlsx' });
   console.log('wrote tests/fixtures/udf-stale.xlsx');
 }
+
+// 7. A small shop: products, purchases, sales, stock and daily cash in one workbook (P6 routing). Synthetic.
+{
+  const wb = XLSX.utils.book_new();
+  const products = XLSX.utils.aoa_to_sheet([['Product code', 'Name', 'Sale price'], ['0101', 'Rice 5kg', 120000], ['0102', 'Cooking oil 1L', 45000], ['0103', 'Fish sauce', 30000]]);
+  const purchases = XLSX.utils.aoa_to_sheet([['Receipt no', 'Date', 'Product code', 'Qty', 'Unit cost'], ['PN-01', 46357, '0101', 20, 100000], ['PN-01', 46357, '0102', 30, 38000], ['PN-02', 46359, '0103', 40, 24000]]);
+  const sales = XLSX.utils.aoa_to_sheet([['Invoice no', 'Date', 'Product code', 'Qty', 'Price', 'Amount'], ['HD-01', 46358, '0101', 3, null, null], ['HD-01', 46358, '0102', 2, null, null], ['HD-02', 46359, '0103', 5, null, null], ['HD-03', 46359, '0101', 1, null, null]]);
+  const prices = { '0101': 120000, '0102': 45000, '0103': 30000 };
+  const rowsS = [['0101', 3], ['0102', 2], ['0103', 5], ['0101', 1]];
+  rowsS.forEach(([code, qty], i) => { const r = i + 2; sales[`E${r}`] = { t: 'n', f: `VLOOKUP(C${r},Products!A:C,3,FALSE)`, v: prices[code] }; sales[`F${r}`] = { t: 'n', f: `ROUND(D${r}*E${r},0)`, v: qty * prices[code] }; });
+  for (const ws of [purchases, sales]) for (let r = 2; r <= 5; r++) if (ws[`B${r}`]) ws[`B${r}`].z = 'dd/mm/yyyy';
+  const stock = XLSX.utils.aoa_to_sheet([['Product code', 'In', 'Out', 'On hand'], ['0101'], ['0102'], ['0103']]);
+  const qin = { '0101': 20, '0102': 30, '0103': 40 }, qout = { '0101': 4, '0102': 2, '0103': 5 };
+  ['0101', '0102', '0103'].forEach((code, i) => { const r = i + 2; stock[`B${r}`] = { t: 'n', f: `SUMIFS(Purchases!D:D,Purchases!C:C,A${r})`, v: qin[code] }; stock[`C${r}`] = { t: 'n', f: `SUMIFS(Sales!D:D,Sales!C:C,A${r})`, v: qout[code] }; stock[`D${r}`] = { t: 'n', f: `B${r}-C${r}`, v: qin[code] - qout[code] }; });
+  stock['!ref'] = 'A1:D4';
+  const cash = XLSX.utils.aoa_to_sheet([['Date', 'Cash received'], [46358, null], [46359, null]]);
+  cash.B2 = { t: 'n', f: 'SUMIFS(Sales!F:F,Sales!B:B,A2)', v: 450000 }; cash.B3 = { t: 'n', f: 'SUMIFS(Sales!F:F,Sales!B:B,A3)', v: 270000 };
+  cash.A2.z = 'dd/mm/yyyy'; cash.A3.z = 'dd/mm/yyyy';
+  for (const [n, ws] of [['Products', products], ['Purchases', purchases], ['Sales', sales], ['Stock', stock], ['Cash', cash]]) XLSX.utils.book_append_sheet(wb, ws, n);
+  XLSX.writeFile(wb, here('./shop.xlsx').pathname.replace(/^\/([A-Za-z]:)/, '$1'), { bookType: 'xlsx' });
+  console.log('wrote tests/fixtures/shop.xlsx');
+}

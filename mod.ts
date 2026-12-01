@@ -17,6 +17,8 @@ export type { Extraction, Evidence, EvidenceFile, AuditReport, ContextPack } fro
 export { draftBusinessDoc } from './src/handoff/draft.ts';
 export type { Draft, Traceability, TraceLink } from './src/handoff/draft.ts';
 export { gate, spec, parseQuestions } from './src/handoff/gate.ts';
+export { splitDrafts } from './src/handoff/split.ts';
+export type { RoutingPlan, AppRoute, SplitResult } from './src/handoff/split.ts';
 export type { GateResult, GateFinding, SpecResult } from './src/handoff/gate.ts';
 export { loadPlan, stage } from './src/migration/stage.ts';
 export type { MigrationPlan, Staging, StagedRow, TableSpec, FieldSpec, ObserveSpec } from './src/migration/stage.ts';

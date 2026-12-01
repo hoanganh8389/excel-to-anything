@@ -141,7 +141,7 @@ test('excel-to-anything migrate + verify on the running app: VERIFIED, rerun rep
   const opts = { source: workbook, plan: loadPlan(planFile), api, tokens: { manager: t3.maria.token } };
   const good = await verify(run, opts);
   assert.equal(good.status, 'VERIFIED', JSON.stringify(good.reasons));
-  assert.deepEqual(good.summary, { inScope: 20, checked: 11, passed: 11, failed: 0, excluded: 9, unchecked: 0 });
+  assert.deepEqual(good.summary, { inScope: 20, checked: 11, passed: 11, failed: 0, deviations: 0, excluded: 9, unchecked: 0 });
   await sql.query(`UPDATE quotation_lines SET amount = amount + 1 WHERE tenant_id = ${tenant3} AND line_no = 2`);
   const bad = await verify(run, opts);
   assert.equal(bad.status, 'BLOCKED');

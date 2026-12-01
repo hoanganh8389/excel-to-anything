@@ -8,6 +8,9 @@
 
 ## Several apps in one workbook
 
+Write `routing-plan.json` with the user (`contracts/routing-plan.schema.json`, example `examples/shop/routing-plan.json`), then `e2a draft <file.xlsx> --routing routing-plan.json`: one `apps/<app>/business-doc.md` per app, gated one by one with `check` / `spec`. It refuses a rule that reads another app's table unless that app consumes an event from the owner.
+
+
 One workbook can hold several bounded contexts (purchasing, stock, accounting). Write one business document per app, run `clone-everything connect doc1.md doc2.md …`, and keep `routing-plan.json` with: app, primary kit, extra capabilities, data authority (which app owns which record), gaps. Each app has its own database and talks to the others through events (outbox / inbox), never through the other app's tables.
 
 ## Domain guardrails

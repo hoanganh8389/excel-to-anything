@@ -117,8 +117,8 @@ test('verify: VERIFIED when every output matches; the denominator counts exclude
     assert.equal(await quiet(() => main(['verify', run, '--plan', PLAN_FILE, '--source', WB, '--api', api, '--token', 'manager=m'])), 0);
     const r = JSON.parse(readFileSync(join(run, 'parity-report.json'), 'utf8'));
     assert.equal(r.status, 'VERIFIED');
-    assert.deepEqual(r.summary, { inScope: 20, checked: 11, passed: 11, failed: 0, excluded: 9, unchecked: 0 });
-    assert.equal(r.summary.inScope, r.summary.passed + r.summary.failed + r.summary.excluded + r.summary.unchecked);
+    assert.deepEqual(r.summary, { inScope: 20, checked: 11, passed: 11, failed: 0, deviations: 0, excluded: 9, unchecked: 0 });
+    assert.equal(r.summary.inScope, r.summary.passed + r.summary.failed + r.summary.deviations + r.summary.excluded + r.summary.unchecked);
     assert.deepEqual(r.targets.map((t: any) => [t.target, t.critical]), [['Quote[Valid until]', false], ['Quote!C10', true], ['Lines[Item name]', false], ['Lines[Unit price]', true], ['Lines[Amount]', true]]);
     assert.deepEqual(validate('parity-report.schema.json', r), []);
   } finally { app.server.close(); }
@@ -162,4 +162,23 @@ test('migrate refuses another workbook; verify without a migration is BLOCKED', 
   assert.equal(r.status, 'BLOCKED');
   assert.ok(r.reasons.some((x) => /run migrate first/.test(x)));
   rmSync(out, { recursive: true, force: true });
+});
+
+test('verify: an approved deviation is counted, not failed; a deviation elsewhere does not hide a failure', async () => {
+  const plan = loadPlan(PLAN_FILE);
+  const app = fakeApp({ wrongAmountOnLine: 2 }); const api = await app.start();
+  try {
+    const st = stage(WB, plan);
+    writeFileSync(join(run, 'migration/reconciliation.json'), JSON.stringify(st));
+    writeFileSync(join(run, 'migration/apply-log.json'), JSON.stringify(await apply(plan, st, api, { manager: 'm', sales: 's' })));
+    const approved = { ...plan, deviations: [{ target: 'Lines[Amount]', cells: ['Lines!F3'], decision: 'Q9: one đồng rounding credit (synthetic)' }, { target: 'Quote!C10', decision: 'follows Lines!F3' }] };
+    const ok = await verify(run, { source: WB, plan: approved, api, tokens: { manager: 'm' } });
+    assert.equal(ok.status, 'VERIFIED');
+    assert.equal(ok.summary.deviations, 2);
+    assert.deepEqual(ok.targets.find((t) => t.target === 'Lines[Amount]')!.approved, [{ cell: 'Lines!F3', expected: 1620000, observed: '1620001.00', decision: 'Q9: one đồng rounding credit (synthetic)' }]);
+    const elsewhere = await verify(run, { source: WB, plan: { ...plan, deviations: [{ target: 'Lines[Amount]', cells: ['Lines!F4'], decision: 'other row' }] }, api, tokens: { manager: 'm' } });
+    assert.equal(elsewhere.status, 'BLOCKED');
+    assert.deepEqual(validate('parity-report.schema.json', ok), []);
+    assert.deepEqual(validate('migration-plan.schema.json', approved), []);
+  } finally { app.server.close(); }
 });
