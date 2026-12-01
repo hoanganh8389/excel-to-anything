@@ -155,7 +155,7 @@ Excel to Anything is the input layer only. It does not build a second framework,
 | P4 | First vertical slice: quotation workbook → [running app on agent-kit](examples/quotation/app/) | **done** ([notes](docs/phases/P4-first-app.md)) |
 | P5 | `migrate` / `verify`: staged import with reconciliation, replay without duplicates, parity gate | **done** ([notes](docs/phases/P5-migrate-verify.md)) |
 | P6 | CRM, inventory, sales → accounting routes | in progress: one workbook → several apps ([P6a](docs/phases/P6a-routing.md)) and sales posted to a real open-ketoan ledger ([P6b](docs/phases/P6b-ledger.md), [example](examples/shop/ledger/)) done; CRM identities and duplicates done, writing contacts **blocked** by open-cake ([P6c](docs/phases/P6c-crm.md)) |
-| P7 | Benchmarks and showcase of ten workbooks | planned |
+| P7 | Fresh-install check, benchmark of the deterministic steps, release 0.2.0 | **done** ([notes](docs/phases/P7-distribution.md)); npm publish and the agent benchmark of ten workbooks: not yet |
 
 Full plan: [docs/implementation-brief.md](docs/implementation-brief.md).
 

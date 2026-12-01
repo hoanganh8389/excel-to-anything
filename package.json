@@ -1,6 +1,6 @@
 {
   "name": "excel-to-anything",
-  "version": "0.2.0-dev",
+  "version": "0.2.0",
   "description": "Excel to app: inspect a spreadsheet read-only, recover its business rules with evidence, and hand it to Clone Everything to build a working business application on OpenSilk. Start with 90% done (target). Just add your Excel.",
   "type": "module",
   "license": "MIT",
