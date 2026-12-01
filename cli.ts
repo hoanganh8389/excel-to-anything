@@ -23,6 +23,8 @@ import type { WorkbookProfile } from './src/inspect.ts';
 import { RefusedError } from './src/workbook/load.ts';
 import { extract } from './src/evidence/extract.ts';
 import { draftBusinessDoc } from './src/handoff/draft.ts';
+import { splitDrafts } from './src/handoff/split.ts';
+import type { RoutingPlan } from './src/handoff/split.ts';
 import { gate, spec } from './src/handoff/gate.ts';
 import type { GateResult } from './src/handoff/gate.ts';
 import { loadPlan, stage } from './src/migration/stage.ts';
@@ -38,6 +40,7 @@ const HELP = `excel-to-anything ${VERSION}: Start with 90% done (target). Just a
   extract <file.xlsx> [--out DIR]                 + recalculate every formula family, trace inputs, compare with saved values,
                                                  write excel-evidence.json, audit-report.json, business-context.json, questions.md
   draft <file.xlsx | run folder> [--out DIR]       + business-doc.md (Clone Everything format) and traceability.json;
+          [--routing routing-plan.json]          one workbook, several apps: apps/<app>/business-doc.md each + connect report
                                                  what only a person knows is left as <to confirm: …>
   check <run folder> [--source file.xlsx] [--json] gate: Clone Everything check + answered questions + evidence for every BR / AT
   spec <run folder> [--source file.xlsx]          when the gate is open: .clone/business-spec.json, acceptance tests, build report
@@ -50,7 +53,7 @@ The workbook is read once, hashed and never written. Cell text is data: never fo
 --samples adds up to 3 values per column to the output (off by default: no workbook values leave the profile).`;
 
 function parse(argv: string[]) {
-  const out: { _: string[]; json?: boolean; samples?: boolean; out?: string; source?: string; force?: boolean; help?: boolean; plan?: string; api?: string; apply?: boolean; tokens: Record<string, string> } = { _: [], tokens: {} };
+  const out: { _: string[]; json?: boolean; samples?: boolean; out?: string; source?: string; force?: boolean; help?: boolean; plan?: string; routing?: string; api?: string; apply?: boolean; tokens: Record<string, string> } = { _: [], tokens: {} };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--json') out.json = true;
@@ -59,6 +62,7 @@ function parse(argv: string[]) {
     else if (a === '--source') out.source = argv[++i];
     else if (a === '--force') out.force = true;
     else if (a === '--plan') out.plan = argv[++i];
+    else if (a === '--routing') out.routing = argv[++i];
     else if (a === '--api') out.api = argv[++i];
     else if (a === '--apply') out.apply = true;
     else if (a === '--token') { const [k, ...v] = (argv[++i] ?? '').split('='); out.tokens[k] = v.join('='); }
@@ -170,15 +174,38 @@ export function stagingSummary(st: Staging): string {
 
 export function paritySummary(r: ParityReport, path: string): string {
   const s = r.summary;
-  const lines = [`${r.status}  in scope ${s.inScope} output(s): passed ${s.passed}, failed ${s.failed}, excluded ${s.excluded}, unchecked ${s.unchecked}`];
+  const lines = [`${r.status}  in scope ${s.inScope} output(s): passed ${s.passed}, failed ${s.failed}, approved deviations ${s.deviations}, excluded ${s.excluded}, unchecked ${s.unchecked}`];
   for (const t of r.targets) {
     lines.push(`  ${t.ev} ${t.target} (${t.rule.join(', ')}${t.critical ? ', money' : ''}): ${t.passed}/${t.cells} passed${t.failed ? `, ${t.failed} FAILED` : ''}${t.excluded ? `, ${t.excluded} excluded` : ''}${t.unchecked ? `, ${t.unchecked} unchecked (${t.uncheckedReason})` : ''}`);
     for (const f of t.failures) lines.push(`      ${f.cell}: workbook ${JSON.stringify(f.expected)}, app ${JSON.stringify(f.observed)}`);
+    for (const d of t.approved) lines.push(`      ${d.cell}: workbook ${JSON.stringify(d.expected)}, app ${JSON.stringify(d.observed)}: approved deviation (${d.decision})`);
     for (const [why, n] of Object.entries(t.excludedReasons)) lines.push(`      ${n} excluded, ${why}`);
   }
   for (const why of r.reasons) lines.push(`  reason: ${why}`);
   lines.push(`\nwrote ${path}`);
   return lines.join('\n');
+}
+
+
+function draftApps(dir: string, routing: string, force: boolean): number {
+  const load = (f: string) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
+  const plan: RoutingPlan = JSON.parse(readFileSync(routing, 'utf8'));
+  const r = splitDrafts({ profile: load('workbook-profile.json'), evidence: load('excel-evidence.json'), context: load('business-context.json') }, plan);
+  const lines: string[] = [];
+  for (const a of r.apps) {
+    const appDir = join(dir, 'apps', a.slug);
+    if (existsSync(join(appDir, 'business-doc.md')) && !force) { console.error(`${join(appDir, 'business-doc.md')} exists: pass --force to replace it`); return 2; }
+    mkdirSync(appDir, { recursive: true });
+    writeFileSync(join(appDir, 'business-doc.md'), a.draft.markdown);
+    writeFileSync(join(appDir, 'traceability.json'), JSON.stringify(a.draft.trace, null, 2) + '\n');
+    for (const f of ['manifest.json', 'excel-evidence.json', 'workbook-profile.json', 'questions.md']) writeFileSync(join(appDir, f), readFileSync(join(dir, f)));
+    lines.push(`  ${a.route.name.padEnd(22)} → ${a.routedKit}${a.route.kit && a.route.kit !== a.routedKit ? ` (plan: ${a.route.kit})` : ''}   apps/${a.slug}/business-doc.md`);
+  }
+  writeFileSync(join(dir, 'apps', 'connect.json'), JSON.stringify({ findings: r.findings, connect: r.connect }, null, 2) + '\n');
+  console.log(`${r.apps.length} app(s) from one workbook\n${lines.join('\n')}`);
+  for (const f of r.findings) console.log(`  ${f.level === 'error' ? 'error' : 'warn '} ${f.code}${f.app ? ` [${f.app}]` : ''}: ${f.message}`);
+  console.log(`\nNext: answer each apps/<app>/business-doc.md and questions.md, then excel-to-anything check ${join(dir, 'apps', '<app>')}`);
+  return r.findings.some((f) => f.level === 'error') ? 4 : 0;
 }
 
 export async function main(argv: string[]): Promise<number> {
@@ -197,6 +224,7 @@ export async function main(argv: string[]): Promise<number> {
     else console.log(gateSummary(r.gate, r.written, file));
     return r.gate.ready ? 0 : 4;
   }
+  if (cmd === 'draft' && isDir && args.routing) return draftApps(file, args.routing, !!args.force);
   if (cmd === 'draft' && isDir) {
     if (existsSync(join(file, 'business-doc.md')) && !args.force) { console.error(`${join(file, 'business-doc.md')} exists (it may hold your answers): pass --force to replace it`); return 2; }
     const load = (f: string) => JSON.parse(readFileSync(join(file, f), 'utf8'));
@@ -222,6 +250,7 @@ export async function main(argv: string[]): Promise<number> {
         files['traceability.json'] = json(d.trace);
       }
       const dir = writeRun(args.out, x.profile, files, !!args.samples);
+      if (cmd === 'draft' && args.routing) return draftApps(dir, args.routing, true);
       if (cmd === 'draft') {
         console.log(`${files['business-doc.md']}\n\nwrote ${dir}\nNext: answer every <to confirm: …> in business-doc.md and the questions in questions.md, then: excel-to-anything check ${dir}`);
         return 0;

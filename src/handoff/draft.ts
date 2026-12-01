@@ -41,7 +41,8 @@ function titleOf(file: string): string {
   return base.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
 }
 
-export function draftBusinessDoc(x: Pick<Extraction, 'profile' | 'evidence' | 'context'>): Draft {
+export interface DraftOptions { title?: string; integrations?: string[] }
+export function draftBusinessDoc(x: Pick<Extraction, 'profile' | 'evidence' | 'context'>, opts: DraftOptions = {}): Draft {
   const ctx = x.context;
   const ev = x.evidence.evidence;
 
@@ -61,7 +62,7 @@ export function draftBusinessDoc(x: Pick<Extraction, 'profile' | 'evidence' | 'c
     if (kind && !computed && (referenced.has(t.sheet) || referenced.has(label(t)))) masters.set(`${t.sheet}!${t.range}`, kind);
   }
 
-  push(`# App: ${titleOf(x.profile.source.name)}`);
+  push(`# App: ${opts.title ?? titleOf(x.profile.source.name)}`);
   push();
   push(`<!-- Drafted by excel-to-anything from ${x.profile.source.name} (sha256 ${x.profile.source.sha256.slice(0, 16)}…).`);
   push('     Facts come from the workbook; each rule names its evidence (EV-n in excel-evidence.json).');
@@ -176,6 +177,14 @@ export function draftBusinessDoc(x: Pick<Extraction, 'profile' | 'evidence' | 'c
   }
   if (!rules.length) push('- <to confirm: the rules the app must enforce; the workbook has no formulas or validations>');
   push();
+
+  if (opts.integrations?.length) {
+    push('## Integrations');
+    push();
+    push('<!-- Events between apps go through the OpenSilk outbox / inbox; an app never reads the tables of another app. -->');
+    for (const i of opts.integrations) push(`- ${i}`);
+    push();
+  }
 
   push('## Acceptance tests');
   push();

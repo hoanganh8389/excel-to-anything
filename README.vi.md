@@ -151,7 +151,7 @@ Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, s�
 | P3 | `draft` / `check` / `spec`: tài liệu nghiệp vụ, câu hỏi, cổng kiểm, cầu nối Clone Everything | **xong** ([ghi chép](docs/phases/P3-handoff.md)) |
 | P4 | Lát dọc đầu tiên: workbook báo giá → [ứng dụng chạy thật trên agent-kit](examples/quotation/app/) | **xong** ([ghi chép](docs/phases/P4-first-app.md)) |
 | P5 | `migrate` / `verify`: nhập theo giai đoạn có đối soát, chạy lại không trùng, cổng đối chiếu kết quả | **xong** ([ghi chép](docs/phases/P5-migrate-verify.md)) |
-| P6 | Tuyến CRM, kho, bán hàng → kế toán | kế hoạch |
+| P6 | Tuyến CRM, kho, bán hàng → kế toán | đang làm: một workbook → nhiều app ([P6a](docs/phases/P6a-routing.md), [ví dụ cửa hàng](examples/shop/)) xong; tiếp theo sổ cái và CRM |
 | P7 | Benchmark và bộ trình diễn mười workbook | kế hoạch |
 
 Kế hoạch đầy đủ: [docs/implementation-brief.md](docs/implementation-brief.md).

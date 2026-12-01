@@ -65,6 +65,8 @@ export interface MigrationPlan {
   note?: string;
   tables: TableSpec[];
   observe?: ObserveSpec[];
+  /** Approved deviations: the app differs from the workbook on purpose (decision = the answer or rule that decided it). */
+  deviations?: Array<{ target: string; cells?: string[]; decision: string }>;
 }
 
 export interface StagedRow { ref: string; sheet: string; row: number | null; status: 'accepted' | 'rejected'; reason?: string; rule?: string; values: Record<string, string> }

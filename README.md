@@ -154,7 +154,7 @@ Excel to Anything is the input layer only. It does not build a second framework,
 | P3 | `draft` / `check` / `spec`: business document, questions, gate, Clone Everything bridge | **done** ([notes](docs/phases/P3-handoff.md)) |
 | P4 | First vertical slice: quotation workbook → [running app on agent-kit](examples/quotation/app/) | **done** ([notes](docs/phases/P4-first-app.md)) |
 | P5 | `migrate` / `verify`: staged import with reconciliation, replay without duplicates, parity gate | **done** ([notes](docs/phases/P5-migrate-verify.md)) |
-| P6 | CRM, inventory, sales → accounting routes | planned |
+| P6 | CRM, inventory, sales → accounting routes | in progress: one workbook → several apps ([P6a](docs/phases/P6a-routing.md), [shop example](examples/shop/)) done; ledger and CRM next |
 | P7 | Benchmarks and showcase of ten workbooks | planned |
 
 Full plan: [docs/implementation-brief.md](docs/implementation-brief.md).

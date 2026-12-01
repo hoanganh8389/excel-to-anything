@@ -16,7 +16,8 @@ import { dig } from '../migration/apply.ts';
 export type ParityStatus = 'VERIFIED' | 'PARTIAL' | 'BLOCKED';
 export interface TargetResult {
   ev: string; target: string; rule: string[]; critical: boolean;
-  cells: number; passed: number; failed: number; excluded: number; unchecked: number;
+  cells: number; passed: number; failed: number; excluded: number; unchecked: number; deviations: number;
+  approved: Array<{ cell: string; expected: unknown; observed: unknown; decision: string }>;
   failures: Array<{ cell: string; expected: unknown; observed: unknown }>;
   excludedReasons: Record<string, number>;
   uncheckedReason?: string;
@@ -26,7 +27,7 @@ export interface ParityReport {
   source: { name: string; sha256: string };
   status: ParityStatus;
   reasons: string[];
-  summary: { inScope: number; checked: number; passed: number; failed: number; excluded: number; unchecked: number };
+  summary: { inScope: number; checked: number; passed: number; failed: number; deviations: number; excluded: number; unchecked: number };
   comparison: string;
   oracle: string;
   targets: TargetResult[];
@@ -101,7 +102,8 @@ export async function verify(runDir: string, o: VerifyOptions): Promise<ParityRe
   const targets: TargetResult[] = [];
   for (const e of inScope as Evidence[]) {
     const critical = MONEY.test(e.target ?? '') || (e.categories ?? []).some((c) => c === 'rounding' || c === 'aggregation');
-    const res: TargetResult = { ev: e.id, target: e.target ?? e.range, rule: rulesOf.get(e.id)!, critical, cells: 0, passed: 0, failed: 0, excluded: 0, unchecked: 0, failures: [], excludedReasons: {} };
+    const res: TargetResult = { ev: e.id, target: e.target ?? e.range, rule: rulesOf.get(e.id)!, critical, cells: 0, passed: 0, failed: 0, excluded: 0, unchecked: 0, deviations: 0, approved: [], failures: [], excludedReasons: {} };
+    const devs = (o.plan.deviations ?? []).filter((d) => d.target === e.target);
     const obs: ObserveSpec | undefined = o.plan.observe?.find((x) => x.target === e.target);
     for (const c of cellsOf(e.range)) {
       res.cells++;
@@ -125,13 +127,15 @@ export async function verify(runDir: string, o: VerifyOptions): Promise<ParityRe
       } else observed = dig(body, obs.value);
       const expected = engine.value({ sheet, row: c.row, col: c.col });
       if (observed === undefined) { res.unchecked++; res.uncheckedReason = `the app returned no value at ${obs.value}`; continue; }
+      const dev = devs.find((d) => !d.cells || d.cells.includes(`${sheet}!${c.addr}`));
       if (same(expected, observed, critical, date1904)) res.passed++;
+      else if (dev) { res.deviations++; res.approved.push({ cell: `${sheet}!${c.addr}`, expected, observed, decision: dev.decision }); }
       else { res.failed++; if (res.failures.length < 10) res.failures.push({ cell: `${sheet}!${c.addr}`, expected, observed }); }
     }
     targets.push(res);
   }
-  const sum = (k: 'passed' | 'failed' | 'excluded' | 'unchecked') => targets.reduce((s, t) => s + t[k], 0);
-  const summary = { inScope: targets.reduce((s, t) => s + t.cells, 0), checked: sum('passed') + sum('failed'), passed: sum('passed'), failed: sum('failed'), excluded: sum('excluded'), unchecked: sum('unchecked') };
+  const sum = (k: 'passed' | 'failed' | 'deviations' | 'excluded' | 'unchecked') => targets.reduce((s, t) => s + t[k], 0);
+  const summary = { inScope: targets.reduce((s, t) => s + t.cells, 0), checked: sum('passed') + sum('failed') + sum('deviations'), passed: sum('passed'), failed: sum('failed'), deviations: sum('deviations'), excluded: sum('excluded'), unchecked: sum('unchecked') };
   if (summary.failed) reasons.push(`${summary.failed} output(s) differ from the workbook`);
   const criticalUnchecked = targets.filter((t) => t.critical && t.unchecked).reduce((s, t) => s + t.unchecked, 0);
   if (criticalUnchecked) reasons.push(`${criticalUnchecked} money output(s) not checked`);

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/excel-to-anything/blob/main/contracts/routing-plan.schema.json",
+  "title": "excel_to_anything_routing_plan@1",
+  "description": "One workbook, several apps: each app owns tables (one owner per table) and forms, names the kit it expects, and the events it publishes or consumes. `draft --routing` writes one business document per app; an app may read another app's data only through an event it consumes. Kept as a sidecar: Clone Everything's BusinessSpec is unchanged.",
+  "type": "object",
+  "required": ["schema", "apps"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "excel_to_anything_routing_plan@1" },
+    "note": { "type": "string" },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "tables"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "kit": { "enum": ["opensilk-agent-kit", "opensilk-crm-kit", "opensilk-accounting-kit", "opensilk-erp-kit"] },
+          "tables": { "type": "array", "items": { "type": "string" } },
+          "forms": { "type": "array", "items": { "type": "string" } },
+          "publishes": { "type": "array", "items": { "type": "object", "required": ["event", "when"], "additionalProperties": false, "properties": { "event": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$" }, "when": { "type": "string" } } } },
+          "consumes": { "type": "array", "items": { "type": "object", "required": ["event", "from", "does"], "additionalProperties": false, "properties": { "event": { "type": "string" }, "from": { "type": "string" }, "does": { "type": "string" } } } }
+        }
+      }
+    }
+  }
+}

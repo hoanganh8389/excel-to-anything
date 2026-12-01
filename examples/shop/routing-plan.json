@@ -1,0 +1,28 @@
+{
+  "schema": "excel_to_anything_routing_plan@1",
+  "note": "shop.xlsx (synthetic) → three apps. Sales owns invoices, Inventory owns receipts and stock, Accounting owns cash. Products is the item master. Stock and Cash read Sales in the workbook; in the apps they consume Sales events instead.",
+  "apps": [
+    {
+      "name": "Shop Sales",
+      "kit": "opensilk-erp-kit",
+      "tables": ["Sales", "Products"],
+      "publishes": [{ "event": "sales.invoice.issued", "when": "an invoice is issued (lines, quantities, amounts)" }]
+    },
+    {
+      "name": "Shop Inventory",
+      "kit": "opensilk-erp-kit",
+      "tables": ["Purchases", "Stock"],
+      "publishes": [{ "event": "inventory.receipt.posted", "when": "a purchase receipt is posted (quantities, unit costs)" }],
+      "consumes": [{ "event": "sales.invoice.issued", "from": "Shop Sales", "does": "issues the sold quantities from stock" }]
+    },
+    {
+      "name": "Shop Accounting",
+      "kit": "opensilk-accounting-kit",
+      "tables": ["Cash"],
+      "consumes": [
+        { "event": "sales.invoice.issued", "from": "Shop Sales", "does": "records the cash received through the open-ketoan ledger intake (sale document)" },
+        { "event": "inventory.receipt.posted", "from": "Shop Inventory", "does": "records the purchase through the ledger intake" }
+      ]
+    }
+  ]
+}
