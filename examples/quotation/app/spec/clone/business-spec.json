@@ -1,0 +1,417 @@
+{
+  "schema": "clone_everything_spec@2",
+  "app": "Quotation",
+  "purpose": "Salespeople prepare quotations from the price list, send them and record whether they were won or lost. Replaces one workbook per quotation and the hidden price sheet.",
+  "reports": [],
+  "outOfScope": [
+    "Tax (8% typed in Quote!C11) and the total with tax (Quote!C12): later, through the accounting kit (EV-003, EV-004)",
+    "Anything the workbook does not show (printing, e-mail, imports from other systems) until the user asks for it"
+  ],
+  "contracts": {
+    "entity": {
+      "opensilk": "module",
+      "items": [
+        {
+          "name": "Lines",
+          "fields": [
+            {
+              "name": "Quote no"
+            },
+            {
+              "name": "Item code",
+              "ref": "item"
+            },
+            {
+              "name": "Item name"
+            },
+            {
+              "name": "Qty"
+            },
+            {
+              "name": "Unit price"
+            },
+            {
+              "name": "Amount"
+            },
+            {
+              "name": "Discount"
+            }
+          ],
+          "relations": [],
+          "source": {
+            "section": "Records",
+            "line": 25
+          }
+        },
+        {
+          "name": "Quote",
+          "fields": [
+            {
+              "name": "Quote no"
+            },
+            {
+              "name": "Date"
+            },
+            {
+              "name": "Valid until"
+            },
+            {
+              "name": "Status"
+            }
+          ],
+          "relations": [],
+          "source": {
+            "section": "Records",
+            "line": 26
+          }
+        }
+      ]
+    },
+    "masterData": {
+      "opensilk": "master-data",
+      "items": [
+        {
+          "name": "item",
+          "authority": "opensilk-core",
+          "usedBy": [
+            "Lines.Item code"
+          ],
+          "source": {
+            "section": "Master data",
+            "line": 20
+          }
+        }
+      ]
+    },
+    "document": {
+      "opensilk": "documents",
+      "items": [
+        {
+          "entity": "Quote",
+          "states": [
+            "Draft",
+            "Sent",
+            "Won",
+            "Lost"
+          ],
+          "initial": "Draft",
+          "final": [
+            "Lost"
+          ]
+        }
+      ]
+    },
+    "workflow": {
+      "opensilk": "documents",
+      "items": [
+        {
+          "entity": "Quote",
+          "from": "Draft",
+          "to": "Sent",
+          "source": {
+            "section": "Workflow",
+            "line": 31
+          }
+        },
+        {
+          "entity": "Quote",
+          "from": "Sent",
+          "to": "Won",
+          "source": {
+            "section": "Workflow",
+            "line": 31
+          }
+        },
+        {
+          "entity": "Quote",
+          "from": "Won",
+          "to": "Lost",
+          "source": {
+            "section": "Workflow",
+            "line": 31
+          }
+        }
+      ]
+    },
+    "permission": {
+      "opensilk": "authz",
+      "items": [
+        {
+          "name": "Salesperson",
+          "can": "creates, edits and sends their own quotations",
+          "scope": "own",
+          "source": {
+            "section": "Users and roles",
+            "line": 14
+          }
+        },
+        {
+          "name": "Sales manager",
+          "can": "sees and edits every quotation and maintains the price list",
+          "scope": "all",
+          "source": {
+            "section": "Users and roles",
+            "line": 15
+          }
+        }
+      ]
+    },
+    "rule": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "BR-1",
+          "text": "Quote[Valid until] = [Date]+15 (EV-001)",
+          "source": {
+            "section": "Business rules",
+            "line": 35
+          }
+        },
+        {
+          "id": "BR-2",
+          "text": "Quote!C10 = SUMIFS(Lines[Amount],Lines[Quote no],[Quote no]) (EV-002)",
+          "source": {
+            "section": "Business rules",
+            "line": 36
+          }
+        },
+        {
+          "id": "BR-5",
+          "text": "Lines[Item name] = IFERROR(VLOOKUP([Item code],Items!A:C,2,FALSE),\"\") (EV-005)",
+          "source": {
+            "section": "Business rules",
+            "line": 37
+          }
+        },
+        {
+          "id": "BR-6",
+          "text": "Lines[Unit price] = the price of the item in the price list; an item without a price cannot be added (EV-006)",
+          "source": {
+            "section": "Business rules",
+            "line": 38
+          }
+        },
+        {
+          "id": "BR-7",
+          "text": "Lines[Amount] = ROUND([Qty]*[Unit price]*(1-[Discount]),0) (EV-007)",
+          "source": {
+            "section": "Business rules",
+            "line": 39
+          }
+        },
+        {
+          "id": "BR-8",
+          "text": "Lines[Discount] must be decimal between 0 and 0.3 (EV-009)",
+          "source": {
+            "section": "Business rules",
+            "line": 40
+          }
+        }
+      ]
+    },
+    "integration": {
+      "opensilk": "sync",
+      "items": []
+    },
+    "acceptance": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "AT-1",
+          "given": "the rows of the workbook (1 checked)",
+          "when": "the app computes Quote[Valid until]",
+          "then": "every value equals the workbook's recalculated value",
+          "raw": "Given the rows of the workbook (1 checked), when the app computes Quote[Valid until], then every value equals the workbook's recalculated value (BR-1).",
+          "rules": [
+            "BR-1"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 45
+          }
+        },
+        {
+          "id": "AT-2",
+          "given": "the rows of the workbook (1 checked)",
+          "when": "the app computes Quote!C10",
+          "then": "every value equals the workbook's recalculated value",
+          "raw": "Given the rows of the workbook (1 checked), when the app computes Quote!C10, then every value equals the workbook's recalculated value (BR-2).",
+          "rules": [
+            "BR-2"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 46
+          }
+        },
+        {
+          "id": "AT-5",
+          "given": "the rows of the workbook (6 checked)",
+          "when": "the app computes Lines[Item name]",
+          "then": "every value equals the workbook's recalculated value",
+          "raw": "Given the rows of the workbook (6 checked), when the app computes Lines[Item name], then every value equals the workbook's recalculated value (BR-5).",
+          "rules": [
+            "BR-5"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 47
+          }
+        },
+        {
+          "id": "AT-6",
+          "given": "the rows of the workbook (6 checked)",
+          "when": "the app computes Lines[Unit price]",
+          "then": "every value equals the workbook's recalculated value",
+          "raw": "Given the rows of the workbook (6 checked), when the app computes Lines[Unit price], then every value equals the workbook's recalculated value (BR-6).",
+          "rules": [
+            "BR-6"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 48
+          }
+        },
+        {
+          "id": "AT-7",
+          "given": "the rows of the workbook (6 checked)",
+          "when": "the app computes Lines[Amount]",
+          "then": "every value equals the workbook's recalculated value",
+          "raw": "Given the rows of the workbook (6 checked), when the app computes Lines[Amount], then every value equals the workbook's recalculated value (BR-7).",
+          "rules": [
+            "BR-7"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 49
+          }
+        },
+        {
+          "id": "AT-8",
+          "given": "a value that breaks \"decimal between 0 and 0.3\"",
+          "when": "it is saved in Lines[Discount]",
+          "then": "it is rejected",
+          "raw": "Given a value that breaks \"decimal between 0 and 0.3\", when it is saved in Lines[Discount], then it is rejected (BR-8).",
+          "rules": [
+            "BR-8"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 50
+          }
+        }
+      ]
+    },
+    "traceability": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "entity:Lines",
+          "section": "Records",
+          "line": 25
+        },
+        {
+          "id": "entity:Quote",
+          "section": "Records",
+          "line": 26
+        },
+        {
+          "id": "transition:Quote:Draft->Sent",
+          "section": "Workflow",
+          "line": 31
+        },
+        {
+          "id": "transition:Quote:Sent->Won",
+          "section": "Workflow",
+          "line": 31
+        },
+        {
+          "id": "transition:Quote:Won->Lost",
+          "section": "Workflow",
+          "line": 31
+        },
+        {
+          "id": "role:Salesperson",
+          "section": "Users and roles",
+          "line": 14
+        },
+        {
+          "id": "role:Sales manager",
+          "section": "Users and roles",
+          "line": 15
+        },
+        {
+          "id": "BR-1",
+          "section": "Business rules",
+          "line": 35
+        },
+        {
+          "id": "BR-2",
+          "section": "Business rules",
+          "line": 36
+        },
+        {
+          "id": "BR-5",
+          "section": "Business rules",
+          "line": 37
+        },
+        {
+          "id": "BR-6",
+          "section": "Business rules",
+          "line": 38
+        },
+        {
+          "id": "BR-7",
+          "section": "Business rules",
+          "line": 39
+        },
+        {
+          "id": "BR-8",
+          "section": "Business rules",
+          "line": 40
+        },
+        {
+          "id": "AT-1",
+          "section": "Acceptance tests",
+          "line": 45
+        },
+        {
+          "id": "AT-2",
+          "section": "Acceptance tests",
+          "line": 46
+        },
+        {
+          "id": "AT-5",
+          "section": "Acceptance tests",
+          "line": 47
+        },
+        {
+          "id": "AT-6",
+          "section": "Acceptance tests",
+          "line": 48
+        },
+        {
+          "id": "AT-7",
+          "section": "Acceptance tests",
+          "line": 49
+        },
+        {
+          "id": "AT-8",
+          "section": "Acceptance tests",
+          "line": 50
+        }
+      ]
+    }
+  },
+  "route": {
+    "kit": "opensilk-agent-kit",
+    "repo": "https://github.com/hoanganh8389/opensilk-agent-kit",
+    "reason": "general business app on the OpenSilk core"
+  },
+  "fit": {
+    "level": "high",
+    "reasons": [
+      "records, workflow and rules fit the shared foundation"
+    ]
+  }
+}

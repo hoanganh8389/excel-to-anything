@@ -1,0 +1,310 @@
+{
+  "schema": "excel_evidence@1",
+  "note": "Every rule and fact found in the workbook, with its source range. state: observed (read from the file), inferred (a heuristic), confirmed / rejected (by a person), unknown, unsupported.",
+  "source": {
+    "name": "quotation.xlsx",
+    "sha256": "86e606645ba206188f9ca8b714c78debc6b3d40c928f8c39a47b7b6ef75be9c9"
+  },
+  "engine": {
+    "name": "formualizer 0.16.0",
+    "recalcMs": 176,
+    "excluded": []
+  },
+  "evidence": [
+    {
+      "id": "EV-001",
+      "kind": "formula",
+      "state": "confirmed",
+      "sheet": "Quote",
+      "range": "B6",
+      "family": "FF-001",
+      "reads": "Quote[Valid until] = [Date]+15",
+      "formula": "B5+15",
+      "r1c1": "R[-1]C+15",
+      "target": "Quote[Valid until]",
+      "categories": [],
+      "flags": [
+        "literal-constant"
+      ],
+      "inputs": [
+        "Quote[Date]"
+      ],
+      "via": [],
+      "recalc": {
+        "checked": 1,
+        "matchesCache": 1,
+        "differsFromCache": 0,
+        "noCache": 0,
+        "errors": 0,
+        "excluded": 0,
+        "differing": []
+      }
+    },
+    {
+      "id": "EV-002",
+      "kind": "formula",
+      "state": "confirmed",
+      "sheet": "Quote",
+      "range": "C10",
+      "family": "FF-002",
+      "reads": "Quote!C10 = SUMIFS(Lines[Amount],Lines[Quote no],[Quote no])",
+      "formula": "SUMIFS(Lines!F:F,Lines!A:A,B3)",
+      "r1c1": "SUMIFS(Lines!C[3]:C[3],Lines!C[-2]:C[-2],R[-7]C[-1])",
+      "target": "Quote!C10",
+      "categories": [
+        "aggregation"
+      ],
+      "flags": [],
+      "inputs": [
+        "Items[Item code]",
+        "Items[Name]",
+        "Items[Unit price]",
+        "Lines[Discount]",
+        "Lines[Item code]",
+        "Lines[Qty]",
+        "Lines[Quote no]",
+        "Quote[Quote no]"
+      ],
+      "via": [
+        "FF-006",
+        "FF-007"
+      ],
+      "recalc": {
+        "checked": 1,
+        "matchesCache": 1,
+        "differsFromCache": 0,
+        "noCache": 0,
+        "errors": 0,
+        "excluded": 0,
+        "differing": []
+      }
+    },
+    {
+      "id": "EV-003",
+      "kind": "formula",
+      "state": "observed",
+      "sheet": "Quote",
+      "range": "C11",
+      "family": "FF-003",
+      "reads": "Quote!C11 = ROUND(C10*0.08,0)",
+      "formula": "ROUND(C10*0.08,0)",
+      "r1c1": "ROUND(R[-1]C*0.08,0)",
+      "target": "Quote!C11",
+      "categories": [
+        "rounding"
+      ],
+      "flags": [
+        "literal-constant"
+      ],
+      "inputs": [
+        "Items[Item code]",
+        "Items[Name]",
+        "Items[Unit price]",
+        "Lines[Discount]",
+        "Lines[Item code]",
+        "Lines[Qty]",
+        "Lines[Quote no]",
+        "Quote[Quote no]"
+      ],
+      "via": [
+        "FF-002",
+        "FF-006",
+        "FF-007"
+      ],
+      "recalc": {
+        "checked": 1,
+        "matchesCache": 1,
+        "differsFromCache": 0,
+        "noCache": 0,
+        "errors": 0,
+        "excluded": 0,
+        "differing": []
+      }
+    },
+    {
+      "id": "EV-004",
+      "kind": "formula",
+      "state": "observed",
+      "sheet": "Quote",
+      "range": "C12",
+      "family": "FF-004",
+      "reads": "Quote!C12 = C10+C11",
+      "formula": "C10+C11",
+      "r1c1": "R[-2]C+R[-1]C",
+      "target": "Quote!C12",
+      "categories": [],
+      "flags": [],
+      "inputs": [
+        "Items[Item code]",
+        "Items[Name]",
+        "Items[Unit price]",
+        "Lines[Discount]",
+        "Lines[Item code]",
+        "Lines[Qty]",
+        "Lines[Quote no]",
+        "Quote[Quote no]"
+      ],
+      "via": [
+        "FF-002",
+        "FF-003",
+        "FF-006",
+        "FF-007"
+      ],
+      "recalc": {
+        "checked": 1,
+        "matchesCache": 1,
+        "differsFromCache": 0,
+        "noCache": 0,
+        "errors": 0,
+        "excluded": 0,
+        "differing": []
+      }
+    },
+    {
+      "id": "EV-005",
+      "kind": "formula",
+      "state": "confirmed",
+      "sheet": "Lines",
+      "range": "C2:C7",
+      "family": "FF-005",
+      "reads": "Lines[Item name] = IFERROR(VLOOKUP([Item code],Items!A:C,2,FALSE),\"\")",
+      "formula": "IFERROR(VLOOKUP(B2,Items!A:C,2,FALSE),\"\")",
+      "r1c1": "IFERROR(VLOOKUP(RC[-1],Items!C[-2]:C[0],2,FALSE),\"\")",
+      "target": "Lines[Item name]",
+      "categories": [
+        "error-handling",
+        "lookup"
+      ],
+      "flags": [
+        "error-masking"
+      ],
+      "inputs": [
+        "Items[Item code]",
+        "Items[Name]",
+        "Items[Unit price]",
+        "Lines[Item code]"
+      ],
+      "via": [],
+      "recalc": {
+        "checked": 6,
+        "matchesCache": 6,
+        "differsFromCache": 0,
+        "noCache": 0,
+        "errors": 0,
+        "excluded": 0,
+        "differing": []
+      }
+    },
+    {
+      "id": "EV-006",
+      "kind": "formula",
+      "state": "confirmed",
+      "sheet": "Lines",
+      "range": "E2:E7",
+      "family": "FF-006",
+      "reads": "Lines[Unit price] = IFERROR(VLOOKUP([Item code],Items!A:C,3,FALSE),0)",
+      "formula": "IFERROR(VLOOKUP(B2,Items!A:C,3,FALSE),0)",
+      "r1c1": "IFERROR(VLOOKUP(RC[-3],Items!C[-4]:C[-2],3,FALSE),0)",
+      "target": "Lines[Unit price]",
+      "categories": [
+        "error-handling",
+        "lookup"
+      ],
+      "flags": [
+        "error-masking"
+      ],
+      "inputs": [
+        "Items[Item code]",
+        "Items[Name]",
+        "Items[Unit price]",
+        "Lines[Item code]"
+      ],
+      "via": [],
+      "recalc": {
+        "checked": 6,
+        "matchesCache": 6,
+        "differsFromCache": 0,
+        "noCache": 0,
+        "errors": 0,
+        "excluded": 0,
+        "differing": []
+      }
+    },
+    {
+      "id": "EV-007",
+      "kind": "formula",
+      "state": "confirmed",
+      "sheet": "Lines",
+      "range": "F2:F7",
+      "family": "FF-007",
+      "reads": "Lines[Amount] = ROUND([Qty]*[Unit price]*(1-[Discount]),0)",
+      "formula": "ROUND(D2*E2*(1-G2),0)",
+      "r1c1": "ROUND(RC[-2]*RC[-1]*(1-RC[1]),0)",
+      "target": "Lines[Amount]",
+      "categories": [
+        "rounding"
+      ],
+      "flags": [],
+      "inputs": [
+        "Items[Item code]",
+        "Items[Name]",
+        "Items[Unit price]",
+        "Lines[Discount]",
+        "Lines[Item code]",
+        "Lines[Qty]"
+      ],
+      "via": [
+        "FF-006"
+      ],
+      "recalc": {
+        "checked": 6,
+        "matchesCache": 6,
+        "differsFromCache": 0,
+        "noCache": 0,
+        "errors": 0,
+        "excluded": 0,
+        "differing": []
+      }
+    },
+    {
+      "id": "EV-008",
+      "kind": "validation",
+      "state": "observed",
+      "sheet": "Quote",
+      "range": "B7",
+      "reads": "Quote[Status]: one of \"Draft,Sent,Won,Lost\"",
+      "target": "Quote[Status]",
+      "basis": "data validation"
+    },
+    {
+      "id": "EV-009",
+      "kind": "validation",
+      "state": "confirmed",
+      "sheet": "Lines",
+      "range": "G2:G500",
+      "reads": "Lines[Discount]: decimal between 0 and 0.3",
+      "target": "Lines[Discount]",
+      "basis": "data validation"
+    },
+    {
+      "id": "EV-010",
+      "kind": "reference",
+      "state": "observed",
+      "sheet": "Lines",
+      "range": "B:B",
+      "reads": "Lines[Item code] refers to Items[Item code]",
+      "target": "Lines[Item code]",
+      "basis": "lookup VLOOKUP FF-005"
+    },
+    {
+      "id": "EV-011",
+      "kind": "key",
+      "state": "inferred",
+      "sheet": "Items",
+      "range": "A:A",
+      "reads": "Items[Item code] is unique and filled in every row",
+      "target": "Items[Item code]",
+      "basis": "3 distinct values"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "clone_everything_build_report@1",
+  "app": "Quotation",
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Read and check the business document",
+      "targetMinutes": 1,
+      "minutes": null
+    },
+    {
+      "step": 2,
+      "name": "Generate BusinessSpec and acceptance tests",
+      "targetMinutes": 2,
+      "minutes": null
+    },
+    {
+      "step": 3,
+      "name": "Init OpenSilk and generate the module",
+      "targetMinutes": 1,
+      "minutes": null
+    },
+    {
+      "step": 4,
+      "name": "Write business logic and screens",
+      "targetMinutes": 3,
+      "minutes": null
+    },
+    {
+      "step": 5,
+      "name": "Test and self-fix",
+      "targetMinutes": 2,
+      "minutes": null
+    },
+    {
+      "step": 6,
+      "name": "Start and check connections",
+      "targetMinutes": 1,
+      "minutes": null
+    }
+  ],
+  "tokens": {
+    "input": null,
+    "output": null
+  },
+  "acceptance": {
+    "passed": [
+      "AT-1",
+      "AT-2",
+      "AT-5",
+      "AT-6",
+      "AT-7",
+      "AT-8"
+    ],
+    "failed": [],
+    "skipped": []
+  },
+  "reused": [
+    "actions-api",
+    "authz",
+    "module"
+  ],
+  "gaps": [
+    {
+      "capability": "module",
+      "what": "open-silk v0.7.0 ships no server package (@bizcity/server is planned): the app wires Fastify with the core plugins itself (src/server.ts) and runs core + app migrations with the core runner"
+    },
+    {
+      "capability": "authz",
+      "what": "\"own records only\" for salespeople is checked in the app (src/actions.ts load / list); the core has roles, module permissions and tenant RLS but no record-owner scope yet"
+    },
+    {
+      "capability": "documents",
+      "what": "quotations live in app tables (quotations, quotation_lines); the core document lifecycle (business_documents, workflow YAML, document_links) is not used in this slice"
+    },
+    {
+      "capability": "master-data",
+      "what": "the price list is an app-owned projection keyed by item_id (ULID from the core); the customer is stored as text until a partner master is connected"
+    },
+    {
+      "capability": "web-shell",
+      "what": "no screens in this slice: REST API only"
+    }
+  ],
+  "interventions": 1
+}

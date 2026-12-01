@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- P4 first vertical slice: `examples/quotation/app`, the quotation workbook as an app on the OpenSilk core through opensilk-agent-kit (open-silk v0.7.0): rules with exact decimals and Excel rounding, core actions (idempotency, evidence, outbox), core sessions and app roles, tenant RLS, workflow, import from the workbook through the API with reconciliation and parity, restart test, reproduction script, build report with gaps. Tax out of scope by the owner's decision.
 - P3 `draft` / `check` / `spec`: a Clone Everything business document drafted from the evidence (records, master data, reports, workflow from status lists, one rule per formula family with its EV id, one acceptance test per rule, out of scope), the gate (Clone Everything check + answered money / identity questions + provenance of every BR / AT + unchanged workbook), and the BusinessSpec written by Clone Everything's pinned code with `traceability.json`. Schema `traceability`. 42 tests.
 - Clone Everything is a runtime dependency pinned to commit 9df7aa9 (installable from GitHub since clone-everything#5).
 - P2 `extract`: recalculation with Formualizer, rules written in column names, inputs from the dependency trace, saved vs recalculated values (stale caches caught), circular / unknown-function / external findings, `business-context.json` and draft `questions.md` ordered by impact. Schemas `excel-evidence`, `business-context`. 35 tests.
