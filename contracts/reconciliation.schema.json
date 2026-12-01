@@ -4,26 +4,114 @@
   "title": "excel_to_anything_reconciliation@1",
   "description": "Written by migrate: every source row accepted or rejected with a reason; per table source = accepted + rejected, and per decimal column source sum = accepted sum + rejected sum. Holds the typed values of the rows (local run folder, never committed for real data).",
   "type": "object",
-  "required": ["schema", "source", "balanced", "tables"],
+  "required": [
+    "schema",
+    "source",
+    "balanced",
+    "tables"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema": { "const": "excel_to_anything_reconciliation@1" },
-    "source": { "type": "object", "required": ["name", "sha256"], "additionalProperties": false, "properties": { "name": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } },
-    "balanced": { "type": "boolean" },
+    "schema": {
+      "const": "excel_to_anything_reconciliation@1"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "balanced": {
+      "type": "boolean"
+    },
     "tables": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "sourceRows", "accepted", "rejected", "balanced", "sums", "rows"],
+        "required": [
+          "name",
+          "sourceRows",
+          "accepted",
+          "rejected",
+          "balanced",
+          "sums",
+          "rows"
+        ],
         "additionalProperties": false,
         "properties": {
-          "name": { "type": "string" }, "sourceRows": { "type": "integer" }, "accepted": { "type": "integer" }, "rejected": { "type": "integer" }, "balanced": { "type": "boolean" },
-          "sums": { "type": "object" },
+          "name": {
+            "type": "string"
+          },
+          "sourceRows": {
+            "type": "integer"
+          },
+          "accepted": {
+            "type": "integer"
+          },
+          "rejected": {
+            "type": "integer"
+          },
+          "balanced": {
+            "type": "boolean"
+          },
+          "sums": {
+            "type": "object"
+          },
           "rows": {
             "type": "array",
             "items": {
-              "type": "object", "required": ["ref", "sheet", "row", "status", "values"], "additionalProperties": false,
-              "properties": { "ref": { "type": "string" }, "sheet": { "type": "string" }, "row": { "type": ["integer", "null"] }, "status": { "enum": ["accepted", "rejected"] }, "reason": { "type": "string" }, "rule": { "type": "string" }, "values": { "type": "object" } }
+              "type": "object",
+              "required": [
+                "ref",
+                "sheet",
+                "row",
+                "status",
+                "values"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "ref": {
+                  "type": "string"
+                },
+                "sheet": {
+                  "type": "string"
+                },
+                "row": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "accepted",
+                    "rejected"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "object"
+                },
+                "duplicateOf": {
+                  "type": "string"
+                }
+              }
             }
           }
         }

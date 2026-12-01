@@ -9,7 +9,20 @@ export interface AppliedRow { ref: string; table: string; status: 'sent' | 'repl
 export interface ApplyLog { schema: 'excel_to_anything_apply_log@1'; source: { name: string; sha256: string }; api: string; at: string; sent: number; replayed: number; failed: number; rows: AppliedRow[] }
 
 export const dig = (o: unknown, path: string): unknown => path.split('.').filter(Boolean).reduce((v: any, k) => (v == null ? undefined : Array.isArray(v) && /^\d+$/.test(k) ? v[Number(k)] : v[k]), o);
-export const keyFor = (sha: string, what: string) => `xlsx-${sha.slice(0, 12)}-${what.replace(/[^A-Za-z0-9]+/g, '-')}`.slice(0, 128);
+/** Fill a body template: "$field" → value; an object whose placeholders are all empty is dropped; empty keys are removed. */
+export function render(tpl: unknown, values: Record<string, string>): unknown {
+  const holes = (x: unknown): string[] => typeof x === 'string' ? (/^\$\w+$/.test(x) ? [x.slice(1)] : []) : Array.isArray(x) ? [] : x && typeof x === 'object' ? Object.values(x).flatMap(holes) : [];
+  if (typeof tpl === 'string') return /^\$\w+$/.test(tpl) ? values[tpl.slice(1)] : tpl;
+  if (Array.isArray(tpl)) return tpl.map((x) => render(x, values)).filter((x) => x !== undefined);
+  if (tpl && typeof tpl === 'object') {
+    const h = holes(tpl);
+    if (h.length && h.every((f) => values[f] === undefined || values[f] === '')) return undefined;
+    return Object.fromEntries(Object.entries(tpl).map(([k, v]) => [k, render(v, values)]).filter(([, v]) => v !== undefined));
+  }
+  return tpl;
+}
+
+export const keyFor =(sha: string, what: string) => `xlsx-${sha.slice(0, 12)}-${what.replace(/[^A-Za-z0-9]+/g, '-')}`.slice(0, 128);
 
 export async function apply(plan: MigrationPlan, staging: Staging, api: string, tokens: Record<string, string>, fetchFn: typeof fetch = fetch): Promise<ApplyLog> {
   const log: ApplyLog = { schema: 'excel_to_anything_apply_log@1', source: staging.source, api, at: new Date().toISOString(), sent: 0, replayed: 0, failed: 0, rows: [] };
@@ -32,7 +45,7 @@ export async function apply(plan: MigrationPlan, staging: Staging, api: string, 
     const rows = st.rows.filter((r) => r.status === 'accepted');
     if (!rows.length) continue;
     const fields = t.target.body ?? Object.keys(t.fields);
-    const bodyOf = (r: StagedRow) => ({ ...Object.fromEntries(fields.filter((f) => r.values[f] !== undefined).map((f) => [f, r.values[f]])), ...(t.target!.sourceRefField ? { [t.target!.sourceRefField]: `${sha.slice(0, 12)}:${r.ref}` } : {}) });
+    const bodyOf = (r: StagedRow) => t.target!.bodyTemplate !== undefined ? render(t.target!.bodyTemplate, { ...r.values, sourceRef: `${sha.slice(0, 12)}:${r.ref}` }) : ({ ...Object.fromEntries(fields.filter((f) => r.values[f] !== undefined).map((f) => [f, r.values[f]])), ...(t.target!.sourceRefField ? { [t.target!.sourceRefField]: `${sha.slice(0, 12)}:${r.ref}` } : {}) });
     const record = (r: StagedRow, json: any, parentId?: string) => {
       const replay = json?.meta?.idempotency === 'replayed';
       log.sent++; if (replay) log.replayed++;

@@ -1,0 +1,38 @@
+{
+  "schema": "excel_to_anything_migration_plan@1",
+  "note": "crm.xlsx → open-cake contact spine (crm-kit). A contact is resolved by its identities (phone, e-mail), never by its name; open-cake returns the stable contact_id.",
+  "tables": [
+    {
+      "name": "contacts",
+      "rows": { "sheet": "Contacts", "headerRow": 1 },
+      "fields": {
+        "name": { "column": "Name", "type": "text", "required": true },
+        "phone": { "column": "Phone", "type": "phone" },
+        "email": { "column": "Email", "type": "email" },
+        "company": { "column": "Company", "type": "text" },
+        "status": { "column": "Status", "type": "text", "check": { "in": ["Lead", "Customer"] } }
+      },
+      "identity": ["phone", "email"],
+      "nameField": "name",
+      "key": "phone",
+      "target": {
+        "method": "POST", "path": "/api/v1/contacts/resolve", "id": "data.contactId", "token": "crm",
+        "bodyTemplate": { "displayName": "$name", "identities": [
+          { "channel": "phone", "scope": "global", "externalId": "$phone" },
+          { "channel": "email", "scope": "global", "externalId": "$email" }
+        ] }
+      }
+    },
+    {
+      "name": "deals",
+      "rows": { "sheet": "Deals", "headerRow": 1 },
+      "fields": {
+        "deal": { "column": "Deal", "type": "text", "required": true },
+        "phone": { "column": "Phone", "type": "phone", "required": true, "ref": "contacts.phone" },
+        "value": { "column": "Value", "type": "decimal", "required": true, "check": { "gte": 0 } },
+        "probability": { "column": "Probability", "type": "decimal", "required": true, "sum": false, "check": { "gte": 0, "lte": 1 } }
+      },
+      "key": "deal"
+    }
+  ]
+}

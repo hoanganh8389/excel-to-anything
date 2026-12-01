@@ -30,7 +30,9 @@
             "decimal",
             "integer",
             "date",
-            "bool"
+            "bool",
+            "phone",
+            "email"
           ]
         },
         "required": {
@@ -174,8 +176,21 @@
             },
             "token": {
               "type": "string"
+            },
+            "bodyTemplate": {
+              "description": "API body with \"$field\" placeholders; objects whose placeholders are all empty are dropped"
             }
           }
+        },
+        "identity": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "identity fields: a row needs one; shared identity = same party (same name → duplicate, other name → review); a name never identifies"
+        },
+        "nameField": {
+          "type": "string"
         }
       }
     },

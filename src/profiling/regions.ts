@@ -110,7 +110,10 @@ export function regionsOf(sheet: string, ws: any, opts: { samples?: boolean; sta
     const width = b.c1 - b.c0 + 1;
     const allText = (r: number) => { let any = false; for (let c = b.c0; c <= b.c1; c++) { const x = at(r, c); if (!x) continue; any = true; if (x.kind !== 'text') return false; } return any; };
     let header = 0;
-    while (header < 3 && top + header < b.r1 && allText(top + header)) header++;
+    // A second (third) header row only under a row that groups columns with a horizontal merge:
+    // a sheet whose data is all text (names, phones, e-mails) must not lose its first rows to the header.
+    const groupsColumns = (r: number) => merges.some((m) => m.r0 === r && m.c1 > m.c0 && m.c0 >= b.c0 && m.c1 <= b.c1);
+    while (header < 3 && top + header < b.r1 && allText(top + header) && (header === 0 || groupsColumns(top + header - 1))) header++;
     const firstData = top + header;
     let last = b.r1, totalRow: number | undefined;
     const lastCells = occupied(last);

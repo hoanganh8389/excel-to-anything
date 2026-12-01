@@ -100,3 +100,26 @@ console.log('wrote tests/fixtures: vietnamese-1904.xlsx, macro.xlsm, truncated.x
   XLSX.writeFile(wb, here('./shop.xlsx').pathname.replace(/^\/([A-Za-z]:)/, '$1'), { bookType: 'xlsx' });
   console.log('wrote tests/fixtures/shop.xlsx');
 }
+
+// 8. A CRM list: contacts with duplicates and missing identities, deals with a weighted value, interactions (P6c). Synthetic.
+{
+  const wb = XLSX.utils.book_new();
+  const contacts = XLSX.utils.aoa_to_sheet([
+    ['Name', 'Phone', 'Email', 'Company', 'Source', 'Status'],
+    ['Nguyễn Văn An', '0912 000 001', 'an@demo.example', 'Demo A Co.', 'Facebook', 'Lead'],
+    ['Nguyen Van An', '+84912000001', '', '', 'Zalo', 'Customer'],
+    ['Trần Thị Bình', '0987654321', 'binh@demo.example', 'Demo B Co.', 'Web', 'Customer'],
+    ['Trần Thị Bình', '0911111111', '', '', 'Facebook', 'Lead'],
+    ['Lê Minh', '', '', 'Demo C Co.', 'Event', 'Lead'],
+    ['Phạm Hoa', '0987654321', 'hoa@demo.example', '', 'Web', 'Lead'],
+    ['Bad Phone', '12345', '', '', 'Web', 'Lead'],
+  ]);
+  const deals = XLSX.utils.aoa_to_sheet([['Deal', 'Phone', 'Value', 'Probability', 'Weighted'], ['D-01', '0912000001', 50000000, 0.5, null], ['D-02', '0987654321', 20000000, 0.25, null], ['D-03', '0911111111', 8000000, 0.1, null]]);
+  [[50000000, 0.5], [20000000, 0.25], [8000000, 0.1]].forEach(([v, p], i) => { deals[`E${i + 2}`] = { t: 'n', f: `ROUND(C${i + 2}*D${i + 2},0)`, v: Math.round(v * p) }; });
+  deals.G1 = { t: 's', v: 'Pipeline' }; deals.H1 = { t: 'n', f: 'SUM(E2:E4)', v: 25000000 + 5000000 + 800000 }; deals['!ref'] = 'A1:H4';
+  const touches = XLSX.utils.aoa_to_sheet([['Date', 'Phone', 'Channel', 'Note'], [46357, '0912000001', 'Zalo', 'asked for a quote'], [46358, '0987654321', 'Phone', 'follow-up'], [46359, '', 'Email', 'newsletter reply']]);
+  for (const r of [2, 3, 4]) touches[`A${r}`].z = 'dd/mm/yyyy';
+  for (const [n, ws] of [['Contacts', contacts], ['Deals', deals], ['Interactions', touches]]) XLSX.utils.book_append_sheet(wb, ws, n);
+  XLSX.writeFile(wb, here('./crm.xlsx').pathname.replace(/^\/([A-Za-z]:)/, '$1'), { bookType: 'xlsx' });
+  console.log('wrote tests/fixtures/crm.xlsx');
+}
