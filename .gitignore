@@ -7,3 +7,7 @@ node_modules/
 *.xls
 !examples/**/*.xlsx
 !tests/fixtures/**/*.xlsx
+!research/poc/fixtures/*.xlsx
+research/poc/fixtures/large.xlsx
+research/poc/out/*.log
+research/poc/out/*.err

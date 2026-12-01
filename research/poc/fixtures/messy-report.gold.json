@@ -1,0 +1,61 @@
+{
+  "fixture": "messy-report",
+  "note": "Merged title, two-row header, subtotal row, a blank separator and a second table on the same sheet.",
+  "structure": {
+    "sheets": [
+      "Report"
+    ],
+    "hidden": [],
+    "formulas": 20,
+    "validations": 0,
+    "merged": 4,
+    "definedNames": 0,
+    "tables": 0,
+    "regions": [
+      {
+        "range": "A3:E9",
+        "headerRows": 2,
+        "totalRow": 9
+      },
+      {
+        "range": "A13:C18",
+        "headerRows": 1
+      },
+      {
+        "range": "E13:H16",
+        "headerRows": 1,
+        "derived": true
+      }
+    ]
+  },
+  "cells": {
+    "Report!D5": 1.08,
+    "Report!E5": "A",
+    "Report!D6": 0.95,
+    "Report!E6": "B",
+    "Report!D7": 1,
+    "Report!E7": "A",
+    "Report!D8": 0.76,
+    "Report!E8": "C",
+    "Report!B9": 1450,
+    "Report!C9": 1410,
+    "Report!D9": 0.9724,
+    "Report!F14": 50,
+    "Report!G14": 12.5,
+    "Report!H14": 2,
+    "Report!F15": 40,
+    "Report!G15": 0,
+    "Report!H15": 1,
+    "Report!F16": 30,
+    "Report!G16": 7.25,
+    "Report!H16": 2
+  },
+  "flags": {
+    "unsupported": [],
+    "risks": [
+      "two tables on one sheet",
+      "subtotal row inside the data block"
+    ]
+  },
+  "sha256": "e69815abc7dcabbbbc4d39198608d1d357ef6e334ad166e257104e2327091694"
+}

@@ -2,8 +2,8 @@
 
 One file per decision: `ADR-NNNN-<slug>.md` with context, options measured, decision, consequences.
 
-Pending (P0):
-
-- ADR-0001: workbook reader and formula evaluator (from the PoC in `docs/research/`).
-- ADR-0002: orchestration runtime (TypeScript like Clone Everything, with an optional Python / Rust / WASM adapter).
-- ADR-0003: evidence and parity sidecar schemas (`contracts/`), next to Clone Everything's pinned schemas.
+| ADR | Decision | Status |
+| --- | --- | --- |
+| [ADR-0001](ADR-0001-reader-and-evaluator.md) | Formualizer recalculates and traces, SheetJS CE reads cells, a small own scan reads validations / tables / links, IronCalc optional second oracle | proposed |
+| [ADR-0002](ADR-0002-runtime.md) | TypeScript on Node ≥ 22.18, no Python required | proposed |
+| ADR-0003 | evidence and parity sidecar schemas (`contracts/`) | pending (P2) |

@@ -1,0 +1,51 @@
+{
+  "fixture": "stale-cache",
+  "note": "Same workbook as quotation.xlsx with every cached formula result poisoned. An evaluator that returns these was not recalculating.",
+  "structure": {
+    "sheets": [
+      "Quote",
+      "Lines",
+      "Items"
+    ],
+    "hidden": [
+      "Items"
+    ],
+    "formulas": 22,
+    "validations": 2,
+    "merged": 1,
+    "definedNames": 0,
+    "tables": 0
+  },
+  "cells": {
+    "Lines!C2": "Desk",
+    "Lines!E2": 1500000,
+    "Lines!F2": 3000000,
+    "Lines!C3": "Chair",
+    "Lines!E3": 450000,
+    "Lines!F3": 1620000,
+    "Lines!C4": "Lamp",
+    "Lines!E4": 235000,
+    "Lines!F4": 669750,
+    "Lines!C5": "Chair",
+    "Lines!E5": 450000,
+    "Lines!F5": 3825000,
+    "Lines!C6": "",
+    "Lines!E6": 0,
+    "Lines!F6": 0,
+    "Lines!C7": "Desk",
+    "Lines!E7": 1500000,
+    "Lines!F7": 1050000,
+    "Quote!B6": 46372,
+    "Quote!C10": 5289750,
+    "Quote!C11": 423180,
+    "Quote!C12": 5712930
+  },
+  "flags": {
+    "unsupported": [],
+    "risks": [
+      "IFERROR hides a missing price (Lines!E6)",
+      "hard-coded VAT 0.08 (Quote!C11)"
+    ]
+  },
+  "sha256": "10692def3ae279d38983fd0ff330301b23eab539a8354597849f760838db13b4"
+}

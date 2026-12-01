@@ -1,0 +1,17 @@
+{
+  "schema": "excel_to_anything_kit_lock@0",
+  "readOn": "2026-12-01",
+  "note": "Versions Excel to Anything was checked against. Never build from a floating main; update this file in a PR with the reason.",
+  "cloneEverything": { "repo": "hoanganh8389/clone-everything", "version": "0.2.0", "commit": "c5d397fc7b55", "spec": "clone_everything_spec@2" },
+  "kits": {
+    "opensilk-agent-kit": { "commit": "2c1f7f435548", "core": { "open-silk": "v0.7.0" } },
+    "opensilk-crm-kit": { "commit": "d48d471c963f", "core": { "open-silk": "v0.7.0" } },
+    "opensilk-accounting-kit": { "commit": "e7866e55f6c2", "core": { "open-silk": "v0.7.0" } },
+    "opensilk-erp-kit": { "commit": "d9c33111872c", "core": { "open-silk": "v0.7.0" } }
+  },
+  "engines": {
+    "formualizer": { "npm": "0.16.0", "commit": "c4e9e7db05b8", "license": "MIT OR Apache-2.0", "role": "recalculation + lineage (ADR-0001)" },
+    "xlsx": { "source": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz", "license": "Apache-2.0", "role": "cell grid reader (ADR-0001)" },
+    "@ironcalc/nodejs": { "npm": "0.9.1", "commit": "ee4aceaa7cf9", "license": "MIT OR Apache-2.0", "role": "optional second oracle on bounded ranges (ADR-0001)" }
+  }
+}

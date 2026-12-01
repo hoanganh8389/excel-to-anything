@@ -1,0 +1,46 @@
+{
+  "fixture": "hard",
+  "note": "Defined name, XLOOKUP, INDEX/MATCH, SUMPRODUCT, dates, TEXT, IFS, INDIRECT, OFFSET, a circular pair and an external reference.",
+  "structure": {
+    "sheets": [
+      "Params",
+      "Data",
+      "Calc"
+    ],
+    "hidden": [],
+    "formulas": 15,
+    "validations": 0,
+    "merged": 0,
+    "definedNames": 1,
+    "tables": 0
+  },
+  "cells": {
+    "Calc!A1": 42,
+    "Calc!A2": "Beta",
+    "Calc!A3": 88.55,
+    "Calc!A4": 162,
+    "Calc!A5": 46081,
+    "Calc!A6": 27,
+    "Calc!A7": "2026-12",
+    "Calc!A8": "big",
+    "Calc!A9": 80.5,
+    "Calc!A10": 200.5,
+    "Calc!A11": 1,
+    "Calc!A12": 330
+  },
+  "flags": {
+    "unsupported": [
+      "Calc!B1:B2 circular",
+      "Calc!B3 external reference"
+    ],
+    "dynamic": [
+      "Calc!A9 INDIRECT",
+      "Calc!A10 OFFSET"
+    ],
+    "volatile": [
+      "INDIRECT",
+      "OFFSET"
+    ]
+  },
+  "sha256": "aee40b8fa130b949610905acf3688924cafb5930e96099cf0e2a8a0f082717e3"
+}

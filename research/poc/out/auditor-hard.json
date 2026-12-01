@@ -1,0 +1,251 @@
+{
+  "audit_version": "0.4.0",
+  "tool_version": "0.4.0",
+  "timestamp": "2026-12-01T10:36:05+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "openpyxl": "3.1.5",
+    "defusedxml": null,
+    "libreoffice": null
+  },
+  "workbook": {
+    "path": "/fixtures/hard.xlsx",
+    "sha256": "aee40b8fa130b949610905acf3688924cafb5930e96099cf0e2a8a0f082717e3",
+    "sheets_analyzed": 3,
+    "formulas_scanned": 15,
+    "recalc_status": "unavailable"
+  },
+  "coverage": {
+    "macros_present": false,
+    "macros_executed": false,
+    "external_links_present": true,
+    "unsupported_features": [
+      "external_workbook_links"
+    ],
+    "limitations": [
+      "LibreOffice/soffice not available; using static analysis and cached values only.",
+      "defusedxml is not available; XML parsing relies on workbook library defaults in this runtime.",
+      "Recalculation did not run; value-dependent checks (TOTAL_MISMATCH, CROSS_FOOT_FAILURE) rely on cached values and may be incomplete."
+    ],
+    "complete": true,
+    "incomplete": [],
+    "finding_counts": {
+      "total": 6,
+      "shown": 6,
+      "suppressed": 0,
+      "by_severity": {
+        "High": 1,
+        "Medium": 4,
+        "Low": 1
+      },
+      "by_rule": [
+        {
+          "rule_id": "CIRCULAR_REFERENCE",
+          "severity": "High",
+          "error_confidence": "Likely defect",
+          "count": 1
+        },
+        {
+          "rule_id": "LITERAL_CONSTANT",
+          "severity": "Medium",
+          "error_confidence": "Review",
+          "count": 2
+        },
+        {
+          "rule_id": "VOLATILE_FUNCTION",
+          "severity": "Medium",
+          "error_confidence": "Review",
+          "count": 2
+        },
+        {
+          "rule_id": "BROKEN_REFERENCE",
+          "severity": "Low",
+          "error_confidence": "Info",
+          "count": 1
+        }
+      ]
+    },
+    "truncated": {
+      "formulas": false,
+      "findings": false,
+      "cells": false,
+      "timeout": false
+    },
+    "elapsed_seconds": 0.05,
+    "recalculation": {
+      "status": "unavailable",
+      "limitations": [
+        "LibreOffice/soffice not available; using static analysis and cached values only.",
+        "Recalculation did not run; value-dependent checks (TOTAL_MISMATCH, CROSS_FOOT_FAILURE) rely on cached values and may be incomplete."
+      ]
+    },
+    "macros": {
+      "present": false,
+      "executed": false
+    },
+    "external_links": {
+      "present": true,
+      "followed": false
+    }
+  },
+  "findings": [
+    {
+      "id": "CIRCULAR_REFERENCE-001",
+      "fingerprint": "f4265fb5b8dbf271",
+      "rule_id": "CIRCULAR_REFERENCE",
+      "severity": "High",
+      "error_confidence": "Likely defect",
+      "confidence": "Likely defect",
+      "detection_mode": "DET",
+      "mode": "DET",
+      "location": "Calc!B1",
+      "members": [
+        "Calc!B1",
+        "Calc!B2"
+      ],
+      "sheet": "Calc",
+      "cell": "B1",
+      "range": null,
+      "title": "Formula dependency cycle detected",
+      "formula": null,
+      "evidence": [
+        "2 cells depend on each other in a cycle: Calc!B1 -> Calc!B2"
+      ],
+      "impact": {},
+      "limitations": [],
+      "suggested_fix": "Confirm whether iterative calculation is intentional; otherwise break the circular dependency.",
+      "suppressed": false
+    },
+    {
+      "id": "LITERAL_CONSTANT-001",
+      "fingerprint": "1c332185863bff1b",
+      "rule_id": "LITERAL_CONSTANT",
+      "severity": "Medium",
+      "error_confidence": "Review",
+      "confidence": "Review",
+      "detection_mode": "DET",
+      "mode": "DET",
+      "location": "Calc!A6",
+      "members": [
+        "Calc!A6"
+      ],
+      "sheet": "Calc",
+      "cell": "A6",
+      "range": null,
+      "title": "Formula contains embedded numeric literal",
+      "formula": "=ROUNDUP(Data!C3/3,0)",
+      "evidence": [
+        "Non-trivial numeric literal(s) found: 3."
+      ],
+      "impact": {},
+      "limitations": [],
+      "suggested_fix": "Move the assumption to a labeled input cell and reference it from the formula.",
+      "suppressed": false
+    },
+    {
+      "id": "LITERAL_CONSTANT-002",
+      "fingerprint": "ec8f86cedf83257f",
+      "rule_id": "LITERAL_CONSTANT",
+      "severity": "Medium",
+      "error_confidence": "Review",
+      "confidence": "Review",
+      "detection_mode": "DET",
+      "mode": "DET",
+      "location": "Calc!A8",
+      "members": [
+        "Calc!A8"
+      ],
+      "sheet": "Calc",
+      "cell": "A8",
+      "range": null,
+      "title": "Formula contains embedded numeric literal",
+      "formula": "=IFS(Data!C5>200,\"big\",Data!C5>100,\"mid\",TRUE,\"small\")",
+      "evidence": [
+        "Non-trivial numeric literal(s) found: 200."
+      ],
+      "impact": {},
+      "limitations": [],
+      "suggested_fix": "Move the assumption to a labeled input cell and reference it from the formula.",
+      "suppressed": false
+    },
+    {
+      "id": "VOLATILE_FUNCTION-001",
+      "fingerprint": "90d90dae23a58af3",
+      "rule_id": "VOLATILE_FUNCTION",
+      "severity": "Medium",
+      "error_confidence": "Review",
+      "confidence": "Review",
+      "detection_mode": "DET",
+      "mode": "DET",
+      "location": "Calc!A10",
+      "members": [
+        "Calc!A10"
+      ],
+      "sheet": "Calc",
+      "cell": "A10",
+      "range": null,
+      "title": "Formula uses volatile or fragile function",
+      "formula": "=SUM(OFFSET(Data!C2,0,0,2,1))",
+      "evidence": [
+        "Function(s) found: OFFSET."
+      ],
+      "impact": {},
+      "limitations": [],
+      "suggested_fix": "Confirm the volatility is intentional; prefer stable bounded references when possible.",
+      "suppressed": false
+    },
+    {
+      "id": "VOLATILE_FUNCTION-002",
+      "fingerprint": "0955550c19cb3b59",
+      "rule_id": "VOLATILE_FUNCTION",
+      "severity": "Medium",
+      "error_confidence": "Review",
+      "confidence": "Review",
+      "detection_mode": "DET",
+      "mode": "DET",
+      "location": "Calc!A9",
+      "members": [
+        "Calc!A9"
+      ],
+      "sheet": "Calc",
+      "cell": "A9",
+      "range": null,
+      "title": "Formula uses volatile or fragile function",
+      "formula": "=INDIRECT(\"Data!C\"&(1+2))",
+      "evidence": [
+        "Function(s) found: INDIRECT."
+      ],
+      "impact": {},
+      "limitations": [],
+      "suggested_fix": "Confirm the volatility is intentional; prefer stable bounded references when possible.",
+      "suppressed": false
+    },
+    {
+      "id": "BROKEN_REFERENCE-001",
+      "fingerprint": "1ade9caddcc3b824",
+      "rule_id": "BROKEN_REFERENCE",
+      "severity": "Low",
+      "error_confidence": "Info",
+      "confidence": "Info",
+      "detection_mode": "DET",
+      "mode": "DET",
+      "location": "Calc!B3",
+      "members": [
+        "Calc!B3"
+      ],
+      "sheet": "Calc",
+      "cell": "B3",
+      "range": null,
+      "title": "Formulas reference an external workbook",
+      "formula": "='[Prices 2025.xlsx]Sheet1'!A1*2",
+      "evidence": [
+        "1 cell(s) on Calc link to [Prices 2025.xlsx]; external links are inventoried but not followed, so their cached values are taken as given: Calc!B3."
+      ],
+      "impact": {},
+      "limitations": [],
+      "suggested_fix": "Provide the linked workbook or confirm the cached linked values are current.",
+      "suppressed": false
+    }
+  ]
+}

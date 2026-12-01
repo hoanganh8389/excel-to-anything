@@ -1,0 +1,20 @@
+{
+  "name": "excel-to-anything-poc",
+  "private": true,
+  "description": "P0 proof of concept: readers and evaluators measured on the same synthetic workbooks. Research only, not shipped.",
+  "type": "module",
+  "scripts": {
+    "fixtures": "node src/make-fixtures.mjs",
+    "readers": "node src/run-readers.mjs",
+    "evaluators": "node src/run-evaluators.mjs",
+    "all": "npm run fixtures && npm run readers && npm run evaluators"
+  },
+  "devDependencies": {
+    "exceljs": "4.4.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "formualizer": "0.16.0",
+    "@ironcalc/nodejs": "0.9.1",
+    "hyperformula": "3.5.0",
+    "fast-formula-parser": "1.0.19"
+  }
+}

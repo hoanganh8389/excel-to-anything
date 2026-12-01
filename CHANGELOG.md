@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- P0 research: 24 projects reviewed, 9 run on seven synthetic workbooks with gold values (docs/research/). Formualizer + inspect step and IronCalc 124/124; ExcelJS crashes on other writers' tables; IronCalc needs 258 s for 1,000 whole-column lookups.
+- ADR-0001 (reader and evaluator) and ADR-0002 (runtime) proposed. kit-lock.json pins Clone Everything 0.2.0 and the four kits.
+
 ## 0.1.0 — 2026-12-01
 
 - Agent Skill `excel-to-anything`: read-only inspection, cell-level evidence, business document and questions, hand-off to Clone Everything, migration dry-run and parity rules.

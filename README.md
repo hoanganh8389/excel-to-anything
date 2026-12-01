@@ -109,13 +109,13 @@ Excel to Anything is the input layer only. It does not build a second framework,
 
 - **[Clone Everything](https://github.com/hoanganh8389/clone-everything)**: business document → BusinessSpec (nine contracts) → acceptance tests → app.
 - **OpenSilk kits**: [agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
-- **Community spreadsheet tools** (lineage, formula parsing, recalculation, auditing): candidates under evaluation in [docs/research](docs/research/README.md). None is a dependency until a proof of concept on the same fixtures picks it.
+- **Community spreadsheet tools**: 24 projects reviewed, 9 run on the same synthetic workbooks ([results](docs/research/poc-results.md)). Proposed: [Formualizer](https://github.com/PSU3D0/formualizer) to recalculate and trace formulas, [SheetJS CE](https://docs.sheetjs.com/) to read cells, [IronCalc](https://github.com/ironcalc/IronCalc) as a second check; audit rules learned from [spreadsheet-auditor](https://github.com/petehottelet/spreadsheet-auditor) and [LinExcel](https://github.com/auspect/linexcel).
 
 ## Roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| P0 | Research, reuse matrix, license audit, PoC on synthetic workbooks, ADR | in progress |
+| P0 | Research, reuse matrix, license audit, PoC on synthetic workbooks, ADR | PoC done, ADR proposed ([results](docs/research/poc-results.md)) |
 | P1 | `inspect`: read-only workbook profile | planned |
 | P2 | Formula families, lineage, audit, evidence pack | planned |
 | P3 | Business document + questions, Clone Everything bridge | skill works today, CLI planned |

@@ -1,25 +1,22 @@
 # P0 research: reuse before we write
 
-Status: **in progress**. Nothing below is a dependency yet. Each candidate is decided `reuse / wrap / learn / reject` after reading its source and license at a pinned commit and running it on the same synthetic fixtures.
+Status: **PoC done, ADR proposed** (2026-12-01). Waiting for the owner's approval of [ADR-0001](../adr/ADR-0001-reader-and-evaluator.md) and [ADR-0002](../adr/ADR-0002-runtime.md) before P1 code.
 
-Files to produce in this folder: `landscape.md`, `reuse-matrix.md`, `license-audit.md`, `poc-results.md`, `opensilk-capability-map.md`, and `kit-lock.json` at the repository root.
-
-## Candidates (from the implementation brief, unverified)
-
-| Need | Candidates to evaluate |
+| File | What |
 | --- | --- |
-| Lineage, formula families, cell graph | LinExcel, Excel Lineage, excel-parser / ks-xlsx-parser |
-| Parse and recalculate | Formualizer, HyperFormula (GPLv3 / commercial: license check first), fast-formula-parser, IronCalc, Pycel, xlcalculator, LibreOffice headless |
-| Read workbooks | ExcelJS, openpyxl, SheetJS CE |
-| Workbook → app ideas, agent tool surface | Sheetsmith, agent-spreadsheet |
-| Audit formulas | spreadsheet-auditor |
-| Verification method (record, diff, gate, replay) | Rust Anything, REA |
-| Macros (static only, later) | oletools |
-| Data quality | Frictionless |
-| Benchmarks and corpora | xlsx-corpus-bench, GRID spreadsheet-benchmark, SpreadsheetBench, Microsoft Auto-Formula (license and data rights first) |
+| [landscape.md](landscape.md) | every candidate looked at, pinned commit, what it is |
+| [license-audit.md](license-audit.md) | license at the pinned commit, ship or not |
+| [poc-results.md](poc-results.md) | measured on seven synthetic workbooks |
+| [reuse-matrix.md](reuse-matrix.md) | reuse / wrap / learn / reject, with the reason |
+| [opensilk-capability-map.md](opensilk-capability-map.md) | what the OpenSilk kits really have, by status |
+| [`kit-lock.json`](../../kit-lock.json) | versions we checked against |
+| [`research/poc/`](../../research/poc/README.md) | code to reproduce every number |
 
-Links and what to look for in each: [implementation brief §2](../implementation-brief.md).
+## Summary
 
-## PoC gate
-
-3–5 synthetic workbooks (several sheets, tables, formulas, validations, one with a stale cache). At least two extraction paths and two evaluators where possible. Measure: structural extraction accuracy, formula coverage, parity, time, memory, context size. Pick the fewest dependencies that pass, write an ADR, and prefer TypeScript orchestration like Clone Everything; a Python / Rust subprocess or WASM is fine if the PoC shows it is better.
+- **Formualizer** recalculates every gold cell (124/124) once the inspect step excludes formulas that read other workbooks, and does 1,000 whole-column lookups in 39 ms. It also gives precedents and dependents. Primary engine.
+- **IronCalc** is also 124/124 but takes 258 s for 1,000 whole-column lookups. Optional second oracle on bounded ranges.
+- **SheetJS CE** reads cells, formulas, merges, names and hidden sheets from both writers; validations and tables need a small own OOXML scan.
+- **ExcelJS** crashes on a table written by openpyxl; **HyperFormula** is GPL-3.0 with 4 wrong answers; **fast-formula-parser** misses the `SUMIFS` family.
+- **spreadsheet-auditor** and **LinExcel** found every risk and every table region in the fixtures: their rules and family grouping are worth porting.
+- Cached values are not an oracle: 0/22 on the poisoned file, and writers drop zero / empty caches.

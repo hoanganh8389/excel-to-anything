@@ -1,0 +1,36 @@
+{
+  "fixture": "crosswriter",
+  "note": "Written by openpyxl 3.1.5 (no cached results). Table, merged title, validation, hidden sheet, defined name.",
+  "structure": {
+    "sheets": [
+      "Items",
+      "Orders",
+      "Params"
+    ],
+    "hidden": [
+      "Params"
+    ],
+    "formulas": 9,
+    "validations": 1,
+    "merged": 1,
+    "definedNames": 1,
+    "tables": 1
+  },
+  "cells": {
+    "Orders!C4": 1500000,
+    "Orders!D4": 2850000,
+    "Orders!C5": 450000,
+    "Orders!D5": 1710000,
+    "Orders!C6": 235000,
+    "Orders!D6": 669750,
+    "Orders!C7": 0,
+    "Orders!D7": 0,
+    "Orders!D9": 5229750
+  },
+  "flags": {
+    "unsupported": [],
+    "risks": [
+      "no cached values: a cache-only reader sees nothing"
+    ]
+  }
+}
