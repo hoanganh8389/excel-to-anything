@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P2 `extract`: recalculation with Formualizer, rules written in column names, inputs from the dependency trace, saved vs recalculated values (stale caches caught), circular / unknown-function / external findings, `business-context.json` and draft `questions.md` ordered by impact. Schemas `excel-evidence`, `business-context`. 35 tests.
+- Corrected a P0 finding: the ExcelJS reader, not the writer, drops saved values equal to 0 or empty.
 - P1 `inspect` / `profile`: read-only workbook profile (safe loader with ZIP limits, OOXML scan, regions and headers, column profiles, keys and references, formula families, unsupported and risk findings), schema `contracts/workbook-profile.schema.json`, 25 tests. Runtime dependency: SheetJS CE only.
 - ADR-0001 and ADR-0002 accepted.
 - P0 research: 24 projects reviewed, 9 run on seven synthetic workbooks with gold values (docs/research/). Formualizer + inspect step and IronCalc 124/124; ExcelJS crashes on other writers' tables; IronCalc needs 258 s for 1,000 whole-column lookups.

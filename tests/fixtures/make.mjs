@@ -62,3 +62,19 @@ const here = (f) => new URL(f, import.meta.url);
   writeFileSync(here('./not-a-workbook.xlsx'), XLSX.CFB.write(zip, { type: 'buffer', fileType: 'zip' }));
 }
 console.log('wrote tests/fixtures: vietnamese-1904.xlsx, macro.xlsm, truncated.xlsx, legacy.xls, not-a-workbook.xlsx');
+
+// 6. A user-defined function (add-in / VBA) the engine cannot know, next to normal formulas
+{
+  const ws = XLSX.utils.aoa_to_sheet([['Code', 'Qty', 'Price', 'Amount', 'Score'], ['P1', 2, 100, null, null], ['P2', 3, 50, null, null]]);
+  for (const r of [2, 3]) {
+    ws[`D${r}`] = { t: 'n', f: `B${r}*C${r}`, v: ws[`B${r}`].v * ws[`C${r}`].v };
+    ws[`E${r}`] = { t: 'n', f: `MYSCORE(D${r})`, v: 1 };
+  }
+  ws.G1 = { t: 's', v: 'Total' };
+  ws.H1 = { t: 'n', f: 'SUM(D2:D3)', v: 999 }; // stale on purpose: the true total is 350
+  ws['!ref'] = 'A1:H3'; // SheetJS writes only cells inside !ref
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Orders');
+  XLSX.writeFile(wb, here('./udf-stale.xlsx').pathname.replace(/^\/([A-Za-z]:)/, '$1'), { bookType: 'xlsx' });
+  console.log('wrote tests/fixtures/udf-stale.xlsx');
+}

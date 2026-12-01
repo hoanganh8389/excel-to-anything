@@ -2,9 +2,10 @@
 
 Excel to Anything reuses Clone Everything's schemas as they are (`business-spec`, `acceptance`, `build-report`, pinned version). This folder only holds Excel-specific sidecars.
 
-- `workbook-profile.schema.json` (**shipped**, P1): output of `inspect --json` / `profile`.
+| Schema | Written by | Since |
+| --- | --- | --- |
+| `workbook-profile.schema.json` (`excel_to_anything_profile@0`) | `inspect --json`, `profile`, `extract` | P1 |
+| `excel-evidence.schema.json` (`excel_evidence@1`) | `extract` | P2 |
+| `business-context.schema.json` (`excel_business_context@1`) | `extract` | P2 |
 
-Planned for P2:
-
-- `excel-evidence.schema.json`: evidence entries (`EV-n`, sheet, range, formula / validation / value, state, rule, tests). Draft shape: [examples/quotation/evidence.json](../examples/quotation/evidence.json).
-- `parity-report.schema.json`, `routing-plan.schema.json`, `migration-plan.schema.json`.
+Planned: `parity-report.schema.json` (P5), `routing-plan.schema.json` (P3 / P6), `migration-plan.schema.json` (P5). The hand-written [examples/quotation/evidence.json](../examples/quotation/evidence.json) predates `extract` (draft format `excel_evidence@0`).

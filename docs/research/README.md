@@ -19,4 +19,4 @@ Status: **PoC done, ADR proposed** (2026-12-01). Waiting for the owner's approva
 - **SheetJS CE** reads cells, formulas, merges, names and hidden sheets from both writers; validations and tables need a small own OOXML scan.
 - **ExcelJS** crashes on a table written by openpyxl; **HyperFormula** is GPL-3.0 with 4 wrong answers; **fast-formula-parser** misses the `SUMIFS` family.
 - **spreadsheet-auditor** and **LinExcel** found every risk and every table region in the fixtures: their rules and family grouping are worth porting.
-- Cached values are not an oracle: 0/22 on the poisoned file, and writers drop zero / empty caches.
+- Cached values are not an oracle: 0/22 on the poisoned file, and the ExcelJS reader drops saved values equal to 0 or empty (the files do contain them; corrected in P2).

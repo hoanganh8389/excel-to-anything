@@ -15,13 +15,15 @@ Write `business-doc.md` in the Clone Everything format (Purpose, Users and roles
 
 State what the evidence proves and nothing more. A status column with four values suggests a workflow; the transitions, who may make them and what they trigger are questions.
 
-Each `BR-n` ends with its evidence, e.g. `(EV-001, Lines!F2:F500)` in `excel-evidence.json`, not in the document text when it would break the Clone Everything parser.
+Start from `business-context.json`: `tables` become records (a `key` column is the identifier, `refersTo` is a reference field), `rules` become `BR-n`, `validations` become rules or workflow states, `forms` are header fields of a document. Keep a map `BR-n → EV-n` in `excel-evidence.json` (set those entries to `confirmed` once the user agrees) rather than in the document text, so the Clone Everything parser stays happy.
 
 ## Acceptance tests from Excel
 
 For each rule, one `AT-n` using numbers from the workbook (synthetic or approved), e.g. cached `Lines!F2 = 3,000,000` becomes "Given 2 desks at 1,500,000 with no discount … then the amount is 3,000,000 (BR-1)". Add a boundary case where the rule has one (discount 30% vs 35%).
 
 ## questions.md
+
+`extract` drafts it from the findings, ordered money → identity → workflow → other, each with its evidence ids. Keep its order; add the questions the workbook cannot raise.
 
 Order by impact: money and tax first, identity and permissions next, then workflow, then labels. One line per question with the evidence id and what changes depending on the answer. Ask what the workbook cannot show: who may see and change what, approvals, what happens after a state change, opening balances, units and rounding.
 
