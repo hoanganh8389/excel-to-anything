@@ -1,0 +1,26 @@
+{
+  "name": "quotation-app",
+  "private": true,
+  "description": "Quotation app recovered from quotation.xlsx by Excel to Anything, built on the OpenSilk core (open-silk v0.7.0) through opensilk-agent-kit.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@bizcity/contracts": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-contracts-0.7.0.tgz",
+    "@bizcity/platform": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-platform-0.7.0.tgz",
+    "fastify": "5.1.0",
+    "fastify-type-provider-zod": "4.0.2",
+    "kysely": "0.27.4",
+    "pg": "8.13.1",
+    "zod": "3.25.76",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev-users": "node src/dev-users.ts",
+    "test": "node --test --no-warnings --test-concurrency=1 test/*.test.ts",
+    "import": "node src/import-workbook.ts"
+  }
+}

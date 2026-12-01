@@ -1,0 +1,6 @@
+.opensilk/
+node_modules/
+.env
+spec/run/
+.reports/
+data/

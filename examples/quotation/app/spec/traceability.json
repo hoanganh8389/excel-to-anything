@@ -1,0 +1,143 @@
+{
+  "schema": "excel_traceability@1",
+  "note": "BR-n / AT-n of business-doc.md → evidence → workbook ranges. Written by spec from the confirmed document.",
+  "source": {
+    "name": "quotation.xlsx",
+    "sha256": "86e606645ba206188f9ca8b714c78debc6b3d40c928f8c39a47b7b6ef75be9c9"
+  },
+  "document": "business-doc.md",
+  "links": [
+    {
+      "id": "BR-1",
+      "kind": "rule",
+      "evidence": [
+        "EV-001"
+      ],
+      "where": [
+        "Quote!B6"
+      ],
+      "line": 35
+    },
+    {
+      "id": "BR-2",
+      "kind": "rule",
+      "evidence": [
+        "EV-002"
+      ],
+      "where": [
+        "Quote!C10"
+      ],
+      "line": 36
+    },
+    {
+      "id": "BR-5",
+      "kind": "rule",
+      "evidence": [
+        "EV-005"
+      ],
+      "where": [
+        "Lines!C2:C7"
+      ],
+      "line": 37
+    },
+    {
+      "id": "BR-6",
+      "kind": "rule",
+      "evidence": [
+        "EV-006"
+      ],
+      "where": [
+        "Lines!E2:E7"
+      ],
+      "line": 38
+    },
+    {
+      "id": "BR-7",
+      "kind": "rule",
+      "evidence": [
+        "EV-007"
+      ],
+      "where": [
+        "Lines!F2:F7"
+      ],
+      "line": 39
+    },
+    {
+      "id": "BR-8",
+      "kind": "rule",
+      "evidence": [
+        "EV-009"
+      ],
+      "where": [
+        "Lines!G2:G500"
+      ],
+      "line": 40
+    },
+    {
+      "id": "AT-1",
+      "kind": "test",
+      "evidence": [
+        "EV-001"
+      ],
+      "where": [
+        "Quote!B6"
+      ],
+      "line": 45
+    },
+    {
+      "id": "AT-2",
+      "kind": "test",
+      "evidence": [
+        "EV-002"
+      ],
+      "where": [
+        "Quote!C10"
+      ],
+      "line": 46
+    },
+    {
+      "id": "AT-5",
+      "kind": "test",
+      "evidence": [
+        "EV-005"
+      ],
+      "where": [
+        "Lines!C2:C7"
+      ],
+      "line": 47
+    },
+    {
+      "id": "AT-6",
+      "kind": "test",
+      "evidence": [
+        "EV-006"
+      ],
+      "where": [
+        "Lines!E2:E7"
+      ],
+      "line": 48
+    },
+    {
+      "id": "AT-7",
+      "kind": "test",
+      "evidence": [
+        "EV-007"
+      ],
+      "where": [
+        "Lines!F2:F7"
+      ],
+      "line": 49
+    },
+    {
+      "id": "AT-8",
+      "kind": "test",
+      "evidence": [
+        "EV-009"
+      ],
+      "where": [
+        "Lines!G2:G500"
+      ],
+      "line": 50
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "excel_to_anything_migration_plan@0",
+  "note": "How quotation.xlsx maps to the app. Only typed inputs are imported; computed columns (Item name, Unit price, Amount, totals) are recomputed by the app and compared with the workbook (parity).",
+  "source": { "workbook": "quotation.xlsx", "evidence": "see business-doc.md / traceability.json" },
+  "priceItems": {
+    "sheet": "Items", "headerRow": 1,
+    "columns": { "itemCode": "Item code", "name": "Name", "unitPrice": "Unit price" },
+    "evidence": ["EV-011"]
+  },
+  "quotations": {
+    "form": { "sheet": "Quote", "cells": { "number": "B3", "quoteDate": "B5", "status": "B7" } },
+    "defaults": { "customer": "Customer not in the workbook" },
+    "evidence": ["EV-001", "EV-008"]
+  },
+  "lines": {
+    "sheet": "Lines", "headerRow": 1,
+    "columns": { "quoteNo": "Quote no", "itemCode": "Item code", "qty": "Qty", "discount": "Discount" },
+    "parity": { "amount": "Amount", "unitPrice": "Unit price" },
+    "evidence": ["EV-006", "EV-007", "EV-009", "EV-010"]
+  },
+  "parity": { "total": { "sheet": "Quote", "cell": "C10", "rule": "BR-2" } }
+}

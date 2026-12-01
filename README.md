@@ -113,7 +113,7 @@ $e2a spec  .excel-to-anything/<run> --source sales.xlsx   # .clone/business-spec
 
 The draft only states what the workbook proves: records, the shared lists they point to (item, customer, branch…), the workflow read from a status list, one rule per formula family and one acceptance test per rule, each citing its evidence. What only you know (purpose, roles, who owns a rate) stays `<to confirm: …>`. The gate stays closed while those are open, while a money or identity question has no answer, while a rule has no evidence and is not marked `(new requirement)`, or when the workbook changed since extract. `spec` then calls Clone Everything's own code (pinned) and writes `traceability.json`: every `BR-n` and `AT-n` back to the cells it came from.
 
-**Status:** P1 (inspect), P2 (evidence) and P3 (business document and gate) work. Next: the first app built end to end from a workbook ([roadmap](#roadmap)).
+**Status:** P1–P4 work. The first app built from a workbook runs: [examples/quotation/app](examples/quotation/app/), a quotation app on the OpenSilk core with roles, workflow, the workbook imported through its API and every amount equal to Excel (15 tests on a real Postgres). Next: migration and parity gates as commands (P5) ([roadmap](#roadmap)).
 
 ## Example: a quotation sheet
 
@@ -152,7 +152,7 @@ Excel to Anything is the input layer only. It does not build a second framework,
 | P1 | `inspect` / `profile`: read-only workbook profile | **done** ([notes](docs/phases/P1-inspect.md)) |
 | P2 | `extract`: recalculation, lineage, audit, evidence and context pack | **done** ([notes](docs/phases/P2-evidence.md)) |
 | P3 | `draft` / `check` / `spec`: business document, questions, gate, Clone Everything bridge | **done** ([notes](docs/phases/P3-handoff.md)) |
-| P4 | First vertical slice: quotation or asset workbook → app on agent-kit | planned |
+| P4 | First vertical slice: quotation workbook → [running app on agent-kit](examples/quotation/app/) | **done** ([notes](docs/phases/P4-first-app.md)) |
 | P5 | Migration dry-run, reconciliation, parity gate | planned |
 | P6 | CRM, inventory, sales → accounting routes | planned |
 | P7 | Benchmarks and showcase of ten workbooks | planned |
