@@ -1,0 +1,51 @@
+{
+  "fixture": "quotation",
+  "note": "Lookups, rounding, SUMIFS, validation, hidden price list, a missing item code.",
+  "structure": {
+    "sheets": [
+      "Quote",
+      "Lines",
+      "Items"
+    ],
+    "hidden": [
+      "Items"
+    ],
+    "formulas": 22,
+    "validations": 2,
+    "merged": 1,
+    "definedNames": 0,
+    "tables": 0
+  },
+  "cells": {
+    "Lines!C2": "Desk",
+    "Lines!E2": 1500000,
+    "Lines!F2": 3000000,
+    "Lines!C3": "Chair",
+    "Lines!E3": 450000,
+    "Lines!F3": 1620000,
+    "Lines!C4": "Lamp",
+    "Lines!E4": 235000,
+    "Lines!F4": 669750,
+    "Lines!C5": "Chair",
+    "Lines!E5": 450000,
+    "Lines!F5": 3825000,
+    "Lines!C6": "",
+    "Lines!E6": 0,
+    "Lines!F6": 0,
+    "Lines!C7": "Desk",
+    "Lines!E7": 1500000,
+    "Lines!F7": 1050000,
+    "Quote!B6": 46372,
+    "Quote!C10": 5289750,
+    "Quote!C11": 423180,
+    "Quote!C12": 5712930
+  },
+  "flags": {
+    "unsupported": [],
+    "risks": [
+      "IFERROR hides a missing price (Lines!E6)",
+      "hard-coded VAT 0.08 (Quote!C11)"
+    ]
+  },
+  "sha256": "86e606645ba206188f9ca8b714c78debc6b3d40c928f8c39a47b7b6ef75be9c9"
+}

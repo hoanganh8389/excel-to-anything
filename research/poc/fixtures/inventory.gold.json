@@ -1,0 +1,43 @@
+{
+  "fixture": "inventory",
+  "note": "Stock = opening + in - out per item code (text with leading zeros), an Excel Table, dates, MAXIFS, COUNTIFS.",
+  "structure": {
+    "sheets": [
+      "In",
+      "Out",
+      "Stock"
+    ],
+    "hidden": [],
+    "formulas": 17,
+    "validations": 0,
+    "merged": 0,
+    "definedNames": 0,
+    "tables": 1
+  },
+  "cells": {
+    "Stock!C2": 120,
+    "Stock!D2": 85,
+    "Stock!E2": 35,
+    "Stock!F2": 46346,
+    "Stock!C3": 40,
+    "Stock!D3": 40,
+    "Stock!E3": 0,
+    "Stock!F3": 46334,
+    "Stock!C4": 15,
+    "Stock!D4": 0,
+    "Stock!E4": 15,
+    "Stock!F4": 46338,
+    "Stock!C5": 0,
+    "Stock!D5": 0,
+    "Stock!E5": 0,
+    "Stock!F5": 0,
+    "Stock!B7": 2
+  },
+  "flags": {
+    "unsupported": [],
+    "risks": [
+      "opening balance typed as 0 (Stock!B2:B5)"
+    ]
+  },
+  "sha256": "9c051915d1b68df1aa3baa28c1a4918f3769383617f6bc0b1f53c8ddd81d19f0"
+}

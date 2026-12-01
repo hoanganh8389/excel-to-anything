@@ -1,0 +1,65 @@
+{
+  "node": "v24.15.0",
+  "rows": [
+    {
+      "range": "whole column",
+      "lookups": 10,
+      "ironcalcMs": 4769,
+      "formualizerMs": 217,
+      "correct": {
+        "ironcalc": true,
+        "formualizer": true
+      }
+    },
+    {
+      "range": "whole column",
+      "lookups": 100,
+      "ironcalcMs": 37809,
+      "formualizerMs": 13,
+      "correct": {
+        "ironcalc": true,
+        "formualizer": true
+      }
+    },
+    {
+      "range": "whole column",
+      "lookups": 1000,
+      "ironcalcMs": null,
+      "formualizerMs": 39,
+      "correct": {
+        "ironcalc": null,
+        "formualizer": true
+      }
+    },
+    {
+      "range": "bounded",
+      "lookups": 10,
+      "ironcalcMs": 2,
+      "formualizerMs": 4,
+      "correct": {
+        "ironcalc": true,
+        "formualizer": true
+      }
+    },
+    {
+      "range": "bounded",
+      "lookups": 100,
+      "ironcalcMs": 8,
+      "formualizerMs": 3,
+      "correct": {
+        "ironcalc": true,
+        "formualizer": true
+      }
+    },
+    {
+      "range": "bounded",
+      "lookups": 1000,
+      "ironcalcMs": 176,
+      "formualizerMs": 30,
+      "correct": {
+        "ironcalc": true,
+        "formualizer": true
+      }
+    }
+  ]
+}

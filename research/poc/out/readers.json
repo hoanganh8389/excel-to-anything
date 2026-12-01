@@ -1,0 +1,779 @@
+[
+  {
+    "reader": "exceljs",
+    "fixture": "quotation",
+    "ms": 1836.3,
+    "got": {
+      "sheets": [
+        "Quote",
+        "Lines",
+        "Items"
+      ],
+      "hidden": [
+        "Items"
+      ],
+      "formulas": 22,
+      "validations": 2,
+      "merged": 1,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": true
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "exceljs",
+    "fixture": "inventory",
+    "ms": 24.4,
+    "got": {
+      "sheets": [
+        "In",
+        "Out",
+        "Stock"
+      ],
+      "hidden": [],
+      "formulas": 17,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 0,
+      "tables": 1,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "exceljs",
+    "fixture": "messy-report",
+    "ms": 17.8,
+    "got": {
+      "sheets": [
+        "Report"
+      ],
+      "hidden": [],
+      "formulas": 20,
+      "validations": 0,
+      "merged": 4,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "exceljs",
+    "fixture": "hard",
+    "ms": 16.8,
+    "got": {
+      "sheets": [
+        "Params",
+        "Data",
+        "Calc"
+      ],
+      "hidden": [],
+      "formulas": 15,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 1,
+      "tables": 0,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "exceljs",
+    "fixture": "large",
+    "ms": 1009.6,
+    "got": {
+      "sheets": [
+        "Lines"
+      ],
+      "hidden": [],
+      "formulas": 20001,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "exceljs",
+    "fixture": "crosswriter",
+    "error": "Cannot read properties of undefined (reading 'name')"
+  },
+  {
+    "reader": "sheetjs",
+    "fixture": "quotation",
+    "ms": 436.7,
+    "got": {
+      "sheets": [
+        "Quote",
+        "Lines",
+        "Items"
+      ],
+      "hidden": [
+        "Items"
+      ],
+      "formulas": 22,
+      "validations": null,
+      "merged": 1,
+      "definedNames": 0,
+      "tables": null,
+      "leadingZero": true
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": true,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "sheetjs",
+    "fixture": "inventory",
+    "ms": 12.3,
+    "got": {
+      "sheets": [
+        "In",
+        "Out",
+        "Stock"
+      ],
+      "hidden": [],
+      "formulas": 17,
+      "validations": null,
+      "merged": 0,
+      "definedNames": 0,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": true,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "sheetjs",
+    "fixture": "messy-report",
+    "ms": 7.8,
+    "got": {
+      "sheets": [
+        "Report"
+      ],
+      "hidden": [],
+      "formulas": 20,
+      "validations": null,
+      "merged": 4,
+      "definedNames": 0,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": true,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "sheetjs",
+    "fixture": "hard",
+    "ms": 7.7,
+    "got": {
+      "sheets": [
+        "Params",
+        "Data",
+        "Calc"
+      ],
+      "hidden": [],
+      "formulas": 15,
+      "validations": null,
+      "merged": 0,
+      "definedNames": 1,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": true,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "sheetjs",
+    "fixture": "large",
+    "ms": 1589.7,
+    "got": {
+      "sheets": [
+        "Lines"
+      ],
+      "hidden": [],
+      "formulas": 20001,
+      "validations": null,
+      "merged": 0,
+      "definedNames": 0,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": true,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "sheetjs",
+    "fixture": "crosswriter",
+    "ms": 5.7,
+    "got": {
+      "sheets": [
+        "Items",
+        "Orders",
+        "Params"
+      ],
+      "hidden": [
+        "Params"
+      ],
+      "formulas": 9,
+      "validations": null,
+      "merged": 1,
+      "definedNames": 1,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": true,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "formualizer",
+    "fixture": "quotation",
+    "ms": 258.1,
+    "got": {
+      "sheets": [
+        "Quote",
+        "Lines",
+        "Items"
+      ],
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": true
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "formualizer",
+    "fixture": "inventory",
+    "ms": 4.4,
+    "got": {
+      "sheets": [
+        "In",
+        "Out",
+        "Stock"
+      ],
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": false
+    }
+  },
+  {
+    "reader": "formualizer",
+    "fixture": "messy-report",
+    "ms": 4.2,
+    "got": {
+      "sheets": [
+        "Report"
+      ],
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "formualizer",
+    "fixture": "hard",
+    "ms": 35.6,
+    "got": {
+      "sheets": [
+        "Params",
+        "Data",
+        "Calc"
+      ],
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": 1,
+      "tables": 0,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "formualizer",
+    "fixture": "large",
+    "ms": 421.2,
+    "got": {
+      "sheets": [
+        "Lines"
+      ],
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "formualizer",
+    "fixture": "crosswriter",
+    "ms": 3.3,
+    "got": {
+      "sheets": [
+        "Items",
+        "Orders",
+        "Params"
+      ],
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": 1,
+      "tables": 0,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": null,
+      "formulas": null,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": false
+    }
+  },
+  {
+    "reader": "ironcalc",
+    "fixture": "quotation",
+    "ms": 19.3,
+    "got": {
+      "sheets": [
+        "Quote",
+        "Lines",
+        "Items"
+      ],
+      "hidden": [
+        "Items"
+      ],
+      "formulas": 22,
+      "validations": null,
+      "merged": null,
+      "definedNames": 0,
+      "tables": null,
+      "leadingZero": true
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "ironcalc",
+    "fixture": "inventory",
+    "ms": 3.9,
+    "got": {
+      "sheets": [
+        "In",
+        "Out",
+        "Stock"
+      ],
+      "hidden": [],
+      "formulas": 17,
+      "validations": null,
+      "merged": null,
+      "definedNames": 0,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "ironcalc",
+    "fixture": "messy-report",
+    "ms": 3.1,
+    "got": {
+      "sheets": [
+        "Report"
+      ],
+      "hidden": [],
+      "formulas": 20,
+      "validations": null,
+      "merged": null,
+      "definedNames": 0,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "ironcalc",
+    "fixture": "hard",
+    "ms": 5.8,
+    "got": {
+      "sheets": [
+        "Params",
+        "Data",
+        "Calc"
+      ],
+      "hidden": [],
+      "formulas": 15,
+      "validations": null,
+      "merged": null,
+      "definedNames": 1,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "ironcalc",
+    "fixture": "large",
+    "ms": 1731.8,
+    "got": {
+      "sheets": [
+        "Lines"
+      ],
+      "hidden": [],
+      "formulas": 20001,
+      "validations": null,
+      "merged": null,
+      "definedNames": 0,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "ironcalc",
+    "fixture": "crosswriter",
+    "ms": 4.4,
+    "got": {
+      "sheets": [
+        "Items",
+        "Orders",
+        "Params"
+      ],
+      "hidden": [
+        "Params"
+      ],
+      "formulas": 9,
+      "validations": null,
+      "merged": null,
+      "definedNames": 1,
+      "tables": null,
+      "leadingZero": null
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": null,
+      "merged": null,
+      "definedNames": true,
+      "tables": null
+    }
+  },
+  {
+    "reader": "openpyxl",
+    "fixture": "quotation",
+    "ms": 20.1,
+    "got": {
+      "sheets": [
+        "Quote",
+        "Lines",
+        "Items"
+      ],
+      "hidden": [
+        "Items"
+      ],
+      "formulas": 22,
+      "validations": 2,
+      "merged": 1,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": true
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "openpyxl",
+    "fixture": "inventory",
+    "ms": 17.5,
+    "got": {
+      "sheets": [
+        "In",
+        "Out",
+        "Stock"
+      ],
+      "hidden": [],
+      "formulas": 17,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 0,
+      "tables": 1
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "openpyxl",
+    "fixture": "messy-report",
+    "ms": 24.4,
+    "got": {
+      "sheets": [
+        "Report"
+      ],
+      "hidden": [],
+      "formulas": 20,
+      "validations": 0,
+      "merged": 4,
+      "definedNames": 0,
+      "tables": 0
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "openpyxl",
+    "fixture": "hard",
+    "ms": 15.5,
+    "got": {
+      "sheets": [
+        "Params",
+        "Data",
+        "Calc"
+      ],
+      "hidden": [],
+      "formulas": 15,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 1,
+      "tables": 0
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  },
+  {
+    "reader": "openpyxl",
+    "fixture": "large",
+    "ms": 2014.2,
+    "got": {
+      "sheets": [
+        "Lines"
+      ],
+      "hidden": [],
+      "formulas": 20001,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 0,
+      "tables": 0
+    },
+    "checks": {
+      "sheets": true,
+      "hidden": true,
+      "formulas": true,
+      "validations": true,
+      "merged": true,
+      "definedNames": true,
+      "tables": true
+    }
+  }
+]

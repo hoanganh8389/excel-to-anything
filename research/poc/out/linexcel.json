@@ -1,0 +1,109 @@
+{
+  "quotation": {
+    "ms": 823,
+    "stats": {
+      "sheets": [
+        {
+          "name": "Quote",
+          "rows": 12,
+          "cols": 4,
+          "formulaCells": 4
+        },
+        {
+          "name": "Lines",
+          "rows": 7,
+          "cols": 7,
+          "formulaCells": 18
+        },
+        {
+          "name": "Items",
+          "rows": 4,
+          "cols": 3,
+          "formulaCells": 0
+        }
+      ],
+      "totalFormulas": 22,
+      "totalNodes": 15,
+      "totalEdges": 15,
+      "groupedPatterns": 3,
+      "vbaModules": 0,
+      "vbaProcs": 0,
+      "definedNames": 0,
+      "tables": 2,
+      "externalWorkbooks": 0,
+      "externalWorkbooksRead": 0,
+      "queries": 0,
+      "queriesLoaded": 0
+    },
+    "warnings": []
+  },
+  "hard": {
+    "ms": 872,
+    "stats": {
+      "sheets": [
+        {
+          "name": "Params",
+          "rows": 2,
+          "cols": 2,
+          "formulaCells": 0
+        },
+        {
+          "name": "Data",
+          "rows": 5,
+          "cols": 4,
+          "formulaCells": 0
+        },
+        {
+          "name": "Calc",
+          "rows": 12,
+          "cols": 2,
+          "formulaCells": 15
+        }
+      ],
+      "totalFormulas": 15,
+      "totalNodes": 26,
+      "totalEdges": 19,
+      "groupedPatterns": 0,
+      "vbaModules": 0,
+      "vbaProcs": 0,
+      "definedNames": 1,
+      "tables": 2,
+      "externalWorkbooks": 1,
+      "externalWorkbooksRead": 0,
+      "queries": 0,
+      "queriesLoaded": 0
+    },
+    "warnings": [
+      "Iterative calculation did not converge in 100 pass(es) for 1 cycle component(s): cyclic cells and their dependents keep file caches where available and omit decomposition; iteration endpoints are not reported as verified recalculations",
+      "Calc!B3 was not verified as a recalculation: External reference reading is incomplete It and its dependents retain file caches where available.",
+      "5 cell(s) could not be computed by the engine and keep the value stored in the file: Calc!B1, Calc!B2, Calc!B3, Calc!A9, Calc!A10",
+      "This workbook reads 1 external workbook(s). Neither read nor cached, so cells reading them have no value: Prices 2025.xlsx. Pass refs_dir= (CLI: --refs-dir DIR) to read the referenced files."
+    ]
+  },
+  "messy-report": {
+    "ms": 772,
+    "stats": {
+      "sheets": [
+        {
+          "name": "Report",
+          "rows": 18,
+          "cols": 8,
+          "formulaCells": 20
+        }
+      ],
+      "totalFormulas": 20,
+      "totalNodes": 15,
+      "totalEdges": 16,
+      "groupedPatterns": 6,
+      "vbaModules": 0,
+      "vbaProcs": 0,
+      "definedNames": 0,
+      "tables": 3,
+      "externalWorkbooks": 0,
+      "externalWorkbooksRead": 0,
+      "queries": 0,
+      "queriesLoaded": 0
+    },
+    "warnings": []
+  }
+}

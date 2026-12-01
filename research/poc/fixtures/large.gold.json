@@ -1,0 +1,43 @@
+{
+  "fixture": "large",
+  "note": "20000 formula rows plus one total, for load time, recalculation time and memory.",
+  "structure": {
+    "sheets": [
+      "Lines"
+    ],
+    "hidden": [],
+    "formulas": 20001,
+    "validations": 0,
+    "merged": 0,
+    "definedNames": 0,
+    "tables": 0
+  },
+  "cells": {
+    "Lines!E2": 1000,
+    "Lines!E999": 38000,
+    "Lines!E1996": 37800,
+    "Lines!E2993": 5100,
+    "Lines!E3990": 66000,
+    "Lines!E4987": 13300,
+    "Lines!E5984": 13500,
+    "Lines!E6981": 10200,
+    "Lines!E7978": 32000,
+    "Lines!E8975": 26600,
+    "Lines!E9972": 35100,
+    "Lines!E10969": 45900,
+    "Lines!E11966": 10000,
+    "Lines!E12963": 4750,
+    "Lines!E13960": 9000,
+    "Lines!E14957": 20400,
+    "Lines!E15954": 14000,
+    "Lines!E16951": 31350,
+    "Lines!E17948": 37800,
+    "Lines!E18945": 5100,
+    "Lines!E19942": 60000,
+    "Lines!G1": 517865800
+  },
+  "flags": {
+    "unsupported": []
+  },
+  "sha256": "9d111bcc49bed3a9fc7363c72a8ef7d9fd7722a4ec99422758d646248105f3e4"
+}

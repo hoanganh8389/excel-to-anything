@@ -109,13 +109,13 @@ Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, s�
 
 - **[Clone Everything](https://github.com/hoanganh8389/clone-everything)**: tài liệu nghiệp vụ → BusinessSpec (chín hợp đồng) → kiểm thử nghiệm thu → ứng dụng.
 - **OpenSilk kit**: [agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
-- **Công cụ bảng tính của cộng đồng** (truy vết, phân tích công thức, tính lại, kiểm toán): đang đánh giá ở [docs/research](docs/research/README.md). Chưa thư viện nào thành phụ thuộc cho tới khi PoC trên cùng bộ mẫu chọn nó.
+- **Công cụ bảng tính của cộng đồng**: xem xét 24 dự án, chạy thật 9 dự án trên cùng bộ workbook tổng hợp ([kết quả](docs/research/poc-results.md)). Đề xuất: [Formualizer](https://github.com/PSU3D0/formualizer) để tính lại và truy vết công thức, [SheetJS CE](https://docs.sheetjs.com/) để đọc ô, [IronCalc](https://github.com/ironcalc/IronCalc) làm phép kiểm thứ hai; luật kiểm toán học từ [spreadsheet-auditor](https://github.com/petehottelet/spreadsheet-auditor) và [LinExcel](https://github.com/auspect/linexcel).
 
 ## Lộ trình
 
 | Giai đoạn | Sản phẩm | Trạng thái |
 | --- | --- | --- |
-| P0 | Nghiên cứu, ma trận tái sử dụng, rà giấy phép, PoC trên workbook tổng hợp, ADR | đang làm |
+| P0 | Nghiên cứu, ma trận tái sử dụng, rà giấy phép, PoC trên workbook tổng hợp, ADR | PoC xong, ADR chờ duyệt ([kết quả](docs/research/poc-results.md)) |
 | P1 | `inspect`: hồ sơ workbook chỉ đọc | kế hoạch |
 | P2 | Họ công thức, truy vết, kiểm toán, gói bằng chứng | kế hoạch |
 | P3 | Tài liệu nghiệp vụ + câu hỏi, cầu nối Clone Everything | skill chạy được, CLI kế hoạch |

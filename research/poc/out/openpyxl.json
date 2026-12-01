@@ -1,0 +1,86 @@
+[
+  {
+    "fixture": "quotation",
+    "ms": 20.1,
+    "got": {
+      "sheets": [
+        "Quote",
+        "Lines",
+        "Items"
+      ],
+      "hidden": [
+        "Items"
+      ],
+      "formulas": 22,
+      "validations": 2,
+      "merged": 1,
+      "definedNames": 0,
+      "tables": 0,
+      "leadingZero": true
+    }
+  },
+  {
+    "fixture": "inventory",
+    "ms": 17.5,
+    "got": {
+      "sheets": [
+        "In",
+        "Out",
+        "Stock"
+      ],
+      "hidden": [],
+      "formulas": 17,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 0,
+      "tables": 1
+    }
+  },
+  {
+    "fixture": "messy-report",
+    "ms": 24.4,
+    "got": {
+      "sheets": [
+        "Report"
+      ],
+      "hidden": [],
+      "formulas": 20,
+      "validations": 0,
+      "merged": 4,
+      "definedNames": 0,
+      "tables": 0
+    }
+  },
+  {
+    "fixture": "hard",
+    "ms": 15.5,
+    "got": {
+      "sheets": [
+        "Params",
+        "Data",
+        "Calc"
+      ],
+      "hidden": [],
+      "formulas": 15,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 1,
+      "tables": 0
+    }
+  },
+  {
+    "fixture": "large",
+    "ms": 2014.2,
+    "got": {
+      "sheets": [
+        "Lines"
+      ],
+      "hidden": [],
+      "formulas": 20001,
+      "validations": 0,
+      "merged": 0,
+      "definedNames": 0,
+      "tables": 0
+    }
+  }
+]

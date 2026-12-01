@@ -1,0 +1,905 @@
+{
+  "node": "v24.15.0",
+  "runs": 3,
+  "results": [
+    {
+      "engine": "cache",
+      "fixture": "quotation",
+      "checked": 22,
+      "passed": 19,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Lines!C6",
+          "want": "",
+          "got": "#NOCACHE"
+        },
+        {
+          "ref": "Lines!E6",
+          "want": 0,
+          "got": "#NOCACHE"
+        },
+        {
+          "ref": "Lines!F6",
+          "want": 0,
+          "got": "#NOCACHE"
+        }
+      ],
+      "loadMs": 1736.3,
+      "evalMs": 0.9,
+      "rssMB": 27.5,
+      "notes": []
+    },
+    {
+      "engine": "formualizer",
+      "fixture": "quotation",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 209,
+      "evalMs": 152,
+      "rssMB": 25.7,
+      "notes": [
+        "precedents(Quote!C10): [{\"kind\":\"range\",\"declared\":{\"sheet\":\"Lines\",\"startRow\":null,\"startColumn\":6,\"endRow\":null,\"endColumn\":6},\"resolved\":{\"sheet\":\"Lines\",\"startRow\":1,\"startColumn\":6,\"endRow\":7,\"endColumn\":6},\"cellCount\":7},{\"kind\":\"range\",\"declared\":{\"sheet\":\"Lines\",\"startRow\":null,\"startColumn\":1,\"endRow\":null,\"endCo"
+      ]
+    },
+    {
+      "engine": "formualizer+inspect",
+      "fixture": "quotation",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 513.9,
+      "evalMs": 141.5,
+      "rssMB": 45.7,
+      "notes": [
+        "precedents(Quote!C10): [{\"kind\":\"range\",\"declared\":{\"sheet\":\"Lines\",\"startRow\":null,\"startColumn\":6,\"endRow\":null,\"endColumn\":6},\"resolved\":{\"sheet\":\"Lines\",\"startRow\":1,\"startColumn\":6,\"endRow\":7,\"endColumn\":6},\"cellCount\":7},{\"kind\":\"range\",\"declared\":{\"sheet\":\"Lines\",\"startRow\":null,\"startColumn\":1,\"endRow\":null,\"endCo"
+      ]
+    },
+    {
+      "engine": "ironcalc",
+      "fixture": "quotation",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 13.4,
+      "evalMs": 2671.4,
+      "rssMB": 93.1,
+      "notes": []
+    },
+    {
+      "engine": "hyperformula",
+      "fixture": "quotation",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 1322.1,
+      "evalMs": 678.5,
+      "rssMB": 39.2,
+      "notes": []
+    },
+    {
+      "engine": "fast-formula-parser",
+      "fixture": "quotation",
+      "checked": 22,
+      "passed": 19,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Quote!C10",
+          "want": 5289750,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Quote!C11",
+          "want": 423180,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        },
+        {
+          "ref": "Quote!C12",
+          "want": 5712930,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        }
+      ],
+      "loadMs": 1417.4,
+      "evalMs": 216,
+      "rssMB": 29.5,
+      "notes": []
+    },
+    {
+      "engine": "cache",
+      "fixture": "stale-cache",
+      "checked": 22,
+      "passed": 0,
+      "staleReturned": 22,
+      "failures": [
+        {
+          "ref": "Lines!C2",
+          "want": "Desk",
+          "got": "X"
+        },
+        {
+          "ref": "Lines!E2",
+          "want": 1500000,
+          "got": 1
+        },
+        {
+          "ref": "Lines!F2",
+          "want": 3000000,
+          "got": 999
+        },
+        {
+          "ref": "Lines!C3",
+          "want": "Chair",
+          "got": "X"
+        },
+        {
+          "ref": "Lines!E3",
+          "want": 450000,
+          "got": 1
+        },
+        {
+          "ref": "Lines!F3",
+          "want": 1620000,
+          "got": 999
+        },
+        {
+          "ref": "Lines!C4",
+          "want": "Lamp",
+          "got": "X"
+        },
+        {
+          "ref": "Lines!E4",
+          "want": 235000,
+          "got": 1
+        },
+        {
+          "ref": "Lines!F4",
+          "want": 669750,
+          "got": 999
+        },
+        {
+          "ref": "Lines!C5",
+          "want": "Chair",
+          "got": "X"
+        },
+        {
+          "ref": "Lines!E5",
+          "want": 450000,
+          "got": 1
+        },
+        {
+          "ref": "Lines!F5",
+          "want": 3825000,
+          "got": 999
+        },
+        {
+          "ref": "Lines!C6",
+          "want": "",
+          "got": "X"
+        },
+        {
+          "ref": "Lines!E6",
+          "want": 0,
+          "got": 1
+        },
+        {
+          "ref": "Lines!F6",
+          "want": 0,
+          "got": 999
+        },
+        {
+          "ref": "Lines!C7",
+          "want": "Desk",
+          "got": "X"
+        },
+        {
+          "ref": "Lines!E7",
+          "want": 1500000,
+          "got": 1
+        },
+        {
+          "ref": "Lines!F7",
+          "want": 1050000,
+          "got": 999
+        },
+        {
+          "ref": "Quote!B6",
+          "want": 46372,
+          "got": 1
+        },
+        {
+          "ref": "Quote!C10",
+          "want": 5289750,
+          "got": 999
+        },
+        {
+          "ref": "Quote!C11",
+          "want": 423180,
+          "got": 999
+        },
+        {
+          "ref": "Quote!C12",
+          "want": 5712930,
+          "got": 999
+        }
+      ],
+      "loadMs": 1139.2,
+      "evalMs": 0.6,
+      "rssMB": 27.1,
+      "notes": []
+    },
+    {
+      "engine": "formualizer",
+      "fixture": "stale-cache",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 181.3,
+      "evalMs": 114.4,
+      "rssMB": 25.5,
+      "notes": []
+    },
+    {
+      "engine": "formualizer+inspect",
+      "fixture": "stale-cache",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 424.4,
+      "evalMs": 124.6,
+      "rssMB": 52.5,
+      "notes": []
+    },
+    {
+      "engine": "ironcalc",
+      "fixture": "stale-cache",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 12.3,
+      "evalMs": 2497.7,
+      "rssMB": 93.1,
+      "notes": []
+    },
+    {
+      "engine": "hyperformula",
+      "fixture": "stale-cache",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 1608.7,
+      "evalMs": 605.6,
+      "rssMB": 39.4,
+      "notes": []
+    },
+    {
+      "engine": "fast-formula-parser",
+      "fixture": "stale-cache",
+      "checked": 22,
+      "passed": 19,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Quote!C10",
+          "want": 5289750,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Quote!C11",
+          "want": 423180,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        },
+        {
+          "ref": "Quote!C12",
+          "want": 5712930,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        }
+      ],
+      "loadMs": 1569,
+      "evalMs": 287.4,
+      "rssMB": 29.5,
+      "notes": []
+    },
+    {
+      "engine": "cache",
+      "fixture": "inventory",
+      "checked": 17,
+      "passed": 11,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Stock!E3",
+          "want": 0,
+          "got": "#NOCACHE"
+        },
+        {
+          "ref": "Stock!D4",
+          "want": 0,
+          "got": "#NOCACHE"
+        },
+        {
+          "ref": "Stock!C5",
+          "want": 0,
+          "got": "#NOCACHE"
+        },
+        {
+          "ref": "Stock!D5",
+          "want": 0,
+          "got": "#NOCACHE"
+        },
+        {
+          "ref": "Stock!E5",
+          "want": 0,
+          "got": "#NOCACHE"
+        },
+        {
+          "ref": "Stock!F5",
+          "want": 0,
+          "got": "#NOCACHE"
+        }
+      ],
+      "loadMs": 1633.6,
+      "evalMs": 1.4,
+      "rssMB": 27.2,
+      "notes": []
+    },
+    {
+      "engine": "formualizer",
+      "fixture": "inventory",
+      "checked": 17,
+      "passed": 17,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 213.8,
+      "evalMs": 143.9,
+      "rssMB": 25.7,
+      "notes": []
+    },
+    {
+      "engine": "formualizer+inspect",
+      "fixture": "inventory",
+      "checked": 17,
+      "passed": 17,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 560.7,
+      "evalMs": 164,
+      "rssMB": 52.7,
+      "notes": []
+    },
+    {
+      "engine": "ironcalc",
+      "fixture": "inventory",
+      "checked": 17,
+      "passed": 17,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 11.9,
+      "evalMs": 0.8,
+      "rssMB": 2.7,
+      "notes": []
+    },
+    {
+      "engine": "hyperformula",
+      "fixture": "inventory",
+      "checked": 17,
+      "passed": 17,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 1284.3,
+      "evalMs": 672.1,
+      "rssMB": 39.7,
+      "notes": []
+    },
+    {
+      "engine": "fast-formula-parser",
+      "fixture": "inventory",
+      "checked": 17,
+      "passed": 0,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Stock!C2",
+          "want": 120,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Stock!D2",
+          "want": 85,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Stock!E2",
+          "want": 35,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        },
+        {
+          "ref": "Stock!F2",
+          "want": 46346,
+          "got": "#ERR Function MAXIFS is not implemented."
+        },
+        {
+          "ref": "Stock!C3",
+          "want": 40,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Stock!D3",
+          "want": 40,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Stock!E3",
+          "want": 0,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        },
+        {
+          "ref": "Stock!F3",
+          "want": 46334,
+          "got": "#ERR Function MAXIFS is not implemented."
+        },
+        {
+          "ref": "Stock!C4",
+          "want": 15,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Stock!D4",
+          "want": 0,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Stock!E4",
+          "want": 15,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        },
+        {
+          "ref": "Stock!F4",
+          "want": 46338,
+          "got": "#ERR Function MAXIFS is not implemented."
+        },
+        {
+          "ref": "Stock!C5",
+          "want": 0,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Stock!D5",
+          "want": 0,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Stock!E5",
+          "want": 0,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        },
+        {
+          "ref": "Stock!F5",
+          "want": 0,
+          "got": "#ERR Function MAXIFS is not implemented."
+        },
+        {
+          "ref": "Stock!B7",
+          "want": 2,
+          "got": "#ERR Function COUNTIFS is not implemented."
+        }
+      ],
+      "loadMs": 1385.3,
+      "evalMs": 261.6,
+      "rssMB": 29.6,
+      "notes": []
+    },
+    {
+      "engine": "cache",
+      "fixture": "messy-report",
+      "checked": 20,
+      "passed": 19,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Report!G15",
+          "want": 0,
+          "got": "#NOCACHE"
+        }
+      ],
+      "loadMs": 1258.3,
+      "evalMs": 0.8,
+      "rssMB": 26.8,
+      "notes": []
+    },
+    {
+      "engine": "formualizer",
+      "fixture": "messy-report",
+      "checked": 20,
+      "passed": 20,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 183.1,
+      "evalMs": 110.3,
+      "rssMB": 25.3,
+      "notes": []
+    },
+    {
+      "engine": "formualizer+inspect",
+      "fixture": "messy-report",
+      "checked": 20,
+      "passed": 20,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 552.1,
+      "evalMs": 168.1,
+      "rssMB": 52.6,
+      "notes": []
+    },
+    {
+      "engine": "ironcalc",
+      "fixture": "messy-report",
+      "checked": 20,
+      "passed": 20,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 13.5,
+      "evalMs": 1,
+      "rssMB": 2.7,
+      "notes": []
+    },
+    {
+      "engine": "hyperformula",
+      "fixture": "messy-report",
+      "checked": 20,
+      "passed": 18,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Report!G14",
+          "want": 12.5,
+          "got": 0
+        },
+        {
+          "ref": "Report!G16",
+          "want": 7.25,
+          "got": 0
+        }
+      ],
+      "loadMs": 1595.5,
+      "evalMs": 1113,
+      "rssMB": 39.4,
+      "notes": []
+    },
+    {
+      "engine": "fast-formula-parser",
+      "fixture": "messy-report",
+      "checked": 20,
+      "passed": 11,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Report!B9",
+          "want": 1450,
+          "got": "#ERR Function SUBTOTAL is not implemented."
+        },
+        {
+          "ref": "Report!C9",
+          "want": 1410,
+          "got": "#ERR Function SUBTOTAL is not implemented."
+        },
+        {
+          "ref": "Report!D9",
+          "want": 0.9724,
+          "got": "#ERR Unknown type in FormulaHelpers.acceptNum"
+        },
+        {
+          "ref": "Report!F14",
+          "want": 50,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Report!G14",
+          "want": 12.5,
+          "got": "#ERR Function AVERAGEIFS is not implemented."
+        },
+        {
+          "ref": "Report!F15",
+          "want": 40,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Report!G15",
+          "want": 0,
+          "got": "#ERR Function AVERAGEIFS is not implemented."
+        },
+        {
+          "ref": "Report!F16",
+          "want": 30,
+          "got": "#ERR Function SUMIFS is not implemented."
+        },
+        {
+          "ref": "Report!G16",
+          "want": 7.25,
+          "got": "#ERR Function AVERAGEIFS is not implemented."
+        }
+      ],
+      "loadMs": 1873.8,
+      "evalMs": 324.7,
+      "rssMB": 29.5,
+      "notes": []
+    },
+    {
+      "engine": "cache",
+      "fixture": "hard",
+      "checked": 12,
+      "passed": 12,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 1659.8,
+      "evalMs": 2,
+      "rssMB": 27.2,
+      "extra": {
+        "circularB1": "#NOCACHE",
+        "circularB2": "#NOCACHE",
+        "externalB3": "#NOCACHE"
+      },
+      "notes": []
+    },
+    {
+      "engine": "formualizer",
+      "fixture": "hard",
+      "error": "file:///D:/projects/excel-to-anything/research/poc/node_modules/formualizer/pkg/formualizer_wasm_bg.js:1926\r"
+    },
+    {
+      "engine": "formualizer+inspect",
+      "fixture": "hard",
+      "checked": 12,
+      "passed": 12,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 480.4,
+      "evalMs": 180.9,
+      "rssMB": 53.8,
+      "extra": {
+        "circularB1": "#CIRC!",
+        "circularB2": "#CIRC!",
+        "externalB3": null
+      },
+      "notes": [
+        "excluded external reference Calc!B3"
+      ]
+    },
+    {
+      "engine": "ironcalc",
+      "fixture": "hard",
+      "checked": 12,
+      "passed": 12,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 14.2,
+      "evalMs": 1.6,
+      "rssMB": 3.4,
+      "extra": {
+        "circularB1": "#CIRC!",
+        "circularB2": "#CIRC!",
+        "externalB3": "#REF!"
+      },
+      "notes": []
+    },
+    {
+      "engine": "hyperformula",
+      "fixture": "hard",
+      "checked": 12,
+      "passed": 10,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Calc!A4",
+          "want": 162,
+          "got": "#VALUE!"
+        },
+        {
+          "ref": "Calc!A9",
+          "want": 80.5,
+          "got": "#NAME?"
+        }
+      ],
+      "loadMs": 1591.6,
+      "evalMs": 732.7,
+      "rssMB": 39.4,
+      "extra": {
+        "circularB1": "#CYCLE!",
+        "circularB2": "#CYCLE!",
+        "externalB3": "#REF!"
+      },
+      "notes": []
+    },
+    {
+      "engine": "fast-formula-parser",
+      "fixture": "hard",
+      "checked": 12,
+      "passed": 5,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Calc!A1",
+          "want": 42,
+          "got": "#ERR Function XLOOKUP is not implemented."
+        },
+        {
+          "ref": "Calc!A2",
+          "want": "Beta",
+          "got": "#ERR Function MATCH is not implemented."
+        },
+        {
+          "ref": "Calc!A4",
+          "want": 162,
+          "got": 0
+        },
+        {
+          "ref": "Calc!A9",
+          "want": 80.5,
+          "got": "#ERR Function INDIRECT is not implemented."
+        },
+        {
+          "ref": "Calc!A10",
+          "want": 200.5,
+          "got": "#ERR Function OFFSET is not implemented."
+        },
+        {
+          "ref": "Calc!A11",
+          "want": 1,
+          "got": "#ERR Function COUNTIFS is not implemented."
+        },
+        {
+          "ref": "Calc!A12",
+          "want": 330,
+          "got": "#ERR Function MAX is not implemented."
+        }
+      ],
+      "loadMs": 1511.6,
+      "evalMs": 235,
+      "rssMB": 29.6,
+      "extra": {
+        "circularB1": "#ERR Unknown type in FormulaHelpers.acceptNum",
+        "circularB2": "#ERR Unknown type in FormulaHelpers.acceptNum",
+        "externalB3": "#ERR \n'[Prices 2025.xlsx]Sheet1'!A1*2\n       "
+      },
+      "notes": []
+    },
+    {
+      "engine": "cache",
+      "fixture": "large",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 2811.5,
+      "evalMs": 1.5,
+      "rssMB": 133,
+      "notes": []
+    },
+    {
+      "engine": "formualizer",
+      "fixture": "large",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 642.6,
+      "evalMs": 482.8,
+      "rssMB": 57.4,
+      "notes": []
+    },
+    {
+      "engine": "formualizer+inspect",
+      "fixture": "large",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 2646,
+      "evalMs": 484.5,
+      "rssMB": 154,
+      "notes": []
+    },
+    {
+      "engine": "ironcalc",
+      "fixture": "large",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 1079.9,
+      "evalMs": 108.7,
+      "rssMB": 11.1,
+      "notes": []
+    },
+    {
+      "engine": "hyperformula",
+      "fixture": "large",
+      "checked": 22,
+      "passed": 22,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 3101.5,
+      "evalMs": 2643.8,
+      "rssMB": 286.9,
+      "notes": []
+    },
+    {
+      "engine": "fast-formula-parser",
+      "fixture": "large",
+      "checked": 22,
+      "passed": 21,
+      "staleReturned": 0,
+      "failures": [
+        {
+          "ref": "Lines!G1",
+          "want": 517865800,
+          "got": "#ERR Cannot read properties of undefined (rea"
+        }
+      ],
+      "loadMs": 3732.5,
+      "evalMs": 2542.7,
+      "rssMB": 298.4,
+      "notes": []
+    },
+    {
+      "engine": "cache",
+      "fixture": "crosswriter",
+      "error": "D:\\projects\\excel-to-anything\\research\\poc\\node_modules\\exceljs\\lib\\doc\\worksheet.js:920\r"
+    },
+    {
+      "engine": "formualizer",
+      "fixture": "crosswriter",
+      "checked": 9,
+      "passed": 9,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 218.6,
+      "evalMs": 113,
+      "rssMB": 24.9,
+      "notes": []
+    },
+    {
+      "engine": "formualizer+inspect",
+      "fixture": "crosswriter",
+      "checked": 9,
+      "passed": 9,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 581.7,
+      "evalMs": 138.6,
+      "rssMB": 52.3,
+      "notes": []
+    },
+    {
+      "engine": "ironcalc",
+      "fixture": "crosswriter",
+      "checked": 9,
+      "passed": 9,
+      "staleReturned": 0,
+      "failures": [],
+      "loadMs": 16.8,
+      "evalMs": 1.6,
+      "rssMB": 3,
+      "notes": []
+    },
+    {
+      "engine": "hyperformula",
+      "fixture": "crosswriter",
+      "error": "D:\\projects\\excel-to-anything\\research\\poc\\node_modules\\exceljs\\lib\\doc\\worksheet.js:920\r"
+    },
+    {
+      "engine": "fast-formula-parser",
+      "fixture": "crosswriter",
+      "error": "D:\\projects\\excel-to-anything\\research\\poc\\node_modules\\exceljs\\lib\\doc\\worksheet.js:920\r"
+    }
+  ]
+}
