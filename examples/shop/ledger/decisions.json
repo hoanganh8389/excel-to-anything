@@ -1,0 +1,9 @@
+{
+  "note": "Answers the workbook cannot give. SYNTHETIC for this example: a real shop gets them from its accountant and its open-ketoan catalog (pos-mini --catalog).",
+  "source": "e2a-shop",
+  "branchCode": "CN01",
+  "taxCode": "KCT",
+  "unit": "Cái",
+  "paymentMethod": "TM",
+  "decidedBy": "synthetic example (owner's accountant in a real case)"
+}
