@@ -26,7 +26,8 @@
     "test": "node --test --no-warnings tests/*.test.ts",
     "build": "node --no-warnings scripts/build.mjs",
     "prepare": "node --no-warnings scripts/build.mjs",
-    "fixtures": "node tests/fixtures/make.mjs"
+    "fixtures": "node tests/fixtures/make.mjs",
+    "test:examples": "node --test --no-warnings examples/shop/ledger/test/*.test.ts"
   },
   "dependencies": {
     "clone-everything": "github:hoanganh8389/clone-everything#9df7aa9f2cc7197a0930fa7b6b951ddcee00057f",

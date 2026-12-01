@@ -21,3 +21,5 @@ $e2a draft shop.xlsx --out .excel-to-anything --routing routing-plan.json
 | Shop Accounting | Cash | | both → through the open-ketoan ledger intake |
 
 Remove the `consumes` of Shop Inventory and `draft` refuses: `Stock[Out] reads Sales[Qty], Sales[Product code], owned by Shop Sales: consume an event from Shop Sales instead of reading its table`. Each `apps/<app>/` folder then goes through `check` and `spec` like a single app.
+
+The accounting side runs against a real ledger: [ledger/](ledger/) sends the sales to open-ketoan through its intake and checks the cash per day against the workbook.

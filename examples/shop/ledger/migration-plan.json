@@ -1,0 +1,26 @@
+{
+  "schema": "excel_to_anything_migration_plan@1",
+  "note": "shop.xlsx → open-ketoan. Products go to the item master of the ledger (its owner); Sales rows become sale documents, one per invoice number. Prices and amounts are recomputed (BR Sales[Price], Sales[Amount]) and compared.",
+  "tables": [
+    {
+      "name": "products",
+      "rows": { "sheet": "Products", "headerRow": 1 },
+      "fields": {
+        "code": { "column": "Product code", "type": "code", "required": true },
+        "name": { "column": "Name", "type": "text", "required": true },
+        "price": { "column": "Sale price", "type": "decimal", "required": true, "check": { "gt": 0 } }
+      },
+      "key": "code"
+    },
+    {
+      "name": "sales",
+      "rows": { "sheet": "Sales", "headerRow": 1 },
+      "fields": {
+        "invoiceNo": { "column": "Invoice no", "type": "text", "required": true },
+        "date": { "column": "Date", "type": "date", "required": true },
+        "code": { "column": "Product code", "type": "code", "required": true, "ref": "products.code" },
+        "qty": { "column": "Qty", "type": "decimal", "required": true, "check": { "gt": 0 } }
+      }
+    }
+  ]
+}
