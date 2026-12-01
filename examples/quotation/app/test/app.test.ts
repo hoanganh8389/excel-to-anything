@@ -5,6 +5,9 @@ import assert from 'node:assert/strict';
 import pg from 'pg';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const base = process.env.TEST_DATABASE_URL ?? 'postgres://e2a:e2a@127.0.0.1:55433/postgres';
 const dbName = `quotation_test_${process.pid}`;
@@ -106,26 +109,45 @@ test('idempotency and evidence come from the core: a replay writes nothing, ever
   assert.equal(await count(`SELECT count(*) n FROM event_outbox WHERE type = 'quotation.quotation.created'`) >= 1, true);
 });
 
-test('import: dry-run sends nothing; apply imports through the API; a rerun replays; reconciliation and parity hold', { skip }, async () => {
-  const { planImport, applyImport } = await import('../src/import-workbook.ts');
-  const plan = planImport(workbook);
-  assert.ok(plan.reconciliation.every((r) => r.balanced));
-  assert.ok(plan.parity.every((p) => p.equal));
-  assert.deepEqual(plan.reconciliation.map((r) => [r.table, r.accepted, r.rejected]), [['price items', 3, 0], ['quotations', 1, 0], ['lines', 3, 3]]);
+test('excel-to-anything migrate + verify on the running app: VERIFIED, rerun replays, a wrong value BLOCKS', { skip }, async () => {
+  const { main } = await import('../../../../cli.ts');
+  const { ownerAnswers } = await import('../spec/make-spec.ts');
+  const { loadPlan } = await import('../../../../src/migration/stage.ts');
+  const { verify } = await import('../../../../src/verification/parity.ts');
+  const quiet = async <T>(fn: () => Promise<T>) => { const l = console.log; console.log = () => {}; try { return await fn(); } finally { console.log = l; } };
+  const planFile = fileURLToPath(new URL('../migration-plan.json', import.meta.url));
+  // the run folder: draft → the owner's answers → spec (as spec/make-spec.ts does)
+  const out = mkdtempSync(join(tmpdir(), 'quotation-run-'));
+  assert.equal(await quiet(() => main(['draft', workbook, '--out', out])), 0);
+  const run = join(out, readdirSync(out)[0]);
+  ownerAnswers(run);
+  assert.equal(await quiet(() => main(['spec', run, '--source', workbook])), 0);
   // a separate tenant so the earlier tests' Q-0001 does not collide
   const t3 = (await (await import('../src/dev-users.ts')).seed(url, 'import')).users;
   await app.listen({ port: 0, host: '127.0.0.1' });
   const api = `http://127.0.0.1:${app.server.address().port}`;
-  const first = await applyImport(plan, api, { manager: t3.maria.token, sales: t3.alice.token });
-  assert.equal(first.replayed, 0);
-  const again = await applyImport(plan, api, { manager: t3.maria.token, sales: t3.alice.token });
-  assert.equal(again.replayed, again.sent, 'every call of the rerun is a replay');
+  const migrate = (...extra: string[]) => quiet(() => main(['migrate', run, '--plan', planFile, '--source', workbook, ...extra]));
+  assert.equal(await migrate(), 0, 'dry-run');
   const tenant3 = (await sql.query("SELECT id FROM tenants WHERE code = 'import'")).rows[0].id;
+  assert.equal(await count(`SELECT count(*) n FROM quotations WHERE tenant_id = ${tenant3}`), 0, 'the dry-run sent nothing');
+  const tokens = ['--api', api, '--token', `manager=${t3.maria.token}`, '--token', `sales=${t3.alice.token}`];
+  assert.equal(await migrate('--apply', ...tokens), 0);
+  assert.equal(await migrate('--apply', ...tokens), 0);
+  const log = JSON.parse(readFileSync(join(run, 'migration/apply-log.json'), 'utf8'));
+  assert.equal(log.replayed, log.sent, 'every call of the rerun is a replay');
   assert.equal(await count(`SELECT count(*) n FROM quotations WHERE tenant_id = ${tenant3}`), 1);
   assert.equal(await count(`SELECT count(*) n FROM quotation_lines WHERE tenant_id = ${tenant3}`), 3);
-  const total = (await sql.query(`SELECT total::text t FROM quotations WHERE tenant_id = ${tenant3}`)).rows[0].t;
-  assert.equal(Number(total), 5289750, 'app total = workbook Quote!C10');
   assert.match((await sql.query(`SELECT source_ref FROM quotation_lines WHERE tenant_id = ${tenant3} ORDER BY line_no LIMIT 1`)).rows[0].source_ref, /^[0-9a-f]{12}:Lines!2$/);
+  const opts = { source: workbook, plan: loadPlan(planFile), api, tokens: { manager: t3.maria.token } };
+  const good = await verify(run, opts);
+  assert.equal(good.status, 'VERIFIED', JSON.stringify(good.reasons));
+  assert.deepEqual(good.summary, { inScope: 20, checked: 11, passed: 11, failed: 0, excluded: 9, unchecked: 0 });
+  await sql.query(`UPDATE quotation_lines SET amount = amount + 1 WHERE tenant_id = ${tenant3} AND line_no = 2`);
+  const bad = await verify(run, opts);
+  assert.equal(bad.status, 'BLOCKED');
+  assert.deepEqual(bad.targets.find((t) => t.target === 'Lines[Amount]')!.failures, [{ cell: 'Lines!F3', expected: 1620000, observed: '1620001.00' }]);
+  await sql.query(`UPDATE quotation_lines SET amount = amount - 1 WHERE tenant_id = ${tenant3} AND line_no = 2`);
+  rmSync(out, { recursive: true, force: true });
 });
 
 test('restart: a new server process sees the same data', { skip }, async () => {
