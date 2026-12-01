@@ -194,6 +194,7 @@ Not measured yet. The plan and the rules for publishing numbers are in [BENCHMAR
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (P0: design, no code yet) |
 
 _Build less infrastructure. Build more business. Own your code. Own your data._
 <!-- opensilk:ecosystem:end -->
