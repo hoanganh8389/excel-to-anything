@@ -152,7 +152,7 @@ Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, s�
 | P4 | Lát dọc đầu tiên: workbook báo giá → [ứng dụng chạy thật trên agent-kit](examples/quotation/app/) | **xong** ([ghi chép](docs/phases/P4-first-app.md)) |
 | P5 | `migrate` / `verify`: nhập theo giai đoạn có đối soát, chạy lại không trùng, cổng đối chiếu kết quả | **xong** ([ghi chép](docs/phases/P5-migrate-verify.md)) |
 | P6 | Tuyến CRM, kho, bán hàng → kế toán | đang làm: một workbook → nhiều app ([P6a](docs/phases/P6a-routing.md)) và bán hàng ghi vào sổ cái open-ketoan thật ([P6b](docs/phases/P6b-ledger.md), [ví dụ](examples/shop/ledger/)) xong; CRM: định danh và trùng khách xong, ghi khách vào open-cake **đang bị chặn** ([P6c](docs/phases/P6c-crm.md)) |
-| P7 | Benchmark và bộ trình diễn mười workbook | kế hoạch |
+| P7 | Kiểm cài trên máy sạch, benchmark các bước tất định, phát hành 0.2.0 | **xong** ([ghi chép](docs/phases/P7-distribution.md)); npm publish và benchmark agent mười workbook: chưa |
 
 Kế hoạch đầy đủ: [docs/implementation-brief.md](docs/implementation-brief.md).
 

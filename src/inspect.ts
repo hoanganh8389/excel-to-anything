@@ -14,7 +14,7 @@ import { DEFAULT_LIMITS } from './workbook/zip.ts';
 
 const require = createRequire(import.meta.url);
 const XLSX: any = require('xlsx');
-export const VERSION = '0.2.0-dev';
+export const VERSION = '0.2.0';
 
 export interface Finding { code: string; where?: string; message: string; impact: string }
 export interface SheetProfile {
