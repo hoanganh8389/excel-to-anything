@@ -62,6 +62,8 @@ test('several tables on one sheet get distinct names (caption, else sheet#n)', a
   assert.ok(reads.includes('Expenses[Branch] refers to Report#1[Branch]'));
   assert.ok(reads.includes('Report#1[Sales / Target total] = SUBTOTAL(9,Report#1[Sales / Target])'));
   assert.ok(reads.includes('Report#3[Rent] = SUMIFS(Expenses[Amount],Expenses[Branch],[Branch],Expenses[Category],"Rent")'));
+  const cw = (await extract(P0('crosswriter.xlsx'))).evidence.evidence.map((e) => e.reads);
+  assert.ok(cw.includes('Orders[Price] = IFERROR(VLOOKUP([Code],Items,3,FALSE),0)'), 'a range over a whole table is the table');
 });
 
 test('poisoned saved values are caught in every formula family; a clean file raises nothing', async () => {

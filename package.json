@@ -29,6 +29,7 @@
     "fixtures": "node tests/fixtures/make.mjs"
   },
   "dependencies": {
+    "clone-everything": "github:hoanganh8389/clone-everything#9df7aa9f2cc7197a0930fa7b6b951ddcee00057f",
     "formualizer": "0.16.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },

@@ -98,7 +98,19 @@ Other evidence
 
 Mọi công thức được một engine độc lập ([Formualizer](https://github.com/PSU3D0/formualizer)) tính lại và so với giá trị Excel đã lưu, nên file lưu giá trị cũ sẽ bị phát hiện. Mỗi quy tắc được viết bằng tên cột, kèm các ô đầu vào nó thật sự đọc. Thư mục chạy có `excel-evidence.json`, `business-context.json` (gói gọn cho agent: 1,2 KB cho workbook 4,9 MB, 20.000 dòng), `audit-report.json` và bản nháp `questions.md` xếp theo mức ảnh hưởng: tiền, định danh, quy trình. Không tệp nào chứa giá trị ô. `inspect` chỉ in cấu trúc: bảng (nhiều bảng một sheet, tiêu đề nhiều dòng, dòng tổng), khoá, liên kết, phần chưa hỗ trợ (macro, liên kết ngoài, Power Query, `.xls` cũ).
 
-**Trạng thái:** P1 (khảo sát) và P2 (bằng chứng) đã chạy. Tiếp theo: ứng dụng đầu tiên dựng trọn vẹn từ một workbook ([lộ trình](#lộ-trình)).
+### Từ workbook tới BusinessSpec, có người xác nhận
+
+```bash
+e2a="npx -y github:hoanganh8389/excel-to-anything"
+$e2a draft sales.xlsx --out .excel-to-anything     # bằng chứng + business-doc.md + questions.md
+#   bạn: thay mọi <to confirm: …>, trả lời các câu hỏi về tiền và định danh
+$e2a check .excel-to-anything/<run> --source sales.xlsx   # cổng kiểm: READY hoặc mã thoát 4 kèm lý do
+$e2a spec  .excel-to-anything/<run> --source sales.xlsx   # .clone/business-spec.json cho Clone Everything
+```
+
+Bản nháp chỉ ghi những gì workbook chứng minh được: hồ sơ, danh mục dùng chung mà chúng trỏ tới (item, customer, branch…), quy trình đọc từ danh sách trạng thái, mỗi họ công thức một quy tắc và mỗi quy tắc một kiểm thử nghiệm thu, tất cả dẫn về bằng chứng. Những gì chỉ bạn biết (mục đích, vai trò, ai sở hữu một tỉ lệ) để dạng `<to confirm: …>`. Cổng kiểm đóng khi còn ô đó, khi câu hỏi về tiền hay định danh chưa trả lời, khi một quy tắc không có bằng chứng mà không ghi `(new requirement)`, hoặc khi workbook đã đổi sau lúc extract. Sau đó `spec` gọi chính mã của Clone Everything (đã ghim phiên bản) và ghi `traceability.json`: mọi `BR-n`, `AT-n` dẫn ngược về ô nguồn.
+
+**Trạng thái:** P1 (khảo sát), P2 (bằng chứng) và P3 (tài liệu nghiệp vụ, cổng kiểm) đã chạy. Tiếp theo: ứng dụng đầu tiên dựng trọn vẹn từ một workbook ([lộ trình](#lộ-trình)).
 
 ## Ví dụ: bảng báo giá
 
@@ -136,7 +148,7 @@ Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, s�
 | P0 | Nghiên cứu, ma trận tái sử dụng, rà giấy phép, PoC trên workbook tổng hợp, ADR | PoC xong, ADR chờ duyệt ([kết quả](docs/research/poc-results.md)) |
 | P1 | `inspect` / `profile`: hồ sơ workbook chỉ đọc | **xong** ([ghi chép](docs/phases/P1-inspect.md)) |
 | P2 | `extract`: tính lại, truy vết, kiểm toán, gói bằng chứng và ngữ cảnh | **xong** ([ghi chép](docs/phases/P2-evidence.md)) |
-| P3 | Tài liệu nghiệp vụ + câu hỏi, cầu nối Clone Everything | skill chạy được, CLI kế hoạch |
+| P3 | `draft` / `check` / `spec`: tài liệu nghiệp vụ, câu hỏi, cổng kiểm, cầu nối Clone Everything | **xong** ([ghi chép](docs/phases/P3-handoff.md)) |
 | P4 | Lát dọc đầu tiên: workbook báo giá hoặc tài sản → ứng dụng trên agent-kit | kế hoạch |
 | P5 | Chạy thử di chuyển dữ liệu, đối soát, cổng khớp kết quả | kế hoạch |
 | P6 | Tuyến CRM, kho, bán hàng → kế toán | kế hoạch |

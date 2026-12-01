@@ -58,14 +58,18 @@ export function namer(regions: Region[], cells: Map<string, Map<string, Cell>>):
       return name && owners.length === 1 ? `${table(b!.region)}[${name}]` : `${sheet}!${addr(1, col).replace(/\d+$/, '')}:${addr(1, col).replace(/\d+$/, '')}`;
     },
     describe(formula, sheet, row) {
-      return mapRefs(formula, (ref) => {
+      return mapRefs(formula, (ref, text) => {
         const s = ref.sheet ?? sheet;
         if (ref.rowEnd !== undefined) {
-          // A1:A5 inside one table column → that column; anything else keeps its address
-          if (ref.colEnd !== ref.col) return null;
+          // A1:A5 in one table column → Table[Col]; A1:C5 over a table → Table or Table[First..Last];
+          // anything else keeps its address as one piece (never split into two cell names)
           const b = find(s, ref.row!, ref.col);
-          const name = b && b.region.kind === 'table' && colName(b, ref.col);
-          return name && ref.row! >= b.firstData - 1 && ref.rowEnd <= b.lastData + 1 && ref.rowEnd >= b.firstData ? `${table(b.region)}[${name}]` : null;
+          const rowsInside = b && b.region.kind === 'table' && ref.row! >= b.firstData - 1 && ref.rowEnd <= b.lastData + 1 && ref.rowEnd >= b.firstData;
+          if (!rowsInside || ref.colEnd! > b!.c1) return text;
+          if (ref.colEnd === ref.col) { const name = colName(b!, ref.col); return name ? `${table(b!.region)}[${name}]` : text; }
+          if (ref.col === b!.c0 && ref.colEnd === b!.c1) return table(b!.region);
+          const first = colName(b!, ref.col), last = colName(b!, ref.colEnd!);
+          return first && last ? `${table(b!.region)}[${first}..${last}]` : text;
         }
         if (ref.colEnd !== undefined) return ref.colEnd === ref.col ? api.column(s, ref.col) : null;
         return api.cell(s, ref.row!, ref.col, sheet, row);

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/excel-to-anything/blob/main/contracts/traceability.schema.json",
+  "title": "excel_traceability@1",
+  "description": "Sidecar of business-doc.md: each drafted line (record, master data, report, rule, workflow, test, out of scope) → evidence ids in excel-evidence.json → workbook ranges. Written by draft, rewritten by spec from the confirmed document. Clone Everything's BusinessSpec is not changed; this file carries the Excel provenance next to it.",
+  "type": "object",
+  "required": ["schema", "note", "source", "document", "links"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "excel_traceability@1" },
+    "note": { "type": "string" },
+    "source": {
+      "type": "object", "required": ["name", "sha256"], "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+    },
+    "document": { "const": "business-doc.md" },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "evidence", "where", "line"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["record", "master-data", "report", "rule", "workflow", "test", "out-of-scope"] },
+          "evidence": { "type": "array", "items": { "type": "string", "pattern": "^EV-\\d{3,}$" } },
+          "where": { "type": "array", "items": { "type": "string" } },
+          "line": { "type": "integer" }
+        }
+      }
+    }
+  }
+}

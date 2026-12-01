@@ -48,7 +48,7 @@ export interface ContextPack {
   schema: 'excel_business_context@1';
   note: string;
   source: { name: string; sha256: string };
-  tables: Array<{ sheet: string; range: string; caption?: string; rows: number; columns: Array<{ name: string; type: string; key?: true; refersTo?: string; rule?: string }> }>;
+  tables: Array<{ name: string; sheet: string; range: string; caption?: string; rows: number; columns: Array<{ name: string; type: string; key?: true; refersTo?: string; rule?: string }> }>;
   forms: Array<{ sheet: string; range: string; fields: string[] }>;
   rules: Array<{ ev: string; where: string; reads: string; inputs: string[]; flags: string[] }>;
   validations: Array<{ ev: string; where: string; reads: string }>;
@@ -159,6 +159,7 @@ export async function extract(path: string, opts: InspectOptions = {}): Promise<
 
   // context pack: what an agent needs to write the business document, nothing more
   const tables = regions.filter((r) => r.kind === 'table').map((r) => ({
+    name: names.table(r),
     sheet: r.sheet, range: r.range, ...(r.caption ? { caption: r.caption } : {}), rows: r.dataRows,
     columns: r.columns.map((c) => {
       const rule = evidence.find((e) => e.kind === 'formula' && e.target === `${names.table(r)}[${c.name}]`)?.id;

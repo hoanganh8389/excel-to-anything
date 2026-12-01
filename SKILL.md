@@ -13,21 +13,23 @@ Start with 90% done (a design target, not a measured result): OpenSilk already h
 | --- | --- | --- |
 | 1. Inspect read-only | `manifest.json` (SHA-256, tool versions), `workbook-profile.json` | [inspect](skills/excel-to-anything/references/inspect.md) |
 | 2. Evidence | `excel-evidence.json`, `audit-report.json` | [inspect](skills/excel-to-anything/references/inspect.md) |
-| 3. Business document + questions | `business-doc.md`, `questions.md` | [understand](skills/excel-to-anything/references/understand.md) |
+| 3. Business document + questions (`draft`) | `business-doc.md`, `traceability.json`, `questions.md` | [understand](skills/excel-to-anything/references/understand.md) |
 | 4. **Stop.** Show the document and questions | user answers, document confirmed | |
-| 5. Spec and build | `.clone/business-spec.json` via Clone Everything, then the kit it routes to | [route](skills/excel-to-anything/references/route.md) |
+| 5. Gate, spec and build (`check`, `spec`) | `.clone/business-spec.json` via Clone Everything, then the kit it routes to | [route](skills/excel-to-anything/references/route.md) |
 | 6. Data and verify | `migration-plan.json` (dry-run), `parity-report.json`, tests | [migrate](skills/excel-to-anything/references/migrate.md), [verify](skills/excel-to-anything/references/verify.md) |
 
 `<run-id>` = `YYYYMMDD-HHMM-<short hash>`. Add `.excel-to-anything/` to `.gitignore`.
 
 ## Short path
 
-1. `npx -y github:hoanganh8389/excel-to-anything extract <file.xlsx> --out .excel-to-anything` (read-only, hashed, no model; see references/inspect.md). It recalculates every formula family, compares with the saved values, traces inputs and writes `excel-evidence.json`, `business-context.json`, `audit-report.json` and a draft `questions.md`.
-2. Write `business-doc.md` in the Clone Everything format from `business-context.json`; every `BR-n` names its evidence id (`EV-n`).
-3. Edit the drafted `questions.md` (add what only the user knows: roles, approvals), highest impact first. **Wait for the user.**
-4. `clone-everything check business-doc.md` must say READY, then `clone-everything spec business-doc.md --out .clone`.
-5. Follow the Clone Everything skill from its step 3 (build on the routed kit).
-6. Every checked Excel output becomes a test next to the `AT-n` tests. Report checked / passed / failed / unsupported with the denominator.
+`e2a` below is `npx -y github:hoanganh8389/excel-to-anything` (Node ≥ 22.18; no model, no network after install).
+
+1. `e2a draft <file.xlsx> --out .excel-to-anything` (read-only, hashed; see references/inspect.md). It recalculates every formula family, compares with the saved values, traces inputs, and writes the evidence, a draft `business-doc.md` in the Clone Everything format (every `BR-n` names its `EV-n`), `traceability.json` and `questions.md` ordered by impact.
+2. Read `business-context.json` and the draft. Fix what the workbook got wrong with the user; add what it cannot show (roles, approvals) to `questions.md`. A rule the user adds is marked `(new requirement)`.
+3. **Stop.** Show the user `business-doc.md` and `questions.md`. They replace every `<to confirm: …>` and answer every money and identity question. Never fill these in yourself.
+4. `e2a check <run folder> --source <file.xlsx>`: READY only when Clone Everything's check passes, no critical question is open, every `BR-n` has evidence or is a new requirement, every `AT-n` cites a real rule, and the workbook has not changed. Exit 4 = not ready: report the findings, do not build.
+5. `e2a spec <run folder> --source <file.xlsx>` writes `.clone/business-spec.json`, acceptance tests and the build report (Clone Everything's own code, pinned), and marks the cited evidence `confirmed`.
+6. Follow the Clone Everything skill from its build step, on the kit in `.clone/business-spec.json` → `route`. Every checked Excel output becomes a test next to the `AT-n` tests; report checked / passed / failed / unsupported with the denominator.
 
 Worked example: [examples/quotation](examples/quotation/).
 

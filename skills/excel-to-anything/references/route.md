@@ -1,8 +1,8 @@
 # Step 5: spec and build through Clone Everything
 
-1. Install or open Clone Everything: `npx skills add hoanganh8389/clone-everything`, CLI `node <clone-everything>/cli.ts` (Node ≥ 22.18) or `deno run -A jsr:@opensilk/clone-everything/cli`.
-2. `clone-everything check business-doc.md` → READY. Not READY: fix the document with the user, not by guessing.
-3. `clone-everything spec business-doc.md --out .clone` → `business-spec.json` (nine contracts), `acceptance-tests.md`, `build-report.json`.
+1. `e2a check <run folder> --source <file.xlsx>` runs Clone Everything's own `checkDoc` (pinned in `kit-lock.json`) plus the Excel gate: answered money / identity questions, evidence for every `BR-n` (or `(new requirement)`), a real rule behind every `AT-n`, the workbook unchanged. Not READY (exit 4): fix the document with the user, not by guessing.
+2. `e2a spec <run folder> --source <file.xlsx>` → `.clone/business-spec.json` (nine contracts, `clone_everything_spec@2`), `.clone/acceptance-tests.md`, `.clone/build-report.json`, and `traceability.json` (BR / AT → EV → workbook ranges). It refuses while the gate is closed.
+3. Install the Clone Everything skill for the build itself: `npx skills add hoanganh8389/clone-everything` (its CLI: `npx -y github:hoanganh8389/clone-everything …`).
 4. Show the plan: route kit, records, rules, what is reused, what you will write, open gaps. Wait for approval.
 5. Build following the Clone Everything skill (its build and verify references) and the routed kit's own skill. Pin the kit version.
 
