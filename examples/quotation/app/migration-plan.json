@@ -1,22 +1,48 @@
 {
-  "schema": "excel_to_anything_migration_plan@0",
-  "note": "How quotation.xlsx maps to the app. Only typed inputs are imported; computed columns (Item name, Unit price, Amount, totals) are recomputed by the app and compared with the workbook (parity).",
-  "source": { "workbook": "quotation.xlsx", "evidence": "see business-doc.md / traceability.json" },
-  "priceItems": {
-    "sheet": "Items", "headerRow": 1,
-    "columns": { "itemCode": "Item code", "name": "Name", "unitPrice": "Unit price" },
-    "evidence": ["EV-011"]
-  },
-  "quotations": {
-    "form": { "sheet": "Quote", "cells": { "number": "B3", "quoteDate": "B5", "status": "B7" } },
-    "defaults": { "customer": "Customer not in the workbook" },
-    "evidence": ["EV-001", "EV-008"]
-  },
-  "lines": {
-    "sheet": "Lines", "headerRow": 1,
-    "columns": { "quoteNo": "Quote no", "itemCode": "Item code", "qty": "Qty", "discount": "Discount" },
-    "parity": { "amount": "Amount", "unitPrice": "Unit price" },
-    "evidence": ["EV-006", "EV-007", "EV-009", "EV-010"]
-  },
-  "parity": { "total": { "sheet": "Quote", "cell": "C10", "rule": "BR-2" } }
+  "schema": "excel_to_anything_migration_plan@1",
+  "note": "quotation.xlsx → quotation app. Only typed inputs are sent; computed columns (Item name, Unit price, Amount, totals, Valid until) are recomputed by the app and compared by `excel-to-anything verify` through the observe entries.",
+  "tables": [
+    {
+      "name": "priceItems",
+      "rows": { "sheet": "Items", "headerRow": 1 },
+      "fields": {
+        "itemCode": { "column": "Item code", "type": "code", "required": true },
+        "name": { "column": "Name", "type": "text", "required": true },
+        "unitPrice": { "column": "Unit price", "type": "decimal", "required": true, "check": { "gt": 0, "rule": "BR-6" } }
+      },
+      "key": "itemCode",
+      "target": { "method": "POST", "path": "/api/v1/quotation/price-items", "batch": "items", "token": "manager" }
+    },
+    {
+      "name": "quotations",
+      "form": { "sheet": "Quote" },
+      "fields": {
+        "number": { "cell": "B3", "type": "text", "required": true },
+        "quoteDate": { "cell": "B5", "type": "date", "required": true },
+        "status": { "cell": "B7", "type": "text", "check": { "in": ["Draft"], "rule": "workflow: this import creates drafts only" } },
+        "customer": { "default": "Customer not in the workbook" }
+      },
+      "key": "number",
+      "target": { "method": "POST", "path": "/api/v1/quotation/quotations", "body": ["number", "customer", "quoteDate"], "id": "data.id", "token": "sales" }
+    },
+    {
+      "name": "lines",
+      "rows": { "sheet": "Lines", "headerRow": 1 },
+      "fields": {
+        "quoteNo": { "column": "Quote no", "type": "text", "required": true, "ref": "quotations.number" },
+        "itemCode": { "column": "Item code", "type": "code", "required": true, "ref": "priceItems.itemCode" },
+        "qty": { "column": "Qty", "type": "decimal", "required": true, "check": { "gt": 0 } },
+        "discount": { "column": "Discount", "type": "decimal", "default": "0", "sum": false, "check": { "gte": 0, "lte": 0.3, "rule": "BR-8" } }
+      },
+      "parent": { "table": "quotations", "field": "quoteNo" },
+      "target": { "method": "POST", "path": "/api/v1/quotation/quotations/{parent.id}/lines", "body": ["itemCode", "qty", "discount"], "sourceRefField": "sourceRef", "token": "sales" }
+    }
+  ],
+  "observe": [
+    { "target": "Lines[Amount]", "table": "lines", "path": "/api/v1/quotation/quotations/{parent.id}", "rows": "data.lines", "match": "sourceRef", "value": "amount", "token": "manager" },
+    { "target": "Lines[Unit price]", "table": "lines", "path": "/api/v1/quotation/quotations/{parent.id}", "rows": "data.lines", "match": "sourceRef", "value": "unitPrice", "token": "manager" },
+    { "target": "Lines[Item name]", "table": "lines", "path": "/api/v1/quotation/quotations/{parent.id}", "rows": "data.lines", "match": "sourceRef", "value": "itemName", "token": "manager" },
+    { "target": "Quote!C10", "table": "quotations", "path": "/api/v1/quotation/quotations/{id}", "value": "data.total", "token": "manager" },
+    { "target": "Quote[Valid until]", "table": "quotations", "path": "/api/v1/quotation/quotations/{id}", "value": "data.validUntil", "token": "manager" }
+  ]
 }

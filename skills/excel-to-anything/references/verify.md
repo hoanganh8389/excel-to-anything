@@ -10,6 +10,8 @@ Three checks, kept apart:
 
 ## Parity
 
+Command: `e2a verify <run> --plan migration-plan.json --source <file.xlsx> --api URL --token name=T` writes `<run>/parity-report.json` and exits 0 only when **VERIFIED**. Scope = the rules of the confirmed business document; oracle = the workbook recalculated by the engine; outputs of rows rejected at migration are *excluded* with the reason; outputs with no `observe` entry are *unchecked* (PARTIAL, or BLOCKED for money). Report the summary with its denominator; never edit the plan or the data to turn it green.
+
 - Pick the outputs in scope (money first). Same inputs into Excel and the app.
 - Money: exact decimal with the confirmed rounding, no float tolerance. Non-money: a tolerance declared per field.
 - A stale cache is not an oracle. If cached and recalculated values differ, ask the user which is right.

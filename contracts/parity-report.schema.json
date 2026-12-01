@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/excel-to-anything/blob/main/contracts/parity-report.schema.json",
+  "title": "excel_to_anything_parity_report@1",
+  "description": "Written by verify: the app's values against the recalculated workbook for every output cell of the rules in the confirmed business document. The denominator is inScope = passed + failed + excluded + unchecked. VERIFIED only with no failure, nothing unchecked, a balanced reconciliation and a clean migration.",
+  "type": "object",
+  "required": ["schema", "source", "status", "reasons", "summary", "comparison", "oracle", "targets", "notInScope"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "excel_to_anything_parity_report@1" },
+    "source": { "type": "object", "required": ["name", "sha256"], "additionalProperties": false, "properties": { "name": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } },
+    "status": { "enum": ["VERIFIED", "PARTIAL", "BLOCKED"] },
+    "reasons": { "type": "array", "items": { "type": "string" } },
+    "summary": {
+      "type": "object", "required": ["inScope", "checked", "passed", "failed", "excluded", "unchecked"], "additionalProperties": false,
+      "properties": { "inScope": { "type": "integer" }, "checked": { "type": "integer" }, "passed": { "type": "integer" }, "failed": { "type": "integer" }, "excluded": { "type": "integer" }, "unchecked": { "type": "integer" } }
+    },
+    "comparison": { "type": "string" },
+    "oracle": { "type": "string" },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ev", "target", "rule", "critical", "cells", "passed", "failed", "excluded", "unchecked", "failures", "excludedReasons"],
+        "additionalProperties": false,
+        "properties": {
+          "ev": { "type": "string", "pattern": "^EV-\\d{3,}$" }, "target": { "type": "string" }, "rule": { "type": "array", "items": { "type": "string" } }, "critical": { "type": "boolean" },
+          "cells": { "type": "integer" }, "passed": { "type": "integer" }, "failed": { "type": "integer" }, "excluded": { "type": "integer" }, "unchecked": { "type": "integer" },
+          "failures": { "type": "array", "items": { "type": "object", "required": ["cell"], "properties": { "cell": { "type": "string" } } } },
+          "excludedReasons": { "type": "object" },
+          "uncheckedReason": { "type": "string" }
+        }
+      }
+    },
+    "notInScope": { "type": "array", "items": { "type": "string" } }
+  }
+}

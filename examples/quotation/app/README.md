@@ -48,18 +48,24 @@ Every write takes an `Idempotency-Key`, accepts `?dryRun=1` where declared, and 
 
 ## Bring the workbook in
 
+With the generic commands of Excel to Anything, on the run folder of `spec/make-spec.ts` (or of your own `draft` → answers → `spec`):
+
 ```bash
-node src/import-workbook.ts quotation.xlsx                      # dry-run: plan, reconciliation, parity; sends nothing
-node src/import-workbook.ts quotation.xlsx --apply --api http://127.0.0.1:4100 --manager-token "$MARIA" --sales-token "$ALICE"
+e2a="node ../../../cli.ts"   # or npx -y github:hoanganh8389/excel-to-anything
+$e2a migrate "$RUN" --plan migration-plan.json --source quotation.xlsx            # dry-run: staged rows, reconciliation; sends nothing
+$e2a migrate "$RUN" --plan migration-plan.json --source quotation.xlsx --apply \
+     --api http://127.0.0.1:4100 --token manager="$MARIA" --token sales="$ALICE"     # through the API, one Idempotency-Key per row
+$e2a verify  "$RUN" --plan migration-plan.json --source quotation.xlsx \
+     --api http://127.0.0.1:4100 --token manager="$MARIA"                            # parity-report.json: VERIFIED / PARTIAL / BLOCKED
 ```
 
-Mapping: [`migration-plan.json`](migration-plan.json). Typed inputs are imported through the API (never SQL); computed columns are recomputed and compared. On the example workbook: price items 3 / 3, quotations 1 / 1, lines 3 accepted + 3 rejected (Q-0002 has no header in the workbook) = 6 source rows; every amount and the total 5,289,750 equal the workbook. A rerun replays every call and creates nothing.
+Mapping and read-back: [`migration-plan.json`](migration-plan.json) (tables, checks, references, API targets, `observe`). Typed inputs go through the API, never SQL; computed columns are recomputed by the app and compared with the workbook recalculated by the engine. On the example: price items 3 / 3, quotations 1 / 1, lines 3 accepted + 3 rejected (Q-0002 has no header in the workbook) = 6 source rows; `verify` checks 20 outputs: 11 passed, 9 excluded with that reason, 0 failed → **VERIFIED**. A rerun replays every call; one wrong cent in the database turns it **BLOCKED**.
 
 ## Tests
 
 ```bash
 docker run -d --name e2a-pg -e POSTGRES_USER=e2a -e POSTGRES_PASSWORD=e2a -p 127.0.0.1:55433:5432 postgres:16-alpine
-npm test          # 7 rule tests against the workbook values + 8 tests on a real Postgres (one fresh database per run)
+npm test          # 7 rule tests against the workbook values + 8 tests on a real Postgres (one fresh database per run), migrate + verify included
 ```
 
 All in one: `scripts/reproduce.sh` (spec, database, dry-run import, tests). `node <agent-kit>/tools/opensilk.mjs verify --project .` checks the pinned core.

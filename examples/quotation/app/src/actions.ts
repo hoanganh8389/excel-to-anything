@@ -30,7 +30,7 @@ const rule = <T>(fn: () => T): T => { try { return fn(); } catch (e) { if (e ins
 const quotationOut = z.object({
   id: z.string(), number: z.string(), customer: z.string(), quoteDate: z.string(), validUntil: z.string(), status: z.enum(['draft', 'sent', 'won', 'lost']),
   total: z.string(), createdBy: z.string(),
-  lines: z.array(z.object({ lineNo: z.number(), itemCode: z.string(), itemName: z.string(), qty: z.string(), unitPrice: z.string(), discount: z.string(), amount: z.string() })),
+  lines: z.array(z.object({ lineNo: z.number(), itemCode: z.string(), itemName: z.string(), qty: z.string(), unitPrice: z.string(), discount: z.string(), amount: z.string(), sourceRef: z.string().nullable() })),
 });
 type QuotationOut = z.infer<typeof quotationOut>;
 
@@ -41,11 +41,11 @@ async function load(ctx: ActionContext, id: string, forWrite = false): Promise<Q
     FROM quotations WHERE id = ${id}::bigint AND tenant_id = ${ctx.tenant.id}::bigint ${forWrite ? sql`FOR UPDATE` : sql``}`.execute(tx)).rows[0];
   // Salespeople see only their own quotations; the sales manager sees all (Users and roles, Q4).
   if (!h || (h.created_by !== ctx.actor.id && !ctx.can('quotation:read-all'))) throw Errors.notFound('quotation');
-  const lines = (await sql<{ line_no: number; item_code: string; item_name: string; qty: string; unit_price: string; discount: string; amount: string }>`
-    SELECT line_no, item_code, item_name, qty::text, unit_price::text, discount::text, amount::text FROM quotation_lines WHERE quotation_id = ${id}::bigint ORDER BY line_no`.execute(tx)).rows;
+  const lines = (await sql<{ line_no: number; item_code: string; item_name: string; qty: string; unit_price: string; discount: string; amount: string; source_ref: string | null }>`
+    SELECT line_no, item_code, item_name, qty::text, unit_price::text, discount::text, amount::text, source_ref FROM quotation_lines WHERE quotation_id = ${id}::bigint ORDER BY line_no`.execute(tx)).rows;
   return {
     id: h.id, number: h.number, customer: h.customer, quoteDate: h.quote_date, validUntil: h.valid_until, status: h.status, total: h.total, createdBy: h.created_by,
-    lines: lines.map((l) => ({ lineNo: l.line_no, itemCode: l.item_code, itemName: l.item_name, qty: l.qty, unitPrice: l.unit_price, discount: l.discount, amount: l.amount })),
+    lines: lines.map((l) => ({ lineNo: l.line_no, itemCode: l.item_code, itemName: l.item_name, qty: l.qty, unitPrice: l.unit_price, discount: l.discount, amount: l.amount, sourceRef: l.source_ref })),
   };
 }
 

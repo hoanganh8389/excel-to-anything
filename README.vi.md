@@ -110,7 +110,7 @@ $e2a spec  .excel-to-anything/<run> --source sales.xlsx   # .clone/business-spec
 
 Bản nháp chỉ ghi những gì workbook chứng minh được: hồ sơ, danh mục dùng chung mà chúng trỏ tới (item, customer, branch…), quy trình đọc từ danh sách trạng thái, mỗi họ công thức một quy tắc và mỗi quy tắc một kiểm thử nghiệm thu, tất cả dẫn về bằng chứng. Những gì chỉ bạn biết (mục đích, vai trò, ai sở hữu một tỉ lệ) để dạng `<to confirm: …>`. Cổng kiểm đóng khi còn ô đó, khi câu hỏi về tiền hay định danh chưa trả lời, khi một quy tắc không có bằng chứng mà không ghi `(new requirement)`, hoặc khi workbook đã đổi sau lúc extract. Sau đó `spec` gọi chính mã của Clone Everything (đã ghim phiên bản) và ghi `traceability.json`: mọi `BR-n`, `AT-n` dẫn ngược về ô nguồn.
 
-**Trạng thái:** P1–P4 đã chạy. Ứng dụng đầu tiên dựng từ workbook đã chạy thật: [examples/quotation/app](examples/quotation/app/), app báo giá trên lõi OpenSilk có phân quyền, quy trình, nhập dữ liệu workbook qua API và mọi số tiền khớp Excel (15 test trên Postgres thật). Tiếp theo: cổng di chuyển dữ liệu và đối chiếu kết quả thành lệnh (P5) ([lộ trình](#lộ-trình)).
+**Trạng thái:** P1–P4 đã chạy. Ứng dụng đầu tiên dựng từ workbook đã chạy thật: [examples/quotation/app](examples/quotation/app/), app báo giá trên lõi OpenSilk có phân quyền, quy trình, nhập dữ liệu workbook qua API và mọi số tiền khớp Excel (15 test trên Postgres thật). P5 biến việc nhập và việc kiểm thành lệnh chung: `migrate` (chạy thử, đối soát, `--apply` qua API của app với một mã idempotency mỗi dòng) và `verify` (mọi kết quả trong phạm vi của app so với workbook tính lại, `VERIFIED` / `PARTIAL` / `BLOCKED`). Tiếp theo: các tuyến CRM, kho và bán hàng → kế toán (P6) ([lộ trình](#lộ-trình)).
 
 ## Ví dụ: bảng báo giá
 
@@ -150,7 +150,7 @@ Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, s�
 | P2 | `extract`: tính lại, truy vết, kiểm toán, gói bằng chứng và ngữ cảnh | **xong** ([ghi chép](docs/phases/P2-evidence.md)) |
 | P3 | `draft` / `check` / `spec`: tài liệu nghiệp vụ, câu hỏi, cổng kiểm, cầu nối Clone Everything | **xong** ([ghi chép](docs/phases/P3-handoff.md)) |
 | P4 | Lát dọc đầu tiên: workbook báo giá → [ứng dụng chạy thật trên agent-kit](examples/quotation/app/) | **xong** ([ghi chép](docs/phases/P4-first-app.md)) |
-| P5 | Chạy thử di chuyển dữ liệu, đối soát, cổng khớp kết quả | kế hoạch |
+| P5 | `migrate` / `verify`: nhập theo giai đoạn có đối soát, chạy lại không trùng, cổng đối chiếu kết quả | **xong** ([ghi chép](docs/phases/P5-migrate-verify.md)) |
 | P6 | Tuyến CRM, kho, bán hàng → kế toán | kế hoạch |
 | P7 | Benchmark và bộ trình diễn mười workbook | kế hoạch |
 

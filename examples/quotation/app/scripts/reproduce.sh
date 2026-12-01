@@ -9,6 +9,9 @@ node spec/make-spec.ts                                              # workbook -
 docker rm -f quotation-repro-pg >/dev/null 2>&1 || true
 docker run -d --name quotation-repro-pg -e POSTGRES_USER=e2a -e POSTGRES_PASSWORD=e2a -p 127.0.0.1:55433:5432 postgres:16-alpine >/dev/null
 until docker exec quotation-repro-pg pg_isready -U e2a >/dev/null 2>&1; do sleep 1; done
-node src/import-workbook.ts ../../../research/poc/fixtures/quotation.xlsx --out .reports   # dry-run: plan, reconciliation, parity
+RUN=$(mktemp -d) && node ../../../cli.ts draft ../../../research/poc/fixtures/quotation.xlsx --out "$RUN" >/dev/null
+RUN=$(ls -d "$RUN"/*/) && node --input-type=module -e "const m = await import('./spec/make-spec.ts'); m.ownerAnswers(process.argv[1])" "$RUN"
+node ../../../cli.ts spec "$RUN" --source ../../../research/poc/fixtures/quotation.xlsx
+node ../../../cli.ts migrate "$RUN" --plan migration-plan.json --source ../../../research/poc/fixtures/quotation.xlsx   # dry-run reconciliation
 TEST_DATABASE_URL=postgres://e2a:e2a@127.0.0.1:55433/postgres npm test
 docker rm -f quotation-repro-pg >/dev/null
