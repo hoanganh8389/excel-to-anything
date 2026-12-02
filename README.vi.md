@@ -1,6 +1,10 @@
-# Excel to Anything
+# Excel to Anything — Start with 90% done
 
 [English](README.md) · **Tiếng Việt**
+
+**Một file Excel. Một ứng dụng chạy được.**
+
+<sub>Bắt đầu với 90% đã hoàn tất, chỉ cần thêm file Excel của bạn. Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo.</sub>
 
 **Excel hết thời rồi?**
 
@@ -10,9 +14,42 @@ Có thể file Excel của bạn đã là một ứng dụng.
 
 Chỉ là bạn chưa dựng nó lên thôi.
 
-## Bắt đầu với 90% đã hoàn tất.
+## Biến Excel thành phần mềm bằng AI đã dễ. Nhưng...
 
-Chỉ cần thêm file Excel của bạn.
+Nhờ AI "biến bảng tính này thành app", một giờ sau bạn có giao diện đẹp.
+
+Rồi khi chuẩn bị bỏ bảng tính để dùng thật, câu hỏi bắt đầu xuất hiện:
+
+- AI hiểu đúng công thức của mình làm gì, hay chỉ đoán?
+- Số trong app có khớp với số trong Excel không?
+- Lúc nhập dữ liệu có mất dòng, chạy lại có bị nhân đôi không?
+- Dữ liệu có an toàn, mỗi người có chỉ thấy phần của mình không?
+- Mai làm thêm bán hàng, kho, kế toán, dữ liệu có nối được không?
+- Có sai thì lần ngược về được ô nào sinh ra không?
+- Mình còn làm chủ file, dữ liệu và mã nguồn không?
+
+Dựng app từ bảng tính đã dễ. **Dựng một app đủ tin để giao những con số doanh nghiệp đang chạy vẫn khó.** Excel to Anything đọc workbook như bằng chứng, hỏi thay vì đoán, và xây trên một nền móng chung, để mỗi lần làm app bạn không phải giải lại những bài toán đó từ số 0.
+
+## Nỗi đau khi vibe code, và Excel to Anything trả lời thế nào
+
+| Nỗi đau khi vibe code | Giá trị | Excel to Anything làm gì |
+| --- | --- | --- |
+| Không biết AI thiết kế cơ sở dữ liệu đúng chưa | [Chuẩn](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#01-chuẩn--standard) | Sheet và cột thành tài liệu nghiệp vụ, rồi thành BusinessSpec trên thực thể OpenSilk và dữ liệu gốc dùng chung, không phải một lược đồ tự chế. |
+| Không biết hệ thống có lỗ hổng bảo mật không | [Chuẩn](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#01-chuẩn--standard) | Vai trò, quyền, phạm vi dữ liệu lấy từ lõi OpenSilk. Workbook là đầu vào không tin cậy: không chạy macro, không theo liên kết ngoài, không làm theo chỉ dẫn trong ô. |
+| Demo chạy tốt, đưa vào vận hành lại phát sinh lỗi | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | Cổng đóng khi còn câu hỏi về tiền hay định danh chưa trả lời; bài nghiệm thu và các đầu ra Excel đã kiểm thành test tự động. |
+| Không biết số liệu có thực sự chính xác không | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | `verify` so mọi đầu ra trong phạm vi của app với workbook tính lại: `VERIFIED` / `PARTIAL` / `BLOCKED`, có mẫu số. |
+| Không biết lỗi ở đâu, không biết cách khôi phục | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | `traceability.json` nối mỗi `BR-n` / `AT-n` về `sheet!ô`; file gốc có mã băm và không bao giờ bị ghi, luôn làm lại được từ bản gốc. |
+| Viết thêm phần mềm khác nhưng dữ liệu không liên thông | [Liền mạch](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#03-liền-mạch--continuity) | App do Clone Everything dựng trên OpenSilk nên nối được với app OpenSilk khác qua hợp đồng chung. Tuyến CRM, kho, bán hàng → kế toán: kế hoạch (P6). |
+| Mỗi phần mềm một bộ danh mục, phải nhập liệu nhiều lần | [Liền mạch](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#03-liền-mạch--continuity) | Cột trỏ tới mặt hàng, khách hàng, chi nhánh ánh xạ vào dữ liệu gốc dùng chung, không sinh danh mục mới cho mỗi app. |
+| Giao diện đẹp nhưng nhân viên thao tác khó khăn | [Dễ dùng](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#04-dễ-dùng--usability) | Màn hình dùng khối danh sách, form, chi tiết chung của OpenSilk; quy trình lấy từ cột trạng thái đội bạn đang dùng. |
+| Dữ liệu ngày càng nhiều, phần mềm ngày càng chậm | [Mở rộng](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | Dữ liệu ra khỏi một file ngày càng phình, vào PostgreSQL trên lõi OpenSilk; hiệu năng dữ liệu lớn còn đang được đo. |
+| Thêm tính năng mới lại làm hỏng tính năng cũ | [Tiến hóa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | Mỗi quy tắc có bài nghiệm thu, mỗi đầu ra Excel đã kiểm có test đối chiếu; thay đổi nào cũng phải giữ tất cả xanh. |
+| Đổi AI agent hoặc developer, người mới không hiểu hệ thống | [Tiến hóa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | Tài liệu nghiệp vụ, bằng chứng và câu hỏi mở nằm cạnh code, người và mọi coding agent đều đọc được. |
+| AI sửa code liên tục, tốn token và thời gian | [Đơn giản](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#06-đơn-giản-và-kế-thừa--simplicity--reusability) | `inspect` / `profile` / `extract` chạy tất định, không cần model; AI chỉ viết quy tắc nghiệp vụ, phần còn lại dùng lại. |
+| Hàng nghìn người cùng viết lại những tính năng giống nhau | [Kế thừa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#06-đơn-giản-và-kế-thừa--simplicity--reusability) | Excel to Anything không tự làm framework: dùng lại schema của Clone Everything và các kit OpenSilk. |
+| Thay thế SaaS nhưng lại phụ thuộc nền tảng vibe code | [Tự chủ](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#07-tự-chủ--sovereignty) | Coding agent nào cũng được; dữ liệu workbook không rời máy bạn khi chưa được bạn đồng ý. File của bạn, CSDL của bạn, mã của bạn. |
+
+## Chỉ cần thêm file Excel của bạn.
 
 Biến bảng tính thành ứng dụng doanh nghiệp chạy được.
 
