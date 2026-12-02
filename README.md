@@ -1,6 +1,10 @@
-# Excel to Anything
+# Excel to Anything — Start with 90% done
 
 **English** · [Tiếng Việt](README.vi.md)
+
+**One Excel. One working app.**
+
+<sub>Start with 90% done. Just add your Excel. The 90% figure is a design target, not a measured result.</sub>
 
 **Excel is done?**
 
@@ -10,9 +14,42 @@ Maybe your Excel is already an app.
 
 You just haven't built it yet.
 
-## Start with 90% done.
+## Turning Excel into an app with AI is easy. But...
 
-Just add your Excel.
+Ask an AI to "turn this spreadsheet into an app" and you get something with a nice UI in an hour.
+
+Then, as you get ready to replace the spreadsheet for real, the questions start:
+
+- Did the AI understand what my formulas actually do, or did it guess?
+- Are the numbers in the app the same as in my Excel?
+- Did the import lose rows, or create duplicates when it ran twice?
+- Is the data safe, and can each person see only what they should?
+- When I add sales, stock or accounting next, will the data connect?
+- If something is wrong, can I trace it back to the cell it came from?
+- Do I still own my file, my data and my code?
+
+Building an app from a spreadsheet has become easy. **Building one you can trust with the numbers your business runs on is still hard.** Excel to Anything reads your workbook as evidence, asks instead of guessing, and builds on a shared foundation, so you don't solve those problems from zero every time.
+
+## The pain of vibe coding, and how Excel to Anything answers it
+
+| Pain when vibe coding | Value | What Excel to Anything does |
+| --- | --- | --- |
+| You don't know whether the AI designed the database correctly | [Standard](https://github.com/hoanganh8389/open-silk#01-standard) | Sheets and columns become a business document, then a BusinessSpec on OpenSilk entities and shared master data, not an ad-hoc schema. |
+| You don't know whether the system has security holes | [Standard](https://github.com/hoanganh8389/open-silk#01-standard) | Roles, permissions and data scope come from the OpenSilk core. The workbook is untrusted input: no macros, no external links, no instructions taken from cells. |
+| The demo works, then production throws errors | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | The gate stays closed while a money or identity question is open; acceptance tests and checked Excel outputs become automated tests. |
+| You don't know whether the numbers are really correct | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | `verify` compares every in-scope app output with the recalculated workbook: `VERIFIED` / `PARTIAL` / `BLOCKED`, with the denominator. |
+| You don't know where an error is or how to recover | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | `traceability.json` links every `BR-n` / `AT-n` back to `sheet!cell`; the file is hashed and never written, so you can always start again from the original. |
+| You build another app, but the data doesn't flow between them | [Continuity](https://github.com/hoanganh8389/open-silk#03-continuity) | The app is built by Clone Everything on OpenSilk, so it can connect to other OpenSilk apps through shared contracts. CRM, inventory and sales → accounting routes: planned (P6). |
+| Every app has its own master data, so you enter everything twice | [Continuity](https://github.com/hoanganh8389/open-silk#03-continuity) | Columns that point to items, customers or branches map to shared master data, not to a new list per app. |
+| The UI looks good, but staff struggle to use it | [Usability](https://github.com/hoanganh8389/open-silk#04-usability) | Screens use OpenSilk's shared list, form and detail building blocks; the workflow comes from the status list your team already uses. |
+| The more data you have, the slower the software gets | [Scalability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | Data moves out of a growing file into PostgreSQL on the OpenSilk core; large-scale performance is still being measured. |
+| A new feature breaks an old one | [Evolvability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | Every rule has an acceptance test and every checked Excel output a parity test; a change must keep them all green. |
+| A new AI agent or developer joins and can't understand the system | [Evolvability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | The business document, its evidence and the open questions live next to the code, readable by people and any coding agent. |
+| The AI keeps rewriting code, burning tokens and time | [Simplicity](https://github.com/hoanganh8389/open-silk#06-simplicity--reusability) | `inspect` / `profile` / `extract` are deterministic and need no model; the AI writes only the business rules, the rest is reused. |
+| Thousands of people rebuild the same features again and again | [Reusability](https://github.com/hoanganh8389/open-silk#06-simplicity--reusability) | Excel to Anything adds no framework of its own: it reuses Clone Everything's schemas and the OpenSilk kits. |
+| You replace SaaS, only to depend on a vibe-coding platform | [Sovereignty](https://github.com/hoanganh8389/open-silk#07-sovereignty) | Any coding agent; no workbook data leaves your machine without your approval. Your file, your database, your code. |
+
+## Just add your Excel.
 
 Turn your spreadsheets into working business applications.
 
