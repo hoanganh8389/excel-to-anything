@@ -2,9 +2,8 @@
 
 [English](README.md) · **Tiếng Việt**
 
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mở đầu nói với anh em dev; nhãn "mục tiêu" chuyển xuống phần con số -->
 **Một file Excel. Một ứng dụng chạy được.**
-
-<sub>Bắt đầu với 90% đã hoàn tất, chỉ cần thêm file Excel của bạn. Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo.</sub>
 
 **Excel hết thời rồi?**
 
@@ -14,44 +13,7 @@ Có thể file Excel của bạn đã là một ứng dụng.
 
 Chỉ là bạn chưa dựng nó lên thôi.
 
-## Biến Excel thành phần mềm bằng AI đã dễ. Nhưng...
-
-Nhờ AI "biến bảng tính này thành app", một giờ sau bạn có giao diện đẹp.
-
-Rồi khi chuẩn bị bỏ bảng tính để dùng thật, câu hỏi bắt đầu xuất hiện:
-
-- AI hiểu đúng công thức của mình làm gì, hay chỉ đoán?
-- Số trong app có khớp với số trong Excel không?
-- Lúc nhập dữ liệu có mất dòng, chạy lại có bị nhân đôi không?
-- Dữ liệu có an toàn, mỗi người có chỉ thấy phần của mình không?
-- Mai làm thêm bán hàng, kho, kế toán, dữ liệu có nối được không?
-- Có sai thì lần ngược về được ô nào sinh ra không?
-- Mình còn làm chủ file, dữ liệu và mã nguồn không?
-
-Dựng app từ bảng tính đã dễ. **Dựng một app đủ tin để giao những con số doanh nghiệp đang chạy vẫn khó.** Excel to Anything đọc workbook như bằng chứng, hỏi thay vì đoán, và xây trên một nền móng chung, để mỗi lần làm app bạn không phải giải lại những bài toán đó từ số 0.
-
-## Nỗi đau khi vibe code, và Excel to Anything trả lời thế nào
-
-| Nỗi đau khi vibe code | Giá trị | Excel to Anything làm gì |
-| --- | --- | --- |
-| Không biết AI thiết kế cơ sở dữ liệu đúng chưa | [Chuẩn](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#01-chuẩn--standard) | Sheet và cột thành tài liệu nghiệp vụ, rồi thành BusinessSpec trên thực thể OpenSilk và dữ liệu gốc dùng chung, không phải một lược đồ tự chế. |
-| Không biết hệ thống có lỗ hổng bảo mật không | [Chuẩn](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#01-chuẩn--standard) | Vai trò, quyền, phạm vi dữ liệu lấy từ lõi OpenSilk. Workbook là đầu vào không tin cậy: không chạy macro, không theo liên kết ngoài, không làm theo chỉ dẫn trong ô. |
-| Demo chạy tốt, đưa vào vận hành lại phát sinh lỗi | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | Cổng đóng khi còn câu hỏi về tiền hay định danh chưa trả lời; bài nghiệm thu và các đầu ra Excel đã kiểm thành test tự động. |
-| Không biết số liệu có thực sự chính xác không | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | `verify` so mọi đầu ra trong phạm vi của app với workbook tính lại: `VERIFIED` / `PARTIAL` / `BLOCKED`, có mẫu số. |
-| Không biết lỗi ở đâu, không biết cách khôi phục | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | `traceability.json` nối mỗi `BR-n` / `AT-n` về `sheet!ô`; file gốc có mã băm và không bao giờ bị ghi, luôn làm lại được từ bản gốc. |
-| Viết thêm phần mềm khác nhưng dữ liệu không liên thông | [Liền mạch](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#03-liền-mạch--continuity) | App do Clone Everything dựng trên OpenSilk nên nối được với app OpenSilk khác qua hợp đồng chung. Tuyến CRM, kho, bán hàng → kế toán: kế hoạch (P6). |
-| Mỗi phần mềm một bộ danh mục, phải nhập liệu nhiều lần | [Liền mạch](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#03-liền-mạch--continuity) | Cột trỏ tới mặt hàng, khách hàng, chi nhánh ánh xạ vào dữ liệu gốc dùng chung, không sinh danh mục mới cho mỗi app. |
-| Giao diện đẹp nhưng nhân viên thao tác khó khăn | [Dễ dùng](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#04-dễ-dùng--usability) | Màn hình dùng khối danh sách, form, chi tiết chung của OpenSilk; quy trình lấy từ cột trạng thái đội bạn đang dùng. |
-| Dữ liệu ngày càng nhiều, phần mềm ngày càng chậm | [Mở rộng](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | Dữ liệu ra khỏi một file ngày càng phình, vào PostgreSQL trên lõi OpenSilk; hiệu năng dữ liệu lớn còn đang được đo. |
-| Thêm tính năng mới lại làm hỏng tính năng cũ | [Tiến hóa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | Mỗi quy tắc có bài nghiệm thu, mỗi đầu ra Excel đã kiểm có test đối chiếu; thay đổi nào cũng phải giữ tất cả xanh. |
-| Đổi AI agent hoặc developer, người mới không hiểu hệ thống | [Tiến hóa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | Tài liệu nghiệp vụ, bằng chứng và câu hỏi mở nằm cạnh code, người và mọi coding agent đều đọc được. |
-| AI sửa code liên tục, tốn token và thời gian | [Đơn giản](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#06-đơn-giản-và-kế-thừa--simplicity--reusability) | `inspect` / `profile` / `extract` chạy tất định, không cần model; AI chỉ viết quy tắc nghiệp vụ, phần còn lại dùng lại. |
-| Hàng nghìn người cùng viết lại những tính năng giống nhau | [Kế thừa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#06-đơn-giản-và-kế-thừa--simplicity--reusability) | Excel to Anything không tự làm framework: dùng lại schema của Clone Everything và các kit OpenSilk. |
-| Thay thế SaaS nhưng lại phụ thuộc nền tảng vibe code | [Tự chủ](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#07-tự-chủ--sovereignty) | Coding agent nào cũng được; dữ liệu workbook không rời máy bạn khi chưa được bạn đồng ý. File của bạn, CSDL của bạn, mã của bạn. |
-
-## Chỉ cần thêm file Excel của bạn.
-
-Biến bảng tính thành ứng dụng doanh nghiệp chạy được.
+File Excel của anh em vốn đã chứa nghiệp vụ: cột là hồ sơ, công thức là quy tắc, các sheet là quy trình. Excel to Anything đọc logic đó ở chế độ chỉ đọc, viết lại thành một tài liệu nghiệp vụ để anh em xác nhận, rồi giao cho [Clone Everything](https://github.com/hoanganh8389/clone-everything) dựng app trên OpenSilk. File, dữ liệu và mã vẫn là của anh em. Phần đọc file không cần model, nên token chỉ tốn ở chỗ AI thật sự có ích; từ bảng tính tới app đóng gói xong mà không phải viết lại đăng nhập, phân quyền hay danh mục.
 
 Không phải thêm một bảng tính.\
 Không chỉ là một dashboard.\
@@ -63,11 +25,199 @@ Phần mềm thật.
 - Kiểm chứng kết quả.
 - Làm chủ mã nguồn.
 
-**Một file Excel. Một ứng dụng chạy được.**
-
 ![Excel.xlsx, tri thức của bạn → Excel to Anything, 90% đã xong → ứng dụng của bạn. Start with 90% done. Just add your Excel.](assets/excel-to-anything.png)
 
-<sub>Con số 90% là mục tiêu dùng lại nền móng, chưa phải kết quả đo. Không phải workbook nào cũng tự thành ứng dụng chạy sản xuất.</sub>
+<!-- opensilk:value:start -->
+> **Đừng đốt token AI để xây lại cùng một hạ tầng doanh nghiệp.**
+>
+> Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
+>
+> - Bắt đầu với 90% đã hoàn tất. Xây dựng với Dual Trust.
+> - AI không cần xây lại nền móng. Con người không cần trở thành chuyên gia kỹ thuật. Cả hai tập trung vào nghiệp vụ.
+> - Làm chủ mã nguồn và dữ liệu.
+>
+> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau, rồi Dual Trust với bảng hai trục và trạng thái thật -->
+## Biến Excel thành phần mềm bằng AI đã dễ. Nhưng...
+
+Nhờ AI "biến bảng tính này thành app", một giờ sau anh em có giao diện đẹp.
+
+Rồi khi chuẩn bị bỏ bảng tính để dùng thật, câu hỏi bắt đầu xuất hiện:
+
+- AI hiểu đúng công thức của mình làm gì, hay chỉ đoán?
+- Số trong app có khớp với số trong Excel không?
+- Lúc nhập dữ liệu có mất dòng, chạy lại có bị nhân đôi không?
+- Dữ liệu có an toàn, mỗi người có chỉ thấy phần của mình không?
+- Mai làm thêm bán hàng, kho, kế toán, dữ liệu có nối được không?
+- Có sai thì lần ngược về được ô nào sinh ra không?
+- Mình còn làm chủ file, dữ liệu và mã nguồn không?
+
+Dựng app từ bảng tính đã dễ. **Dựng một app tin được với những con số doanh nghiệp đang chạy vẫn khó.** Excel to Anything đọc workbook như bằng chứng, hỏi thay vì đoán, và xây trên một nền móng chung, để mỗi lần làm không phải giải lại những bài toán đó từ số 0.
+
+### Vì sao cần Dual Trust
+
+AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Nhưng ứng dụng chạy được chưa chắc đã tính đúng tồn kho, công nợ, giá vốn và lợi nhuận. Vì vậy app dựng từ workbook đứng trên hai chuẩn: **chuẩn kỹ thuật** từ OpenSilk Core, và **chuẩn nghiệp vụ** từ Business Specs (tài liệu nghiệp vụ anh em đã xác nhận) cùng Open-Kế Toán (bán hàng ghi vào sổ kép thật).
+
+| Technical Trust (OpenSilk Core) | Business Trust (Business Specs + Open-Kế Toán) |
+| --- | --- |
+| Bảo mật | Chuẩn nghiệp vụ |
+| Toàn vẹn dữ liệu | Đúng số liệu tồn kho |
+| Phân quyền | Đúng doanh thu, chi phí |
+| An toàn giao dịch | Truy vết chứng từ |
+| Khả năng nâng cấp | Đối soát sổ sách |
+| Khôi phục hệ thống | Kiểm soát kế toán |
+| SelfCheck & SelfFix | Căn cứ báo cáo thuế |
+
+**Trạng thái thật hôm nay:** repo này chưa công bố trạng thái tin cậy (chưa có `docs/geo.json`), nên hãy hiểu là chưa kiểm chứng: tụi mình chưa tuyên bố gì về Dual Trust hay chứng nhận cho app dựng ra. Thứ đã chứng minh được là app khớp với workbook, từng kết quả một, qua lệnh `verify`. Niềm tin là bằng chứng, không phải huy hiệu: trạng thái sống của từng phép kiểm nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận).
+
+### Từng nỗi đau khi vibe code, và Excel to Anything làm gì
+
+| Nỗi đau khi vibe code | Giá trị | Excel to Anything làm gì |
+| --- | --- | --- |
+| Không biết AI thiết kế cơ sở dữ liệu đúng chưa | [Chuẩn](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Sheet và cột thành tài liệu nghiệp vụ, rồi thành BusinessSpec trên thực thể OpenSilk và dữ liệu gốc dùng chung, không phải một lược đồ tự chế. |
+| Không biết hệ thống có lỗ hổng bảo mật không | [Chuẩn](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Vai trò, quyền, phạm vi dữ liệu lấy từ lõi OpenSilk. Workbook là đầu vào không tin cậy: không chạy macro, không theo liên kết ngoài, không làm theo chỉ dẫn trong ô. |
+| Demo chạy tốt, đưa vào vận hành lại phát sinh lỗi | [Tin cậy](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Cổng đóng khi còn câu hỏi về tiền hay định danh chưa trả lời; bài nghiệm thu và các đầu ra Excel đã kiểm thành test tự động. |
+| Không biết số liệu có thực sự chính xác không | [Tin cậy](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | `verify` so mọi đầu ra trong phạm vi của app với workbook tính lại: `VERIFIED` / `PARTIAL` / `BLOCKED`, có mẫu số. |
+| Không biết lỗi ở đâu, không biết cách khôi phục | [Tin cậy](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | `traceability.json` nối mỗi `BR-n` / `AT-n` về `sheet!ô`; file gốc có mã băm và không bao giờ bị ghi, luôn làm lại được từ bản gốc. |
+| Viết thêm phần mềm khác nhưng dữ liệu không liên thông | [Liền mạch](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | App do Clone Everything dựng trên OpenSilk nên nối được với app OpenSilk khác qua hợp đồng chung. Tuyến CRM, kho, bán hàng → kế toán: đang làm (P6). |
+| Mỗi phần mềm một bộ danh mục, phải nhập liệu nhiều lần | [Liền mạch](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Cột trỏ tới mặt hàng, khách hàng, chi nhánh ánh xạ vào dữ liệu gốc dùng chung, không sinh danh mục mới cho mỗi app. |
+| Giao diện đẹp nhưng nhân viên thao tác khó khăn | [Dễ dùng](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Màn hình dùng khối danh sách, form, chi tiết chung của OpenSilk; quy trình lấy từ cột trạng thái đội bạn đang dùng. |
+| Dữ liệu ngày càng nhiều, phần mềm ngày càng chậm | [Mở rộng](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Dữ liệu ra khỏi một file ngày càng phình, vào PostgreSQL trên lõi OpenSilk; hiệu năng dữ liệu lớn còn đang được đo. |
+| Thêm tính năng mới lại làm hỏng tính năng cũ | [Tiến hóa](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Mỗi quy tắc có bài nghiệm thu, mỗi đầu ra Excel đã kiểm có test đối chiếu; thay đổi nào cũng phải giữ tất cả xanh. |
+| Đổi AI agent hoặc developer, người mới không hiểu hệ thống | [Tiến hóa](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Tài liệu nghiệp vụ, bằng chứng và câu hỏi mở nằm cạnh code, người và mọi coding agent đều đọc được. |
+| AI sửa code liên tục, tốn token và thời gian | [Đơn giản](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | `inspect` / `profile` / `extract` chạy tất định, không cần model; AI chỉ viết quy tắc nghiệp vụ, phần còn lại dùng lại. |
+| Hàng nghìn người cùng viết lại những tính năng giống nhau | [Kế thừa](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Excel to Anything không tự làm framework: dùng lại schema của Clone Everything và các kit OpenSilk. |
+| Thay thế SaaS nhưng lại phụ thuộc nền tảng vibe code | [Tự chủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Coding agent nào cũng được; dữ liệu workbook không rời máy anh em khi chưa được đồng ý. File của mình, CSDL của mình, mã của mình. |
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: nguyên bảng thời gian từ POSITIONING, nhãn "mục tiêu" một lần, số đã đo có ngày và nguồn -->
+## Tiết kiệm được bao nhiêu thời gian
+
+Thời gian tới bản chạy được đầu tiên của luồng chính (lưu dữ liệu thật, qua kiểm thử nghiệm thu, chưa phải bản vận hành chính thức). Excel to Anything là dòng "Một file Excel thành ứng dụng":
+
+| Loại phần mềm | Từ đầu (ước tính) | OpenSilk, chưa dùng skill (mục tiêu) | OpenSilk + skill (mục tiêu) |
+| --- | --- | --- | --- |
+| Kế toán doanh nghiệp | 4–8 tuần | 1–2 tuần | 1–3 ngày |
+| Quản lý kho | 2–4 tuần | 3–5 ngày | 4–8 giờ |
+| Cửa hàng cầm đồ | 3–5 tuần | khoảng 1 tuần | 1–2 ngày |
+| Cửa hàng thời trang, quần áo | 3–6 tuần | khoảng 1 tuần | 1–2 ngày |
+| CRM chăm sóc khách hàng | 2–4 tuần | 3–5 ngày | 4–8 giờ |
+| Một file Excel thành ứng dụng | 1–2 tuần | 1–2 ngày | 1–2 giờ |
+| Một tài liệu nghiệp vụ thành ứng dụng đơn giản | 1–2 tuần | khoảng 1 ngày | 10 phút |
+
+Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợp ngân hàng/thuế/vận chuyển, rà soát của kế toán viên, triển khai máy chủ, kiểm soát an toàn trước khi vận hành thật.
+
+<sub>Đây là mục tiêu thiết kế và ước tính tham chiếu, chưa phải kết quả đo, không phải cam kết; kết quả thật phụ thuộc phạm vi, workbook và cách triển khai. "Bắt đầu với 90% đã hoàn tất" cũng là mục tiêu dùng lại nền móng, chưa phải kết quả đo, và không phải workbook nào cũng tự thành ứng dụng chạy sản xuất. Nguồn và luật trích dẫn: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói).</sub>
+
+**Những gì đã đo** (có ngày và nguồn):
+
+- Các bước tất định trên bảy workbook tổng hợp có nhãn chuẩn, ngày 2026-12-01 ([BENCHMARKS.md](BENCHMARKS.md), số thô: [benchmarks/results/2026-12-01.json](benchmarks/results/2026-12-01.json)): cấu trúc khớp nhãn chuẩn 7/7 ở mọi workbook, mọi công thức tính lại đều khớp; một workbook 20.000 dòng, 4,9 MB thành gói ngữ cảnh 1,3 KB cho agent, `extract` mất 2,2 giây.
+- Đầu cuối trên app báo giá: `verify` → VERIFIED, 20 kết quả trong phạm vi = 11 đạt + 9 loại trừ có lý do + 0 lỗi (cùng trang).
+- Repo này: `npm test` chạy 60 bài kiểm thử, đạt 60 (chạy trên máy, ngày 2026-12-08).
+- Kiểm tra tin cậy của lõi OpenSilk: **97 / 100**, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận), đo ngày 2026-12-07 trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+- Thời gian và token của agent so với cách làm không có nền móng: **dự kiến, chưa đo** (mười workbook, hai nhánh; kế hoạch trong [BENCHMARKS.md](BENCHMARKS.md)).
+
+<!-- opensilk:scoreboard:start -->
+## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
+
+**Tầm nhìn:** Bất kỳ ai cũng có thể dùng AI để tự xây dựng và sở hữu phần mềm tin cậy.
+
+**Sứ mệnh:** Dân chủ hoá quyền làm chủ công nghệ, dữ liệu và nghiệp vụ, để con người và AI xây, dùng, thay thế và nâng cấp ứng dụng độc lập như một hệ thống xuyên suốt, tin cậy, tự chủ.
+
+**North Star:** Thời gian và chi phí để biến một ý định nghiệp vụ thành kết quả đúng, an toàn, kiểm chứng được và duy trì được, không phải số dòng code sinh ra.
+
+| Chỉ số North Star | Mục tiêu D90 | Mục tiêu D365 |
+| --- | ---: | ---: |
+| PE03 · Cost per accepted app reduction | ≥ 40 % | ≥ 60 % |
+| PE04 · Time to trusted app reduction | ≥ 50 % | ≥ 70 % |
+| AD11 · Organic agent selection rate | ≥ 15 % | ≥ 35 % |
+| BR03 · Business reuse rate | ≥ 40 % | ≥ 65 % |
+| FW01 · Verified learning conversion | ≥ 75 % | ≥ 95 % |
+| FW03 · Known error recurrence | ≤ 15 / 1000 runs | ≤ 4 / 1000 runs |
+| TR08 · Context continuity task success | ≥ 90 % | ≥ 98 % |
+| AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
+| AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
+
+<sub>Đây là mục tiêu R&D, chưa phải kết quả đo; baseline đang được đo. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<!-- opensilk:scoreboard:end -->
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: lệnh chạy được hôm nay -->
+## Dùng thử ngay
+
+Cần [Node.js 22.18+](https://nodejs.org) và, nếu đi đường agent, một coding agent (Claude Code, Cursor, Codex hoặc Gemini CLI).
+
+```bash
+npx skills add hoanganh8389/excel-to-anything                                           # cài Agent Skill
+npx -y github:hoanganh8389/excel-to-anything extract sales.xlsx --out .excel-to-anything   # hoặc: rút quy tắc ra khỏi workbook, không cần AI
+```
+
+Rồi nói với agent một câu:
+
+```text
+Biến sales.xlsx thành ứng dụng. Chỉ đọc workbook,
+cho tôi xem tài liệu nghiệp vụ và các câu hỏi còn mở trước khi dựng.
+```
+
+Agent đọc workbook ở chế độ chỉ đọc và ghi SHA-256, ghi hồ sơ, bằng chứng, `business-doc.md` và `questions.md` vào `.excel-to-anything/<lần chạy>/`, chờ anh em trả lời, rồi chạy `check` và `spec` của Clone Everything, dựng trên kit được chọn, và biến mỗi kiểm thử nghiệm thu, mỗi kết quả Excel đã kiểm thành một test tự động. Muốn thử trước với mẫu có sẵn: [examples/quotation/](examples/quotation/).
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 5: những gì đã có, mỗi thứ kèm trạng thái thật và liên kết -->
+## Những gì đã có sẵn
+
+Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, sổ cái, CRM hay BusinessSpec thứ hai; nó đứng trên:
+
+- **[Clone Everything](https://github.com/hoanganh8389/clone-everything)**: tài liệu nghiệp vụ → BusinessSpec (chín hợp đồng) → kiểm thử nghiệm thu → ứng dụng.
+- **OpenSilk kit**: [agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit), chạy trên lõi OpenSilk (đăng nhập, dữ liệu gốc, chứng từ, quy trình và đồng bộ đã có; phân quyền mới một phần, xem [danh sách năng lực](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#nền-móng-có-sẵn-ai-không-cần-xây-lại)).
+- **Công cụ bảng tính của cộng đồng**: xem xét 24 dự án, chạy thật 9 dự án trên cùng bộ workbook tổng hợp ([kết quả](docs/research/poc-results.md)). Đề xuất: [Formualizer](https://github.com/PSU3D0/formualizer) để tính lại và truy vết công thức, [SheetJS CE](https://docs.sheetjs.com/) để đọc ô, [IronCalc](https://github.com/ironcalc/IronCalc) làm phép kiểm thứ hai; luật kiểm toán học từ [spreadsheet-auditor](https://github.com/petehottelet/spreadsheet-auditor) và [LinExcel](https://github.com/auspect/linexcel).
+
+### Lộ trình
+
+| Giai đoạn | Sản phẩm | Trạng thái |
+| --- | --- | --- |
+| P0 | Nghiên cứu, ma trận tái sử dụng, rà giấy phép, PoC trên workbook tổng hợp, ADR | PoC xong, ADR chờ duyệt ([kết quả](docs/research/poc-results.md)) |
+| P1 | `inspect` / `profile`: hồ sơ workbook chỉ đọc | **xong** ([ghi chép](docs/phases/P1-inspect.md)) |
+| P2 | `extract`: tính lại, truy vết, kiểm toán, gói bằng chứng và ngữ cảnh | **xong** ([ghi chép](docs/phases/P2-evidence.md)) |
+| P3 | `draft` / `check` / `spec`: tài liệu nghiệp vụ, câu hỏi, cổng kiểm, cầu nối Clone Everything | **xong** ([ghi chép](docs/phases/P3-handoff.md)) |
+| P4 | Lát dọc đầu tiên: workbook báo giá → [ứng dụng chạy thật trên agent-kit](examples/quotation/app/) | **xong** ([ghi chép](docs/phases/P4-first-app.md)) |
+| P5 | `migrate` / `verify`: nhập theo giai đoạn có đối soát, chạy lại không trùng, cổng đối chiếu kết quả | **xong** ([ghi chép](docs/phases/P5-migrate-verify.md)) |
+| P6 | Tuyến CRM, kho, bán hàng → kế toán | đang làm: một workbook → nhiều app ([P6a](docs/phases/P6a-routing.md)) và bán hàng ghi vào sổ cái open-ketoan thật ([P6b](docs/phases/P6b-ledger.md), [ví dụ](examples/shop/ledger/)) xong; CRM: định danh và trùng khách xong, ghi khách vào open-cake **đang bị chặn** ([P6c](docs/phases/P6c-crm.md)) |
+| P7 | Kiểm cài trên máy sạch, benchmark các bước tất định, phát hành 0.2.0 | **xong** ([ghi chép](docs/phases/P7-distribution.md)); npm publish và benchmark agent mười workbook: chưa |
+
+Kế hoạch đầy đủ: [docs/implementation-brief.md](docs/implementation-brief.md).
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 6: skill, mỗi skill kèm "dùng khi" và câu lệnh mẫu -->
+## Skill đi cùng
+
+| Skill | Dùng khi | Thử |
+| --- | --- | --- |
+| [excel-to-anything](skills/excel-to-anything/SKILL.md) (repo này) | nghiệp vụ đang nằm trong một file Excel và anh em muốn ra app (Excel to app) | "Biến sales.xlsx thành app. Cho tôi xem tài liệu nghiệp vụ và câu hỏi còn mở trước." |
+| [clone-everything](https://github.com/hoanganh8389/clone-everything) | anh em tả được nghiệp vụ trên một trang; Excel to Anything giao việc cho nó | "Xây ứng dụng trong business-doc.md bằng skill clone-everything. Lập kế hoạch trước." |
+| [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | anh em chỉ có ảnh chụp màn hình phần mềm đang thuê | "Dựng lại phần mềm trong ./screenshots thành app của tôi bằng skill screenshot-to-anything." |
+| [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | anh em đã có app viết cùng AI và cần bằng chứng là tin được | "Kiểm app này bằng vibe-to-production và cho tôi xem báo cáo gate." |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | muốn cài mọi skill OpenSilk vào agent một lần | `npx skills add hoanganh8389/opensilk-skills` |
+
+<!-- opensilk:ecosystem:start -->
+## Hệ sinh thái OpenSilk
+
+| Repo | Vai trò |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Danh mục Agent Skills và plugin marketplace cho Claude Code |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Bằng chứng: benchmark token và chi phí tái lập được |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Phân phối: tuyên bố giá trị, từ khoá, audit SEO |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Bắt đầu ở đây: skill + lõi ghim + công cụ `plan/fetch/verify` |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: bán hàng, mua hàng, kho, kế toán, khách hàng |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Phần mềm kế toán, hoặc ghi sổ mọi ứng dụng vào sổ cái thật |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
+| [clone-everything](https://github.com/hoanganh8389/clone-everything) | Một tài liệu nghiệp vụ → một ứng dụng trong 10 phút |
+| **excel-to-anything** (repo này) | Một file Excel → một ứng dụng chạy được |
+| [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | Ứng dụng bạn đã làm cùng AI → bằng chứng sẵn sàng đưa vào sử dụng |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (P0: thiết kế, chưa có mã) |
+
+_Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
+<!-- opensilk:ecosystem:end -->
 
 ## Từ Excel ra ứng dụng như thế nào
 
@@ -94,30 +244,7 @@ File Excel (chỉ đọc, có mã băm)
 
 Công thức là bằng chứng về hành vi, không phải về ý định. `TonKho!D2 = SUMIFS(Nhap!D:D,Nhap!A:A,A2) - SUMIFS(Xuat!D:D,Xuat!A:A,A2)` chứng minh "tồn = nhập trừ xuất theo mã hàng". Nó không chứng minh tồn đầu kỳ, kho, lô hay giá vốn. Những thứ đó thành câu hỏi, không bao giờ đoán.
 
-## Dùng thử ngay
-
-Agent Skill chạy được với Claude Code, Cursor, Codex hay Gemini CLI:
-
-```bash
-npx skills add hoanganh8389/excel-to-anything
-```
-
-Rồi nói với agent một câu:
-
-```text
-Turn examples/quotation/quotation.md into an app. Read the workbook only,
-show me the business document and the open questions before you build anything.
-```
-
-Với file của bạn: `Biến sales.xlsx thành ứng dụng` cũng chạy như vậy. Agent sẽ:
-
-1. đọc workbook ở chế độ chỉ đọc và ghi SHA-256 (file gốc không bao giờ bị sửa);
-2. ghi `.excel-to-anything/<lần chạy>/` gồm hồ sơ, bằng chứng, `business-doc.md`, `questions.md`;
-3. chờ bạn trả lời và xác nhận;
-4. chạy `check` và `spec` của Clone Everything, rồi dựng trên kit mà Clone Everything chọn;
-5. biến mỗi kiểm thử nghiệm thu và mỗi kết quả Excel đã kiểm thành một test tự động.
-
-### Đọc nghiệp vụ ra khỏi workbook, không cần AI
+## Đọc nghiệp vụ ra khỏi workbook, không cần AI
 
 Các bước xác định đã chạy được. Đọc file một lần, băm SHA-256, không bao giờ ghi đè, không cần model hay mạng:
 
@@ -135,7 +262,7 @@ Other evidence
 
 Mọi công thức được một engine độc lập ([Formualizer](https://github.com/PSU3D0/formualizer)) tính lại và so với giá trị Excel đã lưu, nên file lưu giá trị cũ sẽ bị phát hiện. Mỗi quy tắc được viết bằng tên cột, kèm các ô đầu vào nó thật sự đọc. Thư mục chạy có `excel-evidence.json`, `business-context.json` (gói gọn cho agent: 1,2 KB cho workbook 4,9 MB, 20.000 dòng), `audit-report.json` và bản nháp `questions.md` xếp theo mức ảnh hưởng: tiền, định danh, quy trình. Không tệp nào chứa giá trị ô. `inspect` chỉ in cấu trúc: bảng (nhiều bảng một sheet, tiêu đề nhiều dòng, dòng tổng), khoá, liên kết, phần chưa hỗ trợ (macro, liên kết ngoài, Power Query, `.xls` cũ).
 
-### Từ workbook tới BusinessSpec, có người xác nhận
+## Từ workbook tới BusinessSpec, có người xác nhận
 
 ```bash
 e2a="npx -y github:hoanganh8389/excel-to-anything"
@@ -169,94 +296,6 @@ Bản nháp chỉ ghi những gì workbook chứng minh được: hồ sơ, danh
 | Tra cứu, tổng, điều kiện, làm tròn, ngày, chuỗi | Hàm tự định nghĩa, data table, tham chiếu vòng |
 
 Không bao giờ: chạy macro, làm theo chỉ dẫn viết trong ô, gửi dữ liệu workbook cho model bạn chưa cho phép, ghi đè workbook, hay ghi bút toán ngoài cổng định khoản của open-ketoan.
-
-## Dựng trên những gì đã chạy
-
-Excel to Anything chỉ là lớp đầu vào. Không dựng thêm framework, sổ cái, CRM hay BusinessSpec thứ hai.
-
-- **[Clone Everything](https://github.com/hoanganh8389/clone-everything)**: tài liệu nghiệp vụ → BusinessSpec (chín hợp đồng) → kiểm thử nghiệm thu → ứng dụng.
-- **OpenSilk kit**: [agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
-- **Công cụ bảng tính của cộng đồng**: xem xét 24 dự án, chạy thật 9 dự án trên cùng bộ workbook tổng hợp ([kết quả](docs/research/poc-results.md)). Đề xuất: [Formualizer](https://github.com/PSU3D0/formualizer) để tính lại và truy vết công thức, [SheetJS CE](https://docs.sheetjs.com/) để đọc ô, [IronCalc](https://github.com/ironcalc/IronCalc) làm phép kiểm thứ hai; luật kiểm toán học từ [spreadsheet-auditor](https://github.com/petehottelet/spreadsheet-auditor) và [LinExcel](https://github.com/auspect/linexcel).
-
-## Lộ trình
-
-| Giai đoạn | Sản phẩm | Trạng thái |
-| --- | --- | --- |
-| P0 | Nghiên cứu, ma trận tái sử dụng, rà giấy phép, PoC trên workbook tổng hợp, ADR | PoC xong, ADR chờ duyệt ([kết quả](docs/research/poc-results.md)) |
-| P1 | `inspect` / `profile`: hồ sơ workbook chỉ đọc | **xong** ([ghi chép](docs/phases/P1-inspect.md)) |
-| P2 | `extract`: tính lại, truy vết, kiểm toán, gói bằng chứng và ngữ cảnh | **xong** ([ghi chép](docs/phases/P2-evidence.md)) |
-| P3 | `draft` / `check` / `spec`: tài liệu nghiệp vụ, câu hỏi, cổng kiểm, cầu nối Clone Everything | **xong** ([ghi chép](docs/phases/P3-handoff.md)) |
-| P4 | Lát dọc đầu tiên: workbook báo giá → [ứng dụng chạy thật trên agent-kit](examples/quotation/app/) | **xong** ([ghi chép](docs/phases/P4-first-app.md)) |
-| P5 | `migrate` / `verify`: nhập theo giai đoạn có đối soát, chạy lại không trùng, cổng đối chiếu kết quả | **xong** ([ghi chép](docs/phases/P5-migrate-verify.md)) |
-| P6 | Tuyến CRM, kho, bán hàng → kế toán | đang làm: một workbook → nhiều app ([P6a](docs/phases/P6a-routing.md)) và bán hàng ghi vào sổ cái open-ketoan thật ([P6b](docs/phases/P6b-ledger.md), [ví dụ](examples/shop/ledger/)) xong; CRM: định danh và trùng khách xong, ghi khách vào open-cake **đang bị chặn** ([P6c](docs/phases/P6c-crm.md)) |
-| P7 | Kiểm cài trên máy sạch, benchmark các bước tất định, phát hành 0.2.0 | **xong** ([ghi chép](docs/phases/P7-distribution.md)); npm publish và benchmark agent mười workbook: chưa |
-
-Kế hoạch đầy đủ: [docs/implementation-brief.md](docs/implementation-brief.md).
-
-## Benchmark
-
-Chưa đo. Kế hoạch và luật công bố số liệu ở [BENCHMARKS.md](BENCHMARKS.md).
-
-## Vì sao cách này hiệu quả
-
-<!-- opensilk:value:start -->
-> **Đừng đốt token AI để xây lại cùng một hạ tầng doanh nghiệp.**
->
-> Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
->
-> - Bắt đầu với 90% đã hoàn tất. Xây dựng với Dual Trust.
-> - AI không cần xây lại nền móng. Con người không cần trở thành chuyên gia kỹ thuật. Cả hai tập trung vào nghiệp vụ.
-> - Làm chủ mã nguồn và dữ liệu.
->
-> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
-<!-- opensilk:value:end -->
-
-<!-- opensilk:scoreboard:start -->
-## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
-
-**Tầm nhìn:** Bất kỳ ai cũng có thể dùng AI để tự xây dựng và sở hữu phần mềm tin cậy.
-
-**Sứ mệnh:** Dân chủ hoá quyền làm chủ công nghệ, dữ liệu và nghiệp vụ, để con người và AI xây, dùng, thay thế và nâng cấp ứng dụng độc lập như một hệ thống xuyên suốt, tin cậy, tự chủ.
-
-**North Star:** Thời gian và chi phí để biến một ý định nghiệp vụ thành kết quả đúng, an toàn, kiểm chứng được và duy trì được, không phải số dòng code sinh ra.
-
-| Chỉ số North Star | Mục tiêu D90 | Mục tiêu D365 |
-| --- | ---: | ---: |
-| PE03 · Cost per accepted app reduction | ≥ 40 % | ≥ 60 % |
-| PE04 · Time to trusted app reduction | ≥ 50 % | ≥ 70 % |
-| AD11 · Organic agent selection rate | ≥ 15 % | ≥ 35 % |
-| BR03 · Business reuse rate | ≥ 40 % | ≥ 65 % |
-| FW01 · Verified learning conversion | ≥ 75 % | ≥ 95 % |
-| FW03 · Known error recurrence | ≤ 15 / 1000 runs | ≤ 4 / 1000 runs |
-| TR08 · Context continuity task success | ≥ 90 % | ≥ 98 % |
-| AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
-| AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
-
-<sub>Đây là mục tiêu R&D, chưa phải kết quả đo; baseline đang được đo. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
-<!-- opensilk:scoreboard:end -->
-
-<!-- opensilk:ecosystem:start -->
-## Hệ sinh thái OpenSilk
-
-| Repo | Vai trò |
-| --- | --- |
-| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Danh mục Agent Skills và plugin marketplace cho Claude Code |
-| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Bằng chứng: benchmark token và chi phí tái lập được |
-| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Phân phối: tuyên bố giá trị, từ khoá, audit SEO |
-| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Bắt đầu ở đây: skill + lõi ghim + công cụ `plan/fetch/verify` |
-| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: bán hàng, mua hàng, kho, kế toán, khách hàng |
-| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Phần mềm kế toán, hoặc ghi sổ mọi ứng dụng vào sổ cái thật |
-| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
-| [clone-everything](https://github.com/hoanganh8389/clone-everything) | Một tài liệu nghiệp vụ → một ứng dụng trong 10 phút |
-| **excel-to-anything** (repo này) | Một file Excel → một ứng dụng chạy được |
-| [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | Ứng dụng bạn đã làm cùng AI → bằng chứng sẵn sàng đưa vào sử dụng |
-| [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
-| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
-| [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
-| [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (P0: thiết kế, chưa có mã) |
-
-_Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
-<!-- opensilk:ecosystem:end -->
 
 ## Giấy phép
 

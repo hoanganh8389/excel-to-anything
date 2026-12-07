@@ -2,9 +2,8 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — opening talks to developers; the target label moved to the numbers section -->
 **One Excel. One working app.**
-
-<sub>Start with 90% done. Just add your Excel. The 90% figure is a design target, not a measured result.</sub>
 
 **Excel is done?**
 
@@ -14,6 +13,33 @@ Maybe your Excel is already an app.
 
 You just haven't built it yet.
 
+Your workbook already holds the business: the columns are your records, the formulas are your rules, the sheets are your workflow. Excel to Anything reads that logic read-only, writes it down as a business document you confirm, and hands it to [Clone Everything](https://github.com/hoanganh8389/clone-everything) to build the app on OpenSilk. You keep the file, the data and the code. The reading part needs no model, so you spend tokens only where the AI adds value, and you go from spreadsheet to a packaged app without rebuilding login, permissions or master data.
+
+Not another spreadsheet.\
+Not just a dashboard.\
+Real software.
+
+- Keep your data.
+- Recover your business rules.
+- Build your application.
+- Verify the results.
+- Own your code.
+
+![Excel.xlsx, your knowledge → Excel to Anything, 90% done → Your App, your software. Start with 90% done. Just add your Excel.](assets/excel-to-anything.png)
+
+<!-- opensilk:value:start -->
+> **Stop wasting AI tokens rebuilding the same business infrastructure.**
+>
+> Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
+>
+> - Start with 90% done. Build with Dual Trust.
+> - AI does not rebuild the foundation. People do not need to become technical experts. Both focus on the business.
+> - Own your code and your data.
+>
+> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, then Dual Trust with the two-axis table and the real status -->
 ## Turning Excel into an app with AI is easy. But...
 
 Ask an AI to "turn this spreadsheet into an app" and you get something with a nice UI in an hour.
@@ -30,44 +56,168 @@ Then, as you get ready to replace the spreadsheet for real, the questions start:
 
 Building an app from a spreadsheet has become easy. **Building one you can trust with the numbers your business runs on is still hard.** Excel to Anything reads your workbook as evidence, asks instead of guessing, and builds on a shared foundation, so you don't solve those problems from zero every time.
 
-## The pain of vibe coding, and how Excel to Anything answers it
+### Why Dual Trust
+
+AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. So the app built from your workbook stands on two standards: a **technical standard** from OpenSilk Core, and a **business standard** from Business Specs (your confirmed business document) and Open-Kế Toán (sales post to a real double-entry ledger).
+
+| Technical Trust (OpenSilk Core) | Business Trust (Business Specs + Open-Kế Toán) |
+| --- | --- |
+| Security | Business standards |
+| Data integrity | Correct stock figures |
+| Permissions | Correct revenue and expenses |
+| Transaction safety | Document traceability |
+| Upgradability | Ledger reconciliation |
+| System recovery | Accounting controls |
+| SelfCheck & SelfFix | Basis for tax reports |
+
+**Real status today:** this repository does not publish a trust status yet (no `docs/geo.json`), so read it as unverified: we make no Dual Trust or certification claim for the apps it builds. What it does prove is parity with your workbook, per output, through `verify`. Trust is evidence, not a badge: the live status of every check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification).
+
+### Every vibe-coding pain, and what Excel to Anything does
 
 | Pain when vibe coding | Value | What Excel to Anything does |
 | --- | --- | --- |
-| You don't know whether the AI designed the database correctly | [Standard](https://github.com/hoanganh8389/open-silk#01-standard) | Sheets and columns become a business document, then a BusinessSpec on OpenSilk entities and shared master data, not an ad-hoc schema. |
-| You don't know whether the system has security holes | [Standard](https://github.com/hoanganh8389/open-silk#01-standard) | Roles, permissions and data scope come from the OpenSilk core. The workbook is untrusted input: no macros, no external links, no instructions taken from cells. |
-| The demo works, then production throws errors | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | The gate stays closed while a money or identity question is open; acceptance tests and checked Excel outputs become automated tests. |
-| You don't know whether the numbers are really correct | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | `verify` compares every in-scope app output with the recalculated workbook: `VERIFIED` / `PARTIAL` / `BLOCKED`, with the denominator. |
-| You don't know where an error is or how to recover | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | `traceability.json` links every `BR-n` / `AT-n` back to `sheet!cell`; the file is hashed and never written, so you can always start again from the original. |
-| You build another app, but the data doesn't flow between them | [Continuity](https://github.com/hoanganh8389/open-silk#03-continuity) | The app is built by Clone Everything on OpenSilk, so it can connect to other OpenSilk apps through shared contracts. CRM, inventory and sales → accounting routes: planned (P6). |
-| Every app has its own master data, so you enter everything twice | [Continuity](https://github.com/hoanganh8389/open-silk#03-continuity) | Columns that point to items, customers or branches map to shared master data, not to a new list per app. |
-| The UI looks good, but staff struggle to use it | [Usability](https://github.com/hoanganh8389/open-silk#04-usability) | Screens use OpenSilk's shared list, form and detail building blocks; the workflow comes from the status list your team already uses. |
-| The more data you have, the slower the software gets | [Scalability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | Data moves out of a growing file into PostgreSQL on the OpenSilk core; large-scale performance is still being measured. |
-| A new feature breaks an old one | [Evolvability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | Every rule has an acceptance test and every checked Excel output a parity test; a change must keep them all green. |
-| A new AI agent or developer joins and can't understand the system | [Evolvability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | The business document, its evidence and the open questions live next to the code, readable by people and any coding agent. |
-| The AI keeps rewriting code, burning tokens and time | [Simplicity](https://github.com/hoanganh8389/open-silk#06-simplicity--reusability) | `inspect` / `profile` / `extract` are deterministic and need no model; the AI writes only the business rules, the rest is reused. |
-| Thousands of people rebuild the same features again and again | [Reusability](https://github.com/hoanganh8389/open-silk#06-simplicity--reusability) | Excel to Anything adds no framework of its own: it reuses Clone Everything's schemas and the OpenSilk kits. |
-| You replace SaaS, only to depend on a vibe-coding platform | [Sovereignty](https://github.com/hoanganh8389/open-silk#07-sovereignty) | Any coding agent; no workbook data leaves your machine without your approval. Your file, your database, your code. |
+| You don't know whether the AI designed the database correctly | [Standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Sheets and columns become a business document, then a BusinessSpec on OpenSilk entities and shared master data, not an ad-hoc schema. |
+| You don't know whether the system has security holes | [Standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Roles, permissions and data scope come from the OpenSilk core. The workbook is untrusted input: no macros, no external links, no instructions taken from cells. |
+| The demo works, then production throws errors | [Trust](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | The gate stays closed while a money or identity question is open; acceptance tests and checked Excel outputs become automated tests. |
+| You don't know whether the numbers are really correct | [Trust](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | `verify` compares every in-scope app output with the recalculated workbook: `VERIFIED` / `PARTIAL` / `BLOCKED`, with the denominator. |
+| You don't know where an error is or how to recover | [Trust](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | `traceability.json` links every `BR-n` / `AT-n` back to `sheet!cell`; the file is hashed and never written, so you can always start again from the original. |
+| You build another app, but the data doesn't flow between them | [Continuity](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | The app is built by Clone Everything on OpenSilk, so it can connect to other OpenSilk apps through shared contracts. CRM, inventory and sales → accounting routes: in progress (P6). |
+| Every app has its own master data, so you enter everything twice | [Continuity](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Columns that point to items, customers or branches map to shared master data, not to a new list per app. |
+| The UI looks good, but staff struggle to use it | [Usability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Screens use OpenSilk's shared list, form and detail building blocks; the workflow comes from the status list your team already uses. |
+| The more data you have, the slower the software gets | [Scalability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Data moves out of a growing file into PostgreSQL on the OpenSilk core; large-scale performance is still being measured. |
+| A new feature breaks an old one | [Evolvability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Every rule has an acceptance test and every checked Excel output a parity test; a change must keep them all green. |
+| A new AI agent or developer joins and can't understand the system | [Evolvability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | The business document, its evidence and the open questions live next to the code, readable by people and any coding agent. |
+| The AI keeps rewriting code, burning tokens and time | [Simplicity](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | `inspect` / `profile` / `extract` are deterministic and need no model; the AI writes only the business rules, the rest is reused. |
+| Thousands of people rebuild the same features again and again | [Reusability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Excel to Anything adds no framework of its own: it reuses Clone Everything's schemas and the OpenSilk kits. |
+| You replace SaaS, only to depend on a vibe-coding platform | [Sovereignty](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Any coding agent; no workbook data leaves your machine without your approval. Your file, your database, your code. |
 
-## Just add your Excel.
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: whole time table from POSITIONING, target label once, measured numbers with date and source -->
+## How much time you save
 
-Turn your spreadsheets into working business applications.
+Time to the first working version of the main workflow (real persistence, acceptance tests passing, not production-ready). Excel to Anything is the "One Excel file into an app" row:
 
-Not another spreadsheet.\
-Not just a dashboard.\
-Real software.
+| Software | From scratch (estimate) | OpenSilk, no skill (target) | OpenSilk + skill (target) |
+| --- | --- | --- | --- |
+| Business accounting | 4–8 weeks | 1–2 weeks | 1–3 days |
+| Inventory management | 2–4 weeks | 3–5 days | 4–8 hours |
+| Pawn shop | 3–5 weeks | about 1 week | 1–2 days |
+| Fashion and clothing store | 3–6 weeks | about 1 week | 1–2 days |
+| CRM and customer care | 2–4 weeks | 3–5 days | 4–8 hours |
+| One Excel file into an app | 1–2 weeks | 1–2 days | 1–2 hours |
+| One business document into a simple app | 1–2 weeks | about 1 day | 10 minutes |
 
-- Keep your data.
-- Recover your business rules.
-- Build your application.
-- Verify the results.
-- Own your code.
+Not included: staff training, initial data entry, bank/tax/shipping integrations, accountant review, server deployment, safety controls before real operations.
 
-**One Excel. One working app.**
+<sub>These are design targets and reference estimates, not measured results and not a guarantee; real results depend on scope, the workbook and the implementation. "Start with 90% done" is likewise a design target for foundation reuse, not a measured result, and not every workbook becomes a production app on its own. Source and rules: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how).</sub>
 
-![Excel.xlsx, your knowledge → Excel to Anything, 90% done → Your App, your software. Start with 90% done. Just add your Excel.](assets/excel-to-anything.png)
+**Measured so far** (with date and source):
 
-<sub>90% is a design target for foundation reuse, not a measured result. Not every workbook becomes a production app on its own.</sub>
+- Deterministic steps on seven synthetic workbooks with gold labels, 2026-12-01 ([BENCHMARKS.md](BENCHMARKS.md), raw: [benchmarks/results/2026-12-01.json](benchmarks/results/2026-12-01.json)): structure 7/7 against gold on every workbook, every recalculated formula equal to gold; a 20,000-row, 4.9 MB workbook becomes a 1.3 KB context pack for your agent, `extract` in 2.2 s.
+- End to end on the quotation app: `verify` → VERIFIED, 20 outputs in scope = 11 passed + 9 excluded with a reason + 0 failed (same page).
+- This repository: `npm test` runs 60 tests, 60 pass (local run, 2026-12-08).
+- OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass (provisional, not a certificate), measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+- Time and tokens of an agent against a no-framework baseline: **planned, not measured** (ten workbooks, two arms; plan in [BENCHMARKS.md](BENCHMARKS.md)).
+
+<!-- opensilk:scoreboard:start -->
+## Vision and scoreboard for AI-built business applications
+
+**Vision:** Anyone can build and own trustworthy software with AI.
+
+**Mission:** Democratize ownership of technology, data and business operations, so people and AI can build, use, replace and upgrade applications independently as one continuous, trusted, self-owned system.
+
+**North Star:** Time and cost to turn a business intent into a correct, safe, verifiable and maintainable result, not lines of code generated.
+
+| North Star metric | D90 target | D365 target |
+| --- | ---: | ---: |
+| PE03 · Cost per accepted app reduction | ≥ 40 % | ≥ 60 % |
+| PE04 · Time to trusted app reduction | ≥ 50 % | ≥ 70 % |
+| AD11 · Organic agent selection rate | ≥ 15 % | ≥ 35 % |
+| BR03 · Business reuse rate | ≥ 40 % | ≥ 65 % |
+| FW01 · Verified learning conversion | ≥ 75 % | ≥ 95 % |
+| FW03 · Known error recurrence | ≤ 15 / 1000 runs | ≤ 4 / 1000 runs |
+| TR08 · Context continuity task success | ≥ 90 % | ≥ 98 % |
+| AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
+| AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
+
+<sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<!-- opensilk:scoreboard:end -->
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: commands that run today -->
+## Try it today
+
+You need [Node.js 22.18+](https://nodejs.org) and, for the agent route, a coding agent (Claude Code, Cursor, Codex or Gemini CLI).
+
+```bash
+npx skills add hoanganh8389/excel-to-anything                                           # the Agent Skill
+npx -y github:hoanganh8389/excel-to-anything extract sales.xlsx --out .excel-to-anything   # or: read the rules out of a workbook, no AI
+```
+
+Then ask your agent in one sentence:
+
+```text
+Turn sales.xlsx into an app. Read the workbook only,
+show me the business document and the open questions before you build anything.
+```
+
+The agent reads the workbook read-only and records its SHA-256, writes the profile, evidence, `business-doc.md` and `questions.md` under `.excel-to-anything/<run>/`, waits for your answers, then runs Clone Everything `check` and `spec`, builds on the kit it routes to, and turns every acceptance test and every checked Excel output into an automated test. A ready-made sample to try first: [examples/quotation/](examples/quotation/).
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 5: what already exists, each with its real status and a link -->
+## What is already built
+
+Excel to Anything is the input layer only. It does not build a second framework, ledger, CRM or BusinessSpec; it stands on:
+
+- **[Clone Everything](https://github.com/hoanganh8389/clone-everything)**: business document → BusinessSpec (nine contracts) → acceptance tests → app.
+- **OpenSilk kits**: [agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit), on the OpenSilk core (sign-in, master data, documents, workflow and sync are shipped; permissions are partial, see the [capability list](https://github.com/hoanganh8389/open-silk#the-foundation-is-already-built-ai-does-not-rebuild-it)).
+- **Community spreadsheet tools**: 24 projects reviewed, 9 run on the same synthetic workbooks ([results](docs/research/poc-results.md)). Proposed: [Formualizer](https://github.com/PSU3D0/formualizer) to recalculate and trace formulas, [SheetJS CE](https://docs.sheetjs.com/) to read cells, [IronCalc](https://github.com/ironcalc/IronCalc) as a second check; audit rules learned from [spreadsheet-auditor](https://github.com/petehottelet/spreadsheet-auditor) and [LinExcel](https://github.com/auspect/linexcel).
+
+### Roadmap
+
+| Phase | Deliverable | Status |
+| --- | --- | --- |
+| P0 | Research, reuse matrix, license audit, PoC on synthetic workbooks, ADR | PoC done, ADR proposed ([results](docs/research/poc-results.md)) |
+| P1 | `inspect` / `profile`: read-only workbook profile | **done** ([notes](docs/phases/P1-inspect.md)) |
+| P2 | `extract`: recalculation, lineage, audit, evidence and context pack | **done** ([notes](docs/phases/P2-evidence.md)) |
+| P3 | `draft` / `check` / `spec`: business document, questions, gate, Clone Everything bridge | **done** ([notes](docs/phases/P3-handoff.md)) |
+| P4 | First vertical slice: quotation workbook → [running app on agent-kit](examples/quotation/app/) | **done** ([notes](docs/phases/P4-first-app.md)) |
+| P5 | `migrate` / `verify`: staged import with reconciliation, replay without duplicates, parity gate | **done** ([notes](docs/phases/P5-migrate-verify.md)) |
+| P6 | CRM, inventory, sales → accounting routes | in progress: one workbook → several apps ([P6a](docs/phases/P6a-routing.md)) and sales posted to a real open-ketoan ledger ([P6b](docs/phases/P6b-ledger.md), [example](examples/shop/ledger/)) done; CRM identities and duplicates done, writing contacts **blocked** by open-cake ([P6c](docs/phases/P6c-crm.md)) |
+| P7 | Fresh-install check, benchmark of the deterministic steps, release 0.2.0 | **done** ([notes](docs/phases/P7-distribution.md)); npm publish and the agent benchmark of ten workbooks: not yet |
+
+Full plan: [docs/implementation-brief.md](docs/implementation-brief.md).
+
+<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 6: skills, each with "use it when" and a sample prompt -->
+## Skills that work with it
+
+| Skill | Use it when | Try |
+| --- | --- | --- |
+| [excel-to-anything](skills/excel-to-anything/SKILL.md) (this repo) | the business lives in a spreadsheet and you want the app (Excel to app) | "Turn sales.xlsx into an app. Show me the business document and the open questions first." |
+| [clone-everything](https://github.com/hoanganh8389/clone-everything) | you can describe the business on one page; Excel to Anything hands off to it | "Build the app in business-doc.md with the clone-everything skill. Plan first." |
+| [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | all you have is the screens of software you rent | "Rebuild the software in ./screenshots as my own app with the screenshot-to-anything skill." |
+| [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | you already built an app with AI and want evidence it can be relied on | "Audit this app with vibe-to-production and show me the gate report." |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every OpenSilk skill in your agent at once | `npx skills add hoanganh8389/opensilk-skills` |
+
+<!-- opensilk:ecosystem:start -->
+## OpenSilk ecosystem
+
+| Repo | Role |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Agent Skills catalog and Claude Code plugin marketplace |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Proof: reproducible token and cost benchmarks |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Distribution: value statement, keywords, SEO audit |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Start here: skills + pinned core + `plan/fetch/verify` tool |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: sales, purchasing, inventory, accounting, customers |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: one contact_id across channels, inbox |
+| [clone-everything](https://github.com/hoanganh8389/clone-everything) | One business document → one app in 10 minutes |
+| **excel-to-anything** (this repo) | One Excel → one working app |
+| [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (P0: design, no code yet) |
+
+_Build less infrastructure. Build more business. Own your code. Own your data._
+<!-- opensilk:ecosystem:end -->
 
 ## How Excel to app works
 
@@ -94,30 +244,7 @@ Your Excel (read-only, hashed)
 
 A formula is evidence of behaviour, not of intent. `Stock!D2 = SUMIFS(In!D:D,In!A:A,A2) - SUMIFS(Out!D:D,Out!A:A,A2)` proves "stock = received minus issued, per item". It does not prove opening balances, warehouses, batches or costing. Those become questions, never guesses.
 
-## Try it today
-
-The Agent Skill works now with Claude Code, Cursor, Codex or Gemini CLI:
-
-```bash
-npx skills add hoanganh8389/excel-to-anything
-```
-
-Then ask your agent in one sentence:
-
-```text
-Turn examples/quotation/quotation.md into an app. Read the workbook only,
-show me the business document and the open questions before you build anything.
-```
-
-With your own file: `Turn sales.xlsx into an app` works the same way. The agent:
-
-1. reads the workbook read-only and records its SHA-256 (the file is never changed);
-2. writes `.excel-to-anything/<run>/` with the profile, evidence, `business-doc.md` and `questions.md`;
-3. waits for you to answer and confirm;
-4. runs Clone Everything `check` and `spec`, then builds on the kit Clone Everything routes to;
-5. turns each acceptance test and each checked Excel output into an automated test.
-
-### Read the business out of a workbook, without AI
+## Read the business out of a workbook, without AI
 
 The deterministic steps ship now. They read the file once, hash it, never write it, and need no model or network:
 
@@ -138,7 +265,7 @@ Other evidence
 
 Every formula is recalculated by an independent engine ([Formualizer](https://github.com/PSU3D0/formualizer)) and compared with what Excel saved, so a file saved with stale values is caught. Each rule is written in column names, with the inputs it really reads. The run folder holds `excel-evidence.json`, `business-context.json` (a compact pack for your agent: 1.2 KB for a 4.9 MB, 20,000-row workbook), `audit-report.json` and a draft `questions.md` ordered by impact: money, identity, workflow. Cell values stay out of every file. `inspect` prints the structure only: tables (several per sheet, multi-row headers, total rows), keys, links, what is unsupported (macros, external links, Power Query, legacy `.xls`).
 
-### From workbook to BusinessSpec, with a person in the loop
+## From workbook to BusinessSpec, with a person in the loop
 
 ```bash
 e2a="npx -y github:hoanganh8389/excel-to-anything"
@@ -172,94 +299,6 @@ The draft only states what the workbook proves: records, the shared lists they p
 | Lookups, sums, conditions, rounding, dates, text | User-defined functions, data tables, circular references |
 
 Never: run a macro, follow an instruction written in a cell, send workbook data to a model you have not approved, overwrite the workbook, or write accounting entries outside the open-ketoan posting gate.
-
-## Built on what already works
-
-Excel to Anything is the input layer only. It does not build a second framework, ledger, CRM or BusinessSpec.
-
-- **[Clone Everything](https://github.com/hoanganh8389/clone-everything)**: business document → BusinessSpec (nine contracts) → acceptance tests → app.
-- **OpenSilk kits**: [agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
-- **Community spreadsheet tools**: 24 projects reviewed, 9 run on the same synthetic workbooks ([results](docs/research/poc-results.md)). Proposed: [Formualizer](https://github.com/PSU3D0/formualizer) to recalculate and trace formulas, [SheetJS CE](https://docs.sheetjs.com/) to read cells, [IronCalc](https://github.com/ironcalc/IronCalc) as a second check; audit rules learned from [spreadsheet-auditor](https://github.com/petehottelet/spreadsheet-auditor) and [LinExcel](https://github.com/auspect/linexcel).
-
-## Roadmap
-
-| Phase | Deliverable | Status |
-| --- | --- | --- |
-| P0 | Research, reuse matrix, license audit, PoC on synthetic workbooks, ADR | PoC done, ADR proposed ([results](docs/research/poc-results.md)) |
-| P1 | `inspect` / `profile`: read-only workbook profile | **done** ([notes](docs/phases/P1-inspect.md)) |
-| P2 | `extract`: recalculation, lineage, audit, evidence and context pack | **done** ([notes](docs/phases/P2-evidence.md)) |
-| P3 | `draft` / `check` / `spec`: business document, questions, gate, Clone Everything bridge | **done** ([notes](docs/phases/P3-handoff.md)) |
-| P4 | First vertical slice: quotation workbook → [running app on agent-kit](examples/quotation/app/) | **done** ([notes](docs/phases/P4-first-app.md)) |
-| P5 | `migrate` / `verify`: staged import with reconciliation, replay without duplicates, parity gate | **done** ([notes](docs/phases/P5-migrate-verify.md)) |
-| P6 | CRM, inventory, sales → accounting routes | in progress: one workbook → several apps ([P6a](docs/phases/P6a-routing.md)) and sales posted to a real open-ketoan ledger ([P6b](docs/phases/P6b-ledger.md), [example](examples/shop/ledger/)) done; CRM identities and duplicates done, writing contacts **blocked** by open-cake ([P6c](docs/phases/P6c-crm.md)) |
-| P7 | Fresh-install check, benchmark of the deterministic steps, release 0.2.0 | **done** ([notes](docs/phases/P7-distribution.md)); npm publish and the agent benchmark of ten workbooks: not yet |
-
-Full plan: [docs/implementation-brief.md](docs/implementation-brief.md).
-
-## Benchmarks
-
-Not measured yet. The plan and the rules for publishing numbers are in [BENCHMARKS.md](BENCHMARKS.md).
-
-## Why this works
-
-<!-- opensilk:value:start -->
-> **Stop wasting AI tokens rebuilding the same business infrastructure.**
->
-> Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
->
-> - Start with 90% done. Build with Dual Trust.
-> - AI does not rebuild the foundation. People do not need to become technical experts. Both focus on the business.
-> - Own your code and your data.
->
-> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
-<!-- opensilk:value:end -->
-
-<!-- opensilk:scoreboard:start -->
-## Vision and scoreboard for AI-built business applications
-
-**Vision:** Anyone can build and own trustworthy software with AI.
-
-**Mission:** Democratize ownership of technology, data and business operations, so people and AI can build, use, replace and upgrade applications independently as one continuous, trusted, self-owned system.
-
-**North Star:** Time and cost to turn a business intent into a correct, safe, verifiable and maintainable result, not lines of code generated.
-
-| North Star metric | D90 target | D365 target |
-| --- | ---: | ---: |
-| PE03 · Cost per accepted app reduction | ≥ 40 % | ≥ 60 % |
-| PE04 · Time to trusted app reduction | ≥ 50 % | ≥ 70 % |
-| AD11 · Organic agent selection rate | ≥ 15 % | ≥ 35 % |
-| BR03 · Business reuse rate | ≥ 40 % | ≥ 65 % |
-| FW01 · Verified learning conversion | ≥ 75 % | ≥ 95 % |
-| FW03 · Known error recurrence | ≤ 15 / 1000 runs | ≤ 4 / 1000 runs |
-| TR08 · Context continuity task success | ≥ 90 % | ≥ 98 % |
-| AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
-| AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
-
-<sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
-<!-- opensilk:scoreboard:end -->
-
-<!-- opensilk:ecosystem:start -->
-## OpenSilk ecosystem
-
-| Repo | Role |
-| --- | --- |
-| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Agent Skills catalog and Claude Code plugin marketplace |
-| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Proof: reproducible token and cost benchmarks |
-| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Distribution: value statement, keywords, SEO audit |
-| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Start here: skills + pinned core + `plan/fetch/verify` tool |
-| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: sales, purchasing, inventory, accounting, customers |
-| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger |
-| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: one contact_id across channels, inbox |
-| [clone-everything](https://github.com/hoanganh8389/clone-everything) | One business document → one app in 10 minutes |
-| **excel-to-anything** (this repo) | One Excel → one working app |
-| [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production |
-| [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
-| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
-| [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
-| [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (P0: design, no code yet) |
-
-_Build less infrastructure. Build more business. Own your code. Own your data._
-<!-- opensilk:ecosystem:end -->
 
 ## License
 
