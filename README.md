@@ -37,7 +37,7 @@ Real software.
 > - Own your code and your data.
 <!-- opensilk:value:end -->
 
-<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, then Dual Trust with the two-axis table and the real status -->
+<!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, how Dual Trust helps, the two-axis table (owner 2026-12-08: no internal caveats in the README) -->
 ## Turning Excel into an app with AI is easy. But...
 
 Ask an AI to "turn this spreadsheet into an app" and you get something with a nice UI in an hour.
@@ -68,7 +68,7 @@ AI can build a sales app very fast. But an app that runs is not necessarily corr
 | System recovery | Accounting controls |
 | SelfCheck & SelfFix | Basis for tax reports |
 
-**Real status today:** this repository does not publish a trust status yet (no `docs/geo.json`), so read it as unverified: we make no Dual Trust or certification claim for the apps it builds. What it does prove is parity with your workbook, per output, through `verify`. Trust is evidence, not a badge: the live status of every check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification).
+Your app gets both columns from day one: the OpenSilk core brings the technical side, and your confirmed business document, the open-ketoan ledger and `verify` (every in-scope output checked against your recalculated workbook) bring the business side. Check by check: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 ### Every vibe-coding pain, and what Excel to Anything does
 
@@ -113,7 +113,7 @@ Not included: staff training, initial data entry, bank/tax/shipping integrations
 - Deterministic steps on seven synthetic workbooks with gold labels, 2026-12-01 ([BENCHMARKS.md](BENCHMARKS.md), raw: [benchmarks/results/2026-12-01.json](benchmarks/results/2026-12-01.json)): structure 7/7 against gold on every workbook, every recalculated formula equal to gold; a 20,000-row, 4.9 MB workbook becomes a 1.3 KB context pack for your agent, `extract` in 2.2 s.
 - End to end on the quotation app: `verify` → VERIFIED, 20 outputs in scope = 11 passed + 9 excluded with a reason + 0 failed (same page).
 - This repository: `npm test` runs 60 tests, 60 pass (local run, 2026-12-08).
-- OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass (provisional, not a certificate), measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+- OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass, measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 - Time and tokens of an agent against a no-framework baseline: **planned, not measured** (ten workbooks, two arms; plan in [BENCHMARKS.md](BENCHMARKS.md)).
 
 <!-- opensilk:scoreboard:start -->

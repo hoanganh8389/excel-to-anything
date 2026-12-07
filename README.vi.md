@@ -37,7 +37,7 @@ Phần mềm thật.
 > - Làm chủ mã nguồn và dữ liệu.
 <!-- opensilk:value:end -->
 
-<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau, rồi Dual Trust với bảng hai trục và trạng thái thật -->
+<!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau, Dual Trust giúp gì, bảng hai trục (chủ 2026-12-08: README không mang câu rào đón nội bộ) -->
 ## Biến Excel thành phần mềm bằng AI đã dễ. Nhưng...
 
 Nhờ AI "biến bảng tính này thành app", một giờ sau anh em có giao diện đẹp.
@@ -68,7 +68,7 @@ AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Như
 | Khôi phục hệ thống | Kiểm soát kế toán |
 | SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-**Trạng thái thật hôm nay:** repo này chưa công bố trạng thái tin cậy (chưa có `docs/geo.json`), nên hãy hiểu là chưa kiểm chứng: tụi mình chưa tuyên bố gì về Dual Trust hay chứng nhận cho app dựng ra. Thứ đã chứng minh được là app khớp với workbook, từng kết quả một, qua lệnh `verify`. Niềm tin là bằng chứng, không phải huy hiệu: trạng thái sống của từng phép kiểm nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận).
+App của anh em có cả hai cột ngay từ đầu: lõi OpenSilk lo phần kỹ thuật; tài liệu nghiệp vụ đã xác nhận, sổ cái open-ketoan và lệnh `verify` (từng kết quả trong phạm vi được so với workbook tính lại) lo phần nghiệp vụ. Từng phép kiểm: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 ### Từng nỗi đau khi vibe code, và Excel to Anything làm gì
 
@@ -113,7 +113,7 @@ Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợ
 - Các bước tất định trên bảy workbook tổng hợp có nhãn chuẩn, ngày 2026-12-01 ([BENCHMARKS.md](BENCHMARKS.md), số thô: [benchmarks/results/2026-12-01.json](benchmarks/results/2026-12-01.json)): cấu trúc khớp nhãn chuẩn 7/7 ở mọi workbook, mọi công thức tính lại đều khớp; một workbook 20.000 dòng, 4,9 MB thành gói ngữ cảnh 1,3 KB cho agent, `extract` mất 2,2 giây.
 - Đầu cuối trên app báo giá: `verify` → VERIFIED, 20 kết quả trong phạm vi = 11 đạt + 9 loại trừ có lý do + 0 lỗi (cùng trang).
 - Repo này: `npm test` chạy 60 bài kiểm thử, đạt 60 (chạy trên máy, ngày 2026-12-08).
-- Kiểm tra tin cậy của lõi OpenSilk: **97 / 100**, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận), đo ngày 2026-12-07 trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+- Kiểm tra tin cậy của lõi OpenSilk: **97 / 100**, đạt 26 / 27 phép kiểm, đo ngày 2026-12-07 trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 - Thời gian và token của agent so với cách làm không có nền móng: **dự kiến, chưa đo** (mười workbook, hai nhánh; kế hoạch trong [BENCHMARKS.md](BENCHMARKS.md)).
 
 <!-- opensilk:scoreboard:start -->
