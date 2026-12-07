@@ -207,8 +207,8 @@ Not measured yet. The plan and the rules for publishing numbers are in [BENCHMAR
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Start with 90% done. Just add your business document.
-> - Focus AI on your unique business logic.
+> - Start with 90% done. Build with Dual Trust.
+> - AI does not rebuild the foundation. People do not need to become technical experts. Both focus on the business.
 > - Own your code and your data.
 >
 > <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
