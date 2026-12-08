@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite Excel to Anything, please cite it as below.
+title: "Excel to Anything"
+abstract: "Turn a spreadsheet into a working business application on OpenSilk with Claude Code, Cursor or Codex."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: MIT
+repository-code: "https://github.com/hoanganh8389/excel-to-anything"
+version: "0.2.0"
+date-released: "2026-12-08"

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "excel-to-anything",
+  "derived_from": null,
+  "kind": "skill-pack",
+  "name": "Excel to Anything",
+  "summary": {
+    "en": "Turn a spreadsheet into a working business application on OpenSilk with Claude Code, Cursor or Codex.",
+    "vi": "Biến một file Excel thành ứng dụng doanh nghiệp chạy được trên OpenSilk với Claude Code, Cursor hoặc Codex."
+  },
+  "domain": "business-app",
+  "intents": [
+    "excel-to-app",
+    "build-business-software-with-ai",
+    "agent-skills"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "Excel to app",
+    "spreadsheet to app",
+    "Start with 90% done"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
+}
