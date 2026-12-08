@@ -92,7 +92,7 @@ Your app gets both columns from day one: the OpenSilk core brings the technical 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: whole time table from POSITIONING, target label once, measured numbers with date and source -->
 ## How much time you save
 
-Time to the first working version of the main workflow (real persistence, acceptance tests passing, not production-ready). Excel to Anything is the "One Excel file into an app" row:
+Time to the first working version of the main workflow (real persistence, acceptance tests passing). Excel to Anything is the "One Excel file into an app" row:
 
 | Software | From scratch (estimate) | OpenSilk, no skill (target) | OpenSilk + skill (target) |
 | --- | --- | --- | --- |
@@ -106,7 +106,9 @@ Time to the first working version of the main workflow (real persistence, accept
 
 Not included: staff training, initial data entry, bank/tax/shipping integrations, accountant review, server deployment, safety controls before real operations.
 
-<sub>These are design targets and reference estimates, not measured results and not a guarantee; real results depend on scope, the workbook and the implementation. "Start with 90% done" is likewise a design target for foundation reuse, not a measured result, and not every workbook becomes a production app on its own. Source and rules: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how).</sub>
+
+<!-- [2026-12-08 05:50 PM Johnny Chu - Chu Hoàng Anh] README-STANDARD — chủ 2026-12-08: bỏ ghi chú nội bộ, câu gây hoài nghi -->
+<sub>Targets for a typical scope. "Start with 90% done" is our design target for the reusable foundation. Source and rules: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how).</sub>
 
 **Measured so far** (with date and source):
 
@@ -114,7 +116,7 @@ Not included: staff training, initial data entry, bank/tax/shipping integrations
 - End to end on the quotation app: `verify` → VERIFIED, 20 outputs in scope = 11 passed + 9 excluded with a reason + 0 failed (same page).
 - This repository: `npm test` runs 60 tests, 60 pass (local run, 2026-12-08).
 - OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass, measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
-- Time and tokens of an agent against a no-framework baseline: **planned, not measured** (ten workbooks, two arms; plan in [BENCHMARKS.md](BENCHMARKS.md)).
+- Time and tokens of an agent against a no-framework baseline: **planned** (ten workbooks, two arms; plan in [BENCHMARKS.md](BENCHMARKS.md)).
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -137,7 +139,7 @@ Not included: staff training, initial data entry, bank/tax/shipping integrations
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: commands that run today -->
@@ -179,7 +181,7 @@ Excel to Anything is the input layer only. It does not build a second framework,
 | P4 | First vertical slice: quotation workbook → [running app on agent-kit](examples/quotation/app/) | **done** ([notes](docs/phases/P4-first-app.md)) |
 | P5 | `migrate` / `verify`: staged import with reconciliation, replay without duplicates, parity gate | **done** ([notes](docs/phases/P5-migrate-verify.md)) |
 | P6 | CRM, inventory, sales → accounting routes | in progress: one workbook → several apps ([P6a](docs/phases/P6a-routing.md)) and sales posted to a real open-ketoan ledger ([P6b](docs/phases/P6b-ledger.md), [example](examples/shop/ledger/)) done; CRM identities and duplicates done, writing contacts **blocked** by open-cake ([P6c](docs/phases/P6c-crm.md)) |
-| P7 | Fresh-install check, benchmark of the deterministic steps, release 0.2.0 | **done** ([notes](docs/phases/P7-distribution.md)); npm publish and the agent benchmark of ten workbooks: not yet |
+| P7 | Fresh-install check, benchmark of the deterministic steps, release 0.2.0 | **done** ([notes](docs/phases/P7-distribution.md)); next: npm publish and the agent benchmark of ten workbooks |
 
 Full plan: [docs/implementation-brief.md](docs/implementation-brief.md).
 
@@ -322,7 +324,7 @@ One Business Document. One App. 10 Minutes.
 
 ⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/excel-to-anything/issues) — Built in the open by the OpenSilk maintainers.
 
-<sub>The 90% figure is a design target, not a measured result.</sub>
+<sub>90% is our design target for the reusable foundation.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
