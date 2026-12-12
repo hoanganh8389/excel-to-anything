@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Skill: when the user wants something other than an app from the workbook, choose the route with [AgentLess](https://github.com/hoanganh8389/agentless-skill) (pinned commit, `v0.1.0-experimental.3`). The normal workflow is unchanged and reads nothing extra. <!-- [2026-12-12 11:05 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS-PILOT -->
 - P7: `scripts/fresh-install-check.sh` (clone, install, tests, the CLI through npx from GitHub, skill install, optional real back ends); `benchmarks/run.ts` with measured results for the deterministic steps.
 
 ## 0.2.0 — 2026-12-01
