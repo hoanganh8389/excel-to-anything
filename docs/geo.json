@@ -13,7 +13,8 @@
   "intents": [
     "excel-to-app",
     "build-business-software-with-ai",
-    "agent-skills"
+    "agent-skills",
+    "less-rediscovery"
   ],
   "foundations": [
     {
