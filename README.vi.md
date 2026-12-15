@@ -28,7 +28,7 @@ Phần mềm thật.
 ![Excel.xlsx, tri thức của bạn → Excel to Anything, 90% đã xong → ứng dụng của bạn. Start with 90% done. Just add your Excel.](assets/excel-to-anything.png)
 
 <!-- opensilk:campaign:start -->
-<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.vi.svg" alt="Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn." width="720"></a></p>
+<p align="center"><a href="https://github.com/hoanganh8389/awesome-kill-saas"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.vi.svg" alt="Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn." width="720"></a></p>
 
 **Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn.**
 
@@ -332,7 +332,7 @@ MIT cho repo này. Ứng dụng bạn dựng còn gồm thành phần OpenSilk t
 <!-- opensilk:footer:start -->
 ---
 
-## [Bỏ SaaS chỉ trong 10 phút](https://github.com/hoanganh8389/open-silk)
+## [Bỏ SaaS chỉ trong 10 phút](https://github.com/hoanganh8389/awesome-kill-saas)
 
 **90% đã xong, nếu bạn muốn.**
 
