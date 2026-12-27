@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-Excel to Anything turns a workbook into a business application on OpenSilk. It is the **input layer**: inspect → evidence → business document → hand off to [Clone Everything](https://github.com/hoanganh8389/clone-everything). Read [SKILL.md](SKILL.md) for the user-facing workflow and [docs/implementation-brief.md](docs/implementation-brief.md) for the full plan.
+Excel to Anything turns a workbook into a business application on Open Backend. It is the **input layer**: inspect → evidence → business document → hand off to [Clone Everything](https://github.com/hoanganh8389/clone-everything). Read [SKILL.md](SKILL.md) for the user-facing workflow and [docs/implementation-brief.md](docs/implementation-brief.md) for the full plan.
 
 ## Order of work
 
